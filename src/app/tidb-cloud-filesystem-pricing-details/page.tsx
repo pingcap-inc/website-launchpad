@@ -41,7 +41,7 @@ const AT_THE_LIMIT: string | null =
 // re-derive every figure against the doc itself, not its version string. The
 // `Discountable` column is internal and is not reproduced anywhere on this page.
 //
-// The source publishes five regions, and they go in ONE table rather than a
+// The page lists four regions, and they go in ONE table rather than a
 // default plus a diff table or a region picker. A pricing-page visitor has not
 // signed up yet, so their region is not something they pick by comparing our
 // prices — it is fixed by constraints they already have (data residency, the
@@ -50,16 +50,13 @@ const AT_THE_LIMIT: string | null =
 // support my provider at all", which a table answers at a glance and a dropdown
 // hides behind a click.
 //
-// Read and write operations are identical in all five, and they are 88-94% of a
-// request-dominated bill. Two rows repeating across five columns IS the message;
+// Read and write operations are identical in every region, and they are 88-94% of
+// a request-dominated bill. Two rows repeating across the columns IS the message;
 // a picker would show one region at a time and conceal it.
-const REGIONS = [
-  'aws-us-east-1',
-  'aws-us-west-2',
-  'aws-ap-southeast-1',
-  'alicloud-ap-southeast-1',
-  'gcp-us-east1',
-]
+//
+// gcp-us-east1 removed 2026-12-01 at Product's request: it is a private region
+// and is planned for retirement, so it is not published. Do not add it back.
+const REGIONS = ['aws-us-east-1', 'aws-us-west-2', 'aws-ap-southeast-1', 'alicloud-ap-southeast-1']
 
 // Rows carry the source doc's own Description where it helps the reader; the
 // read and write rows carry none, at the pricing owner's direction. Prices are
@@ -68,27 +65,27 @@ const RATES = [
   {
     meter: 'Read operations, per 1,000 requests',
     note: '',
-    prices: ['$0.04', '$0.04', '$0.04', '$0.04', '$0.04'],
+    prices: ['$0.04', '$0.04', '$0.04', '$0.04'],
   },
   {
     meter: 'Write operations, per 1,000 requests',
     note: '',
-    prices: ['$0.50', '$0.50', '$0.50', '$0.50', '$0.50'],
+    prices: ['$0.50', '$0.50', '$0.50', '$0.50'],
   },
   {
     meter: 'Database storage, per GB-mo',
     note: 'Smaller files and file metadata, stored in TiDB for fast access',
-    prices: ['$0.30', '$0.30', '$0.36', '$0.32', '$0.30'],
+    prices: ['$0.30', '$0.30', '$0.36', '$0.32'],
   },
   {
     meter: 'Object storage, per GB-mo',
     note: 'Larger files, stored in cloud object storage',
-    prices: ['$0.025', '$0.025', '$0.027', '$0.019', '$0.022'],
+    prices: ['$0.025', '$0.025', '$0.027', '$0.019'],
   },
   {
     meter: 'Internet egress, per GB',
     note: 'Data transfer out to the internet',
-    prices: ['$0.09', '$0.09', '$0.12', '$0.08', '$0.12'],
+    prices: ['$0.09', '$0.09', '$0.12', '$0.08'],
   },
 ]
 
