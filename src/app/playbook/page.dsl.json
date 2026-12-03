@@ -7,7 +7,7 @@
     "createdBy": "a.hire@pingcap.com",
     "createdAt": "2026-10-15T21:05:45.434Z",
     "modifiedBy": "a.hire@pingcap.com",
-    "modifiedAt": "2026-10-15T21:05:45.434Z"
+    "modifiedAt": "2026-12-03T22:26:57.179Z"
   },
   "sections": [
     {
@@ -97,44 +97,54 @@
             "layout": "vertical"
           },
           {
+            "icon": "Table",
             "title": "MySQL Schema Change at Lunch, Not 2 A.M.",
             "description": "Schema changes shouldn't mean midnight maintenance windows. This playbook covers how TiDB's built-in Online DDL lets you add indexes and modify billion-row tables without blocking reads and writes, eliminating external tools and reducing operational overhead.",
-            "layout": "vertical",
             "cta": {
               "text": "Read the Playbook",
               "href": "https://www.pingcap.com/playbook/schema-changes-midnight-maintenance/"
             },
-            "icon": "Table"
+            "layout": "vertical"
           },
           {
+            "icon": "Puzzle",
             "title": "AI Agent Memory Architecture: How to Store Long-Term Memory, State, and Retrieval Data",
             "description": "AI agents lose context when every session starts from scratch. This playbook covers how to design production-ready agent memory, manage short-term and long-term state, and use TiDB's SQL and vector search capabilities to store and retrieve context at scale.",
-            "layout": "vertical",
             "cta": {
               "text": "Read the Playbook",
               "href": "https://www.pingcap.com/playbook/ai-agent-memory/"
             },
-            "icon": "Puzzle"
+            "layout": "vertical"
           },
           {
+            "icon": "RefreshCw",
             "title": "Migrate from Aurora MySQL and Scale Writes Without Sharding",
             "description": "Aurora's single-writer limits can hold back growth. This playbook covers how to migrate from Aurora MySQL to TiDB with minimal downtime, scale reads and writes horizontally, and eliminate application-level sharding while keeping MySQL compatibility.",
-            "layout": "vertical",
-            "icon": "RefreshCw",
             "cta": {
               "text": "Read the Playbook",
               "href": "https://www.pingcap.com/playbook/aurora-mysql-migration/"
-            }
+            },
+            "layout": "vertical"
           },
           {
+            "icon": "Layers",
             "title": "Build an MCP Server with Persistent State Using TiDB",
             "description": "Most MCP tutorials stop at simple tools that lose data on restart. This playbook covers how to build an MCP server in Python, connect it to TiDB Cloud Zero for persistent SQL state, and manage session history, tool outputs, and agent memory as you move from prototype to production.",
-            "layout": "vertical",
             "cta": {
               "text": "Read the Playbook",
               "href": "https://www.pingcap.com/playbook/build-mcp-server/"
             },
-            "icon": "Layers"
+            "layout": "vertical"
+          },
+          {
+            "title": "Lovable AI App Builder: What to Do After You Ship",
+            "description": "Shipping an app with Lovable is the hard first step. This playbook covers how to get it launch-ready, how Lovable apps store data, the signals that your database needs to scale writes, and how engineering teams can move the data layer to TiDB Cloud when the time comes.",
+            "layout": "vertical",
+            "icon": "Rocket",
+            "cta": {
+              "text": "Read the Playbook",
+              "href": "https://www.pingcap.com/playbook/lovable-ai-app-builder-post-launch-guide/"
+            }
           }
         ],
         "columns": 2

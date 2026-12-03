@@ -53,7 +53,7 @@ const dsl: PageDSL = {
     createdBy: 'a.hire@pingcap.com',
     createdAt: '2026-10-15T21:05:45.434Z',
     modifiedBy: 'a.hire@pingcap.com',
-    modifiedAt: '2026-10-15T21:05:45.434Z',
+    modifiedAt: '2026-12-03T22:26:57.179Z',
   },
   sections: [
     {
@@ -205,6 +205,17 @@ const dsl: PageDSL = {
             cta: {
               text: 'Read the Playbook',
               href: 'https://www.pingcap.com/playbook/build-mcp-server/',
+            },
+            layout: 'vertical',
+          },
+          {
+            icon: 'Rocket',
+            title: 'Lovable AI App Builder: What to Do After You Ship',
+            description:
+              'Shipping an app with Lovable is the hard first step. This playbook covers how to get it launch-ready, how Lovable apps store data, the signals that your database needs to scale writes, and how engineering teams can move the data layer to TiDB Cloud when the time comes.',
+            cta: {
+              text: 'Read the Playbook',
+              href: 'https://www.pingcap.com/playbook/lovable-ai-app-builder-post-launch-guide/',
             },
             layout: 'vertical',
           },
