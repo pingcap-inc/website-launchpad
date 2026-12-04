@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Move a Lovable AI App to Production with TiDB | TiDB',
   description:
     'Step-by-step guide to scaling Lovable AI app builder prototypes into production apps. Learn when to migrate from Supabase to TiDB for horizontal write scaling.',
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
   alternates: {
     canonical: 'https://www.pingcap.com/playbook/moving-lovable-ai-app-to-production-with-tidb/',
   },
@@ -55,6 +55,7 @@ const dsl: PageDSL = {
     description:
       'Step-by-step guide to scaling Lovable AI app builder prototypes into production apps. Learn when to migrate from Supabase to TiDB for horizontal write scaling.',
     canonical: '/playbook/moving-lovable-ai-app-to-production-with-tidb/',
+    unlisted: true,
     createdBy: 'a.hire@pingcap.com',
     createdAt: '2026-11-17T22:34:06.839Z',
     modifiedBy: 'a.hire@pingcap.com',
