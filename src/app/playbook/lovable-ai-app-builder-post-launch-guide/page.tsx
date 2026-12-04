@@ -61,7 +61,7 @@ const dsl: PageDSL = {
     modifiedAt: '2026-12-03T22:45:21.270Z',
     card: {
       summary:
-        "Shipping a Lovable app is the easy part. This playbook covers what to do after launch: getting production-ready, understanding where your data actually lives, spotting the signals that you're outgrowing the default stack, and knowing when to move to TiDB.",
+        'Shipping an app with Lovable is the hard first step. This playbook covers how to get it launch-ready, how Lovable apps store data, the signals that your database needs to scale writes, and how engineering teams can move the data layer to TiDB Cloud when the time comes.',
     },
   },
   sections: [
