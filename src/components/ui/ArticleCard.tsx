@@ -1,5 +1,5 @@
-import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { SecondaryButton } from '@/components/ui/SecondaryButton'
 import { externalLinkProps } from '@/lib/links'
 import { safeHref } from '@/lib/security/sanitize'
 
@@ -82,14 +82,11 @@ export function ArticleCard({
           >
             {description}
           </p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-8 text-body-md font-bold text-text-inverse">
+          {/* A span, not a link: the whole card is already the <a>. Hovering the
+              card plays the button's arrow animation via the card's `group`. */}
+          <SecondaryButton as="span" className="mt-auto self-start pt-8">
             {ctaText}
-            <ArrowRight
-              strokeWidth={1.5}
-              aria-hidden
-              className="h-4 w-4 transition-transform duration-200 ease-in-out group-hover:translate-x-1"
-            />
-          </span>
+          </SecondaryButton>
         </div>
       </div>
     </a>
