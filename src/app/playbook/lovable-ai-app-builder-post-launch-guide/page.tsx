@@ -59,6 +59,10 @@ const dsl: PageDSL = {
     createdAt: '2026-11-23T22:24:18.328Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-12-03T22:45:21.270Z',
+    card: {
+      summary:
+        'Shipping an app with Lovable is the hard first step. This playbook covers how to get it launch-ready, how Lovable apps store data, the signals that your database needs to scale writes, and how engineering teams can move the data layer to TiDB Cloud when the time comes.',
+    },
   },
   sections: [
     {
@@ -92,11 +96,6 @@ const dsl: PageDSL = {
           {
             id: 'intro',
             label: 'Introduction',
-            level: 1,
-          },
-          {
-            id: 'jump-to-a-section',
-            label: 'Jump to a Section',
             level: 1,
           },
           {

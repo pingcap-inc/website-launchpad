@@ -55,6 +55,10 @@ const dsl: PageDSL = {
     description:
       'A weekend-ready AI app development guide. Go from idea to live app with agents, RAG, vector search, and TiDB Cloud on Kubernetes.',
     canonical: '/playbook/idea-to-live-app-weekend-app-development-guide/',
+    card: {
+      summary:
+        'AI coding assistants can generate an app quickly, but keeping it reliable as usage grows takes planning. This playbook covers how to scope, build, and deploy a live AI app in one weekend, with practical guidance on tool calling, RAG, vector search, production guardrails, and using TiDB Cloud to keep application data and embeddings in one scalable database.',
+    },
   },
   sections: [
     {

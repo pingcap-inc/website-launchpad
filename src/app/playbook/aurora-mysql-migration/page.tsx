@@ -53,6 +53,11 @@ const dsl: PageDSL = {
     description:
       'Hit Aurora’s limits? Migrate to TiDB— a distributed SQL database for MySQL horizontal scaling, higher write throughput, and simpler HA. Start your migration.',
     canonical: '/playbook/aurora-mysql-migration/',
+    card: {
+      title: 'Migrate from Aurora MySQL and Scale Writes Without Sharding',
+      summary:
+        "Aurora's single-writer limits can hold back growth. This playbook covers how to migrate from Aurora MySQL to TiDB with minimal downtime, scale reads and writes horizontally, and eliminate application-level sharding while keeping MySQL compatibility.",
+    },
   },
   sections: [
     {

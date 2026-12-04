@@ -55,6 +55,10 @@ const dsl: PageDSL = {
     description:
       'Stop midnight maintenance. TiDB’s online DDL keeps reads/writes live, so schema changes ship at lunch—no toolchain chaos, no lock drama. Try TiDB today.',
     canonical: '/playbook/schema-changes-midnight-maintenance/',
+    card: {
+      summary:
+        "Schema changes shouldn't mean midnight maintenance windows. This playbook covers how TiDB's built-in Online DDL lets you add indexes and modify billion-row tables without blocking reads and writes, eliminating external tools and reducing operational overhead.",
+    },
   },
   sections: [
     {

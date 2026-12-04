@@ -39,6 +39,19 @@ export interface PageMeta {
   createdAt?: string
   modifiedBy?: string
   modifiedAt?: string
+  // How this page appears as a card when a parent hub lists its child pages
+  // automatically (a featureGrid with `autoItemsFrom`, e.g. /playbook/).
+  card?: PageCard
+}
+
+/**
+ * The card a hub page shows for this page. Every field is optional: the title
+ * falls back to breadcrumbName → hero headline → pageName, and the summary to
+ * meta.description.
+ */
+export interface PageCard {
+  title?: string
+  summary?: string
 }
 
 export interface Cta {
@@ -253,6 +266,14 @@ export interface FeatureGridProps {
   itemLayout?: 'horizontal' | 'vertical'
   /** Icon size in px. Omit to use the icon's original size (24px for Lucide icons). */
   iconSize?: 32 | 48
+  /**
+   * Route path (e.g. "/playbook/") whose child pages are listed automatically,
+   * newest first, after any hand-written `items`. Resolved at build time from
+   * each child's page.dsl.json `meta.card`; see src/lib/child-page-cards.ts.
+   */
+  autoItemsFrom?: string
+  /** 'article' = icon-free linked cards, first one featured (content hubs). */
+  cardStyle?: 'icon' | 'article'
   className?: string
 }
 
@@ -263,6 +284,10 @@ export interface FeatureGridItem {
   description: string
   cta?: Cta
   layout?: 'horizontal' | 'vertical'
+  /** Article style: mono meta line (e.g. "Nov 24, 2026"). */
+  label?: string
+  /** Article style: short red tag (e.g. "New"). */
+  badge?: string
 }
 
 // ─── Feature Card ────────────────────────────────────────────────────────────
@@ -812,7 +837,7 @@ Available section types (choose appropriate mix):
     <span class="text-gradient-violet animate-glow-sweep">word</span>
   )
 - { type: "stats", props: { eyebrow?, title?, subtitle?, items: [{icon?, value, label, description?}], columns?: 2|3|4, className? } }
-- { type: "featureGrid", props: { eyebrow?, title, subtitle?, items: [{icon?, title, description, cta?: {text, href}, layout?: "horizontal"|"vertical"}], columns?: 2|3|4, viewMore?: {text, href}, itemLayout?: "horizontal"|"vertical", iconSize?: 32|48, className? } }
+- { type: "featureGrid", props: { eyebrow?, title, subtitle?, items: [{icon?, title, description, cta?: {text, href}, layout?: "horizontal"|"vertical", label?, badge?}], columns?: 2|3|4, viewMore?: {text, href}, itemLayout?: "horizontal"|"vertical", iconSize?: 32|48, autoItemsFrom?: "/parent-path/", cardStyle?: "icon"|"article", className? } }
 - { type: "featureCard", props: { eyebrow?, title, subtitle?, items: [{icon?, title, label?, description, borderColor?, href?, className?}], columns?: 2|3|4, borderStyle?: "gray"|"color", className? } }
 - { type: "caseStudyCards", props: { eyebrow?, title, items: [{badge?, logo?: { image: {assetId?, url}, alt?, width?, height? }, title, description, stats: [{value, label}], href?, cta?}], className? } }
 - { type: "featureTabs", props: { eyebrow?, title, subtitle?, tabs: [{id, label, description?, bullets?, primaryCta?, secondaryCta?, content?, image: { image: {assetId?, url}, alt?, width?, height? }}], autoSwitch?, autoSwitchInterval?, className? } }

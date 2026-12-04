@@ -34,6 +34,7 @@ const routes: Array<{
   { url: '/developers/migration-center/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/developers/learn/', priority: 0.7, changeFrequency: 'monthly' },
   // Content pages
+  { url: '/about-us/', priority: 0.6, changeFrequency: 'monthly' },
   { url: '/glossary/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/what-is-tidb/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/integrations/', priority: 0.8, changeFrequency: 'weekly' },
@@ -75,6 +76,14 @@ const routes: Array<{
     priority: 0.7,
     changeFrequency: 'monthly',
   },
+  // Integration pages
+  { url: '/truewatch-cloud-lake-integration/', priority: 0.7, changeFrequency: 'monthly' },
+  // Listicle pages
+  {
+    url: '/listicle/best-databases-for-ai-applications/',
+    priority: 0.7,
+    changeFrequency: 'monthly',
+  },
   // Playbook pages
   { url: '/playbook/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/playbook/ai-agent-memory/', priority: 0.7, changeFrequency: 'monthly' },
@@ -89,6 +98,11 @@ const routes: Array<{
   },
   {
     url: '/playbook/idea-to-live-app-weekend-app-development-guide/',
+    priority: 0.7,
+    changeFrequency: 'monthly',
+  },
+  {
+    url: '/playbook/lovable-ai-app-builder-post-launch-guide/',
     priority: 0.7,
     changeFrequency: 'monthly',
   },
@@ -120,6 +134,13 @@ const routes: Array<{
     priority: 0.8,
     changeFrequency: 'monthly',
   },
+  { url: '/solutions/fintech/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/saas/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/e-commerce/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/modernize-mysql-workloads/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/enable-operational-intelligence/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/web3/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/solutions/lower-infrastructure-costs/', priority: 0.8, changeFrequency: 'monthly' },
   // Regional pages
   { url: '/latam/', priority: 0.8, changeFrequency: 'monthly' },
   // Campaign / program pages

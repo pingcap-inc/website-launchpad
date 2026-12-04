@@ -386,7 +386,7 @@ For `/tidb-cloud-filesystem-pricing-details/`:
 - The no-card limits bound capacity, not spending: nothing caps request volume or egress, so a single-region account can pass the credit on requests alone. Do not attribute the charge risk to using multiple regions — that reads as safety to anyone staying in one region. Multi-region is an additional case, not the mechanism.
 
 - Match the Lake pricing page's square pale-blue preview notice, with a separate bold title, preview-price statement, and Contact us link. Do not add a Price Protection Plan promise.
-- Keep the current pricing region in the hero: `Prices shown are for aws-us-east-1. Additional regions will be added over time.` Do not add a rollout date or infer that the priced region is the only available region.
+- Regions: the rate card is one table with one column per published region. It lists exactly the regions on the docs page [Regions and Limitations](https://docs.pingcap.com/tidbcloud-filesystem/filesystem-regions-and-limitations/) — as of 2026-12-01, `aws-us-east-1`, `aws-us-west-2`, `aws-ap-southeast-1` and `alicloud-ap-southeast-1`. **Do not publish `gcp-us-east1`**, even though the Product pricing source still lists it: Product asked for it to be removed on 2026-12-01 because it is a private region that is planned for retirement. Do not add a rollout date for new regions. (The earlier hero line `Prices shown are for aws-us-east-1…` was removed when the multi-region table shipped. Do not restore it.)
 - The reference notice links to `https://www.pingcap.com/contact-us/` without query parameters; preserve that destination unless a supported tracking parameter is explicitly requested.
 
 ---

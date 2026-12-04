@@ -246,6 +246,8 @@ function normalizeFeatureGridItem(value: unknown): FeatureGridItem | null {
     description: v.description ?? '',
     cta: v.cta,
     layout: v.layout,
+    label: typeof v.label === 'string' && v.label ? v.label : undefined,
+    badge: typeof v.badge === 'string' && v.badge ? v.badge : undefined,
   }
 }
 
@@ -419,6 +421,11 @@ function normalizeFeatureGridProps(value: unknown): FeatureGridProps {
     viewMore: v.viewMore,
     itemLayout: v.itemLayout,
     iconSize: v.iconSize,
+    autoItemsFrom:
+      typeof v.autoItemsFrom === 'string' && v.autoItemsFrom.trim()
+        ? v.autoItemsFrom.trim()
+        : undefined,
+    cardStyle: v.cardStyle === 'article' ? 'article' : undefined,
     className: typeof v.className === 'string' ? v.className : undefined,
   }
 }

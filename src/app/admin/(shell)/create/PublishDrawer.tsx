@@ -610,6 +610,36 @@ export function PublishDrawer({
             {ogImageWarning && <p className="text-label text-amber-600">{ogImageWarning}</p>}
           </div>
 
+          {/* Hub card — only meaningful for a page nested under a hub */}
+          {localSlug.includes('/') && (
+            <div className="space-y-2">
+              <p className="text-body-sm font-bold text-gray-700">Hub card</p>
+              <p className="text-label text-gray-400">
+                How this page appears on its parent hub (e.g. <code>/playbook/</code>) when the hub
+                lists its pages automatically. New pages show up there on the next deploy &mdash; no
+                hub edit needed.
+              </p>
+              <input
+                type="text"
+                value={dsl.meta.card?.title ?? ''}
+                onChange={(e) =>
+                  onMetaChange({ card: { ...dsl.meta.card, title: e.target.value || undefined } })
+                }
+                placeholder="Card title (defaults to the hero headline)"
+                className="w-full bg-white border border-gray-200 rounded px-2.5 py-1.5 text-body-sm text-gray-800 focus:outline-none focus:border-gray-400 transition-colors placeholder:text-gray-300"
+              />
+              <textarea
+                value={dsl.meta.card?.summary ?? ''}
+                onChange={(e) =>
+                  onMetaChange({ card: { ...dsl.meta.card, summary: e.target.value || undefined } })
+                }
+                rows={4}
+                placeholder="Card summary (defaults to the meta description)"
+                className="w-full bg-white border border-gray-200 rounded px-2.5 py-1.5 text-body-sm text-gray-800 focus:outline-none focus:border-gray-400 transition-colors resize-none placeholder:text-gray-300"
+              />
+            </div>
+          )}
+
           {/* Unlisted */}
           <div className="space-y-2">
             <label className="flex items-start gap-2.5 cursor-pointer">
