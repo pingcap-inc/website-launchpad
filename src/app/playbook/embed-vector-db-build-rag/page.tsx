@@ -57,6 +57,11 @@ const dsl: PageDSL = {
     createdAt: '2026-10-27T19:18:51.830Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-10-27T19:18:51.830Z',
+    card: {
+      title: 'Embed a Vector DB and Build RAG Faster with TiDB',
+      summary:
+        'Running MySQL for transactions and a separate vector store for embeddings is two systems to babysit. TiDB handles both. This covers the native HNSW vector index, how to query embeddings alongside SQL in one statement, and a working RAG pipeline end to end.',
+    },
   },
   sections: [
     {

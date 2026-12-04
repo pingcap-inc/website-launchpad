@@ -1,6 +1,7 @@
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SecondaryButton } from '@/components/ui/SecondaryButton'
 import { IconFeatureItem } from '@/components/ui/IconFeatureItem'
+import { ArticleCard } from '@/components/ui/ArticleCard'
 import { cn } from '@/lib/utils'
 
 interface Feature {
@@ -9,6 +10,10 @@ interface Feature {
   description: string | React.ReactNode
   cta?: { text: string; href: string }
   layout?: 'horizontal' | 'vertical'
+  /** Article style only: mono meta line, e.g. a publish date. */
+  label?: string
+  /** Article style only: short red tag, e.g. "New". */
+  badge?: string
 }
 
 interface FeaturesGridProps {
@@ -20,6 +25,12 @@ interface FeaturesGridProps {
   viewMore?: { text: string; href: string; className?: string }
   className?: string
   itemLayout?: 'horizontal' | 'vertical'
+  /**
+   * 'icon' (default): icon + text + button items.
+   * 'article': icon-free linked cards for content listings; the first item is
+   * a full-width featured card.
+   */
+  cardStyle?: 'icon' | 'article'
   dark?: boolean
 }
 
@@ -38,8 +49,39 @@ export function FeatureGridSection({
   viewMore,
   className,
   itemLayout = 'vertical',
+  cardStyle = 'icon',
   dark = false,
 }: FeaturesGridProps) {
+  if (cardStyle === 'article') {
+    return (
+      <div className={cn('space-y-16', className)}>
+        <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} />
+        <div className={cn('grid grid-cols-1 gap-6 lg:gap-8', colsMap[columns])}>
+          {features.map((feature, index) => (
+            <ArticleCard
+              key={feature.title}
+              title={feature.title}
+              description={feature.description}
+              href={feature.cta?.href ?? '#'}
+              ctaText={feature.cta?.text}
+              label={feature.label}
+              badge={feature.badge}
+              featured={index === 0}
+              className={index === 0 ? 'md:col-span-full' : undefined}
+            />
+          ))}
+        </div>
+        {viewMore && (
+          <div className="mt-12 flex justify-center">
+            <SecondaryButton href={viewMore.href} dark={dark} className={viewMore.className}>
+              {viewMore.text}
+            </SecondaryButton>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <div className={cn('space-y-16', className)}>
       <SectionHeader eyebrow={eyebrow} title={title} subtitle={subtitle} />
