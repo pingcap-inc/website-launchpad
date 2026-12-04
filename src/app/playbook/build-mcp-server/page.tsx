@@ -53,6 +53,11 @@ const dsl: PageDSL = {
     description:
       'Learn how to build MCP server tools with TiDB Cloud Zero, persistent SQL state, and a clear path from local testing to production.',
     canonical: '/playbook/build-mcp-server/',
+    card: {
+      title: 'Build an MCP Server with Persistent State Using TiDB',
+      summary:
+        'Most MCP tutorials stop at simple tools that lose data on restart. This playbook covers how to build an MCP server in Python, connect it to TiDB Cloud Zero for persistent SQL state, and manage session history, tool outputs, and agent memory as you move from prototype to production.',
+    },
   },
   sections: [
     {

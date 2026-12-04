@@ -424,6 +424,22 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         ],
       },
       {
+        type: 'select',
+        key: 'cardStyle',
+        label: 'Card Style',
+        noEmptyOption: true,
+        options: [
+          { label: 'Icon + text (default)', value: '' },
+          { label: 'Article cards (no icon, first featured)', value: 'article' },
+        ],
+      },
+      {
+        type: 'text',
+        key: 'autoItemsFrom',
+        label: 'Auto-list child pages of (path)',
+        placeholder: "e.g. /playbook/ — cards come from each child page's Hub card",
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Features',

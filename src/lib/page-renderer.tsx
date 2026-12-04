@@ -249,6 +249,7 @@ export const componentMap: Record<SectionType, ComponentEntry<any>> = {
       columns: props.columns,
       viewMore: props.viewMore,
       itemLayout: props.itemLayout,
+      cardStyle: props.cardStyle,
       className: props.className,
     }),
     defaultStyle: { background: 'primary', spacing: 'section' },

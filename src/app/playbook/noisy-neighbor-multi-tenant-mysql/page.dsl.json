@@ -3,7 +3,11 @@
   "meta": {
     "title": "TiDB's Noisy-Neighbor Playbook | TiDB",
     "description": "Learn how TiDB silences noisy neighbors in multi-tenant environments, ensuring consistent performance and reliability.",
-    "canonical": "/playbook/noisy-neighbor-multi-tenant-mysql/"
+    "canonical": "/playbook/noisy-neighbor-multi-tenant-mysql/",
+    "card": {
+      "title": "Silence the Noisy Neighbor in Multi-Tenant MySQL",
+      "summary": "One bad tenant shouldn't take down the rest. This covers how to detect the source, cap it with TiDB Resource Groups, and pin repeat offenders to their own nodes with Placement Rules."
+    }
   },
   "sections": [
     {

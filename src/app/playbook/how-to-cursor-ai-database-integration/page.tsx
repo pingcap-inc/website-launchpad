@@ -55,6 +55,11 @@ const dsl: PageDSL = {
     description:
       'Connect TiDB to Cursor for faster SQL, schema exploration, and AI coding. Show the exact setup path, common issues, and where TiDB fits best.',
     canonical: '/playbook/how-to-cursor-ai-database-integration/',
+    card: {
+      title: 'Connect Cursor to a Live Database Without Breaking Things',
+      summary:
+        'AI coding assistants hallucinate schema. MCP fixes that by giving Cursor live access to your tables, types, and relationships before it generates a query. This covers the full setup path for TiDB, the trust model, and what to review before any generated SQL touches production.',
+    },
   },
   sections: [
     {

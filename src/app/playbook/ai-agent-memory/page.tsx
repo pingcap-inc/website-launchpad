@@ -54,6 +54,10 @@ const dsl: PageDSL = {
     description:
       'Learn how ai agent memory works across working, short-term, and long-term memory, plus the architecture choices behind retrieval and state.',
     canonical: '/playbook/ai-agent-memory/',
+    card: {
+      summary:
+        "AI agents lose context when every session starts from scratch. This playbook covers how to design production-ready agent memory, manage short-term and long-term state, and use TiDB's SQL and vector search capabilities to store and retrieve context at scale.",
+    },
   },
   sections: [
     {

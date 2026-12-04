@@ -57,6 +57,11 @@ const dsl: PageDSL = {
     createdAt: '2026-11-02T17:26:56.301Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-11-02T17:26:56.301Z',
+    card: {
+      title: 'Build a Vibe Coding Stack That Holds Up in Production',
+      summary:
+        'AI-generated code ships fast and breaks in predictable ways. This covers the full stack: Next.js and TypeScript guardrails, how to set up AI coding agents with repo rules, and why TiDB Cloud handles your database, vector search, and RAG pipeline in one place — so you scale without a rewrite.',
+    },
   },
   sections: [
     {

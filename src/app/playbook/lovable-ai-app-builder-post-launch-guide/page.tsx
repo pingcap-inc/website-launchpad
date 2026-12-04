@@ -59,6 +59,10 @@ const dsl: PageDSL = {
     createdAt: '2026-11-23T22:24:18.328Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-11-23T22:25:16.766Z',
+    card: {
+      summary:
+        "Shipping a Lovable app is the easy part. This playbook covers what to do after launch: getting production-ready, understanding where your data actually lives, spotting the signals that you're outgrowing the default stack, and knowing when to move to TiDB.",
+    },
   },
   sections: [
     {

@@ -53,6 +53,11 @@ const dsl: PageDSL = {
     description:
       'Discover how TiDB helps you escape the MySQL sharding trap. Learn the benefits and get a clear migration path with this practical playbook.',
     canonical: '/playbook/escape-mysql-sharding-pain/',
+    card: {
+      title: 'Escape MySQL Sharding Pain and Scale Fast',
+      summary:
+        'Manual sharding creates problems faster than it solves them. This covers what it actually costs to maintain sharded MySQL, how TiDB handles distribution at the storage layer, and how to migrate without a maintenance window.',
+    },
   },
   sections: [
     {
