@@ -96,12 +96,15 @@ export function HeaderLanguageSwitcher({ language }: { language?: LanguageContro
       <ul
         id="header-language-options"
         className={cn(
-          'absolute left-0 top-[calc(100%+20px)] z-50 flex w-[100px] flex-col gap-2.5 border border-carbon-700 bg-bg-primary px-4 py-2.5',
-          // Bridges the 20px gap up to the button so a pointer moving down to
+          // 12px + the button's 8px bottom padding (py-2) = 20px below the
+          // button's content, as on www.pingcap.com, whose button has no
+          // vertical padding and uses a 20px gap.
+          'absolute left-0 top-[calc(100%+12px)] z-50 flex w-[100px] flex-col gap-2.5 border border-carbon-700 bg-bg-primary px-4 py-2.5',
+          // Bridges the 12px gap up to the button so a pointer moving down to
           // the list stays over the selector. It is anchored inside the 1px
           // border, so it spans that too, plus 2px of overlap so sub-pixel
           // rounding never leaves a strip between it and the button.
-          "before:absolute before:-left-px before:-right-px before:bottom-full before:h-[23px] before:content-['']",
+          "before:absolute before:-left-px before:-right-px before:bottom-full before:h-[15px] before:content-['']",
           // visibility keeps the closed list's links out of the tab order.
           open ? 'visible opacity-100' : 'invisible opacity-0 pointer-events-none'
         )}
