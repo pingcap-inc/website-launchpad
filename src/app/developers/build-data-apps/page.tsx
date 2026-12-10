@@ -109,11 +109,6 @@ const demoCards = [
     image: '/images/developers/demo-automotive.png',
     href: 'https://car-sales-insight.vercel.app/',
   },
-  {
-    title: 'Simple S&P500 Dashboard',
-    image: '/images/developers/demo-sp500.png',
-    href: 'https://sp500-insight.vercel.app/SP500',
-  },
 ]
 
 const localOrCloud = [
@@ -290,7 +285,7 @@ export default function BuildDataApplicationsPage() {
           >
             <div className="space-y-16">
               <SectionHeader title="Start with a Working Example" align="left" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {demoCards.map((card) => (
                   <DemoCard
                     key={card.title}
