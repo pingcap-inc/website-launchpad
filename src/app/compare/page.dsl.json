@@ -67,7 +67,8 @@
         "columns": 2,
         "borderStyle": "color",
         "autoItemsFrom": "/compare/",
-        "autoItemsGroup": "guide"
+        "autoItemsGroup": "guide",
+        "autoItemsCtaText": "Read"
       },
       "style": {
         "spacing": "section"

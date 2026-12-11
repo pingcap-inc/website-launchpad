@@ -170,12 +170,13 @@ function readChildCards(route: string): ChildCard[] {
 /** A child card in the item shape of the section it is listed in. */
 function toItem(type: string, props: AutoProps, c: ChildCard): FeatureGridItem | FeatureCardItem {
   if (type === 'featureCard') {
-    // The featureCard is itself the link and has no button or badge.
+    // The featureCard is itself the link; the button is optional, with no badge.
     return {
       title: c.item.title,
       label: c.item.label,
       description: c.item.description,
       href: c.href,
+      ctaText: (props as FeatureCardProps).autoItemsCtaText,
     }
   }
   const ctaText = (props as FeatureGridProps).autoItemsCtaText || DEFAULT_CTA_TEXT

@@ -520,6 +520,12 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         placeholder: 'e.g. guide — leave empty to list every child page',
       },
       {
+        type: 'text',
+        key: 'autoItemsCtaText',
+        label: 'Auto-listed card button text',
+        placeholder: 'e.g. Read — leave empty for no button',
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Cards',
@@ -531,6 +537,7 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
           { type: 'text', key: 'label', label: 'Label' },
           { type: 'textarea', key: 'description', label: 'Description', rows: 2 },
           { type: 'text', key: 'href', label: 'Link' },
+          { type: 'text', key: 'ctaText', label: 'Button Text' },
         ],
       },
       {

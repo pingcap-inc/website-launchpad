@@ -126,6 +126,7 @@ const dsl: PageDSL = {
         borderStyle: 'color',
         autoItemsFrom: '/compare/',
         autoItemsGroup: 'guide',
+        autoItemsCtaText: 'Read',
       },
       style: {
         spacing: 'section',
