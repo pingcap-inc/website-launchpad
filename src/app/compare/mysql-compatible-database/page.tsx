@@ -58,7 +58,6 @@ const dsl: PageDSL = {
       summary:
         "MySQL compatibility doesn't mean MySQL behavior. Covers forks, managed services, sharding tools, and distributed SQL and what each one costs you at scale.",
       group: 'guide',
-      icon: 'Package',
     },
   },
   sections: [

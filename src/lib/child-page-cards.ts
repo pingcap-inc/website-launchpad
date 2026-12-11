@@ -6,7 +6,7 @@
  * to the hub without editing the hub. Each child describes its own card in its
  * page.dsl.json `meta.card` (see PageCard in dsl-schema.ts).
  *
- * featureCard sections can list children too (with the card's `icon`). A hub
+ * featureCard sections can list children too (icon-free cards). A hub
  * can split its children across several sections (/compare/ has
  * "head-to-head" and "guide"): each section sets `autoItemsGroup`, and a child
  * goes to the section matching its `meta.card.group`. A child whose group
@@ -26,20 +26,14 @@ import type {
   FeatureGridItem,
   FeatureGridProps,
   HeroProps,
-  IconName,
   PageDSL,
 } from './dsl-schema'
-import { ALL_ICON_NAMES } from './dsl-schema'
 
 const APP_DIR = path.join(process.cwd(), 'src/app')
 const SAFE_ROUTE = /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/
 
 /** CTA label when the section sets no `autoItemsCtaText`. */
 const DEFAULT_CTA_TEXT = 'Read more'
-
-/** featureCard cards always show an icon; this one when the page picked none. */
-const DEFAULT_CARD_ICON: IconName = 'Lightbulb'
-const ICON_NAMES = new Set<string>(ALL_ICON_NAMES)
 
 /** Section types that can list child pages automatically. */
 const AUTO_TYPES = new Set(['featureGrid', 'featureCard'])
@@ -48,7 +42,6 @@ type AutoProps = FeatureGridProps | FeatureCardProps
 interface ChildCard {
   item: FeatureGridItem
   group?: string
-  icon?: IconName
   href: string
   published?: string
   slug: string
@@ -151,8 +144,6 @@ function readChildCards(route: string): ChildCard[] {
       slug: entry.name,
       href,
       group: card.group?.trim() || undefined,
-      // Only a known icon name; anything else falls back to the default.
-      icon: card.icon && ICON_NAMES.has(card.icon) ? card.icon : undefined,
       published,
       item: {
         title,
@@ -181,7 +172,6 @@ function toItem(type: string, props: AutoProps, c: ChildCard): FeatureGridItem |
   if (type === 'featureCard') {
     // The featureCard is itself the link and has no button or badge.
     return {
-      icon: c.icon || DEFAULT_CARD_ICON,
       title: c.item.title,
       label: c.item.label,
       description: c.item.description,

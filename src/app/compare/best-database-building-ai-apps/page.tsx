@@ -59,7 +59,6 @@ const dsl: PageDSL = {
       summary:
         'A practical comparison of 10 databases for RAG pipelines, vector search, and real-time AI workloads. Covers SQL support, ACID compliance, scalability, and when to use a unified platform vs. purpose-built tools.',
       group: 'guide',
-      icon: 'FileCode',
     },
   },
   sections: [

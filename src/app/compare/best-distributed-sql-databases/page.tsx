@@ -58,7 +58,6 @@ const dsl: PageDSL = {
       summary:
         'A workload-first comparison of leading distributed SQL databases. Covers architecture, consistency guarantees, ecosystem fit, and when each is the right call.',
       group: 'guide',
-      icon: 'Layers',
     },
   },
   sections: [

@@ -59,11 +59,6 @@ export interface PageCard {
    * left off the hub.
    */
   group?: string
-  /**
-   * Lucide icon name, for hubs whose cards show icons (featureCard sections,
-   * e.g. the /compare/ guides). Ignored by article cards.
-   */
-  icon?: IconName
 }
 
 export interface Cta {

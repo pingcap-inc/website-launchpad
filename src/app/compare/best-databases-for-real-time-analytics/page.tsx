@@ -60,7 +60,6 @@ const dsl: PageDSL = {
       summary:
         'Query latency, data freshness, and concurrency under load. Covers pure OLAP engines, streaming-first systems, and HTAP databases — and when each architecture is the right call.',
       group: 'guide',
-      icon: 'TrendingUp',
     },
   },
   sections: [

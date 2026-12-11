@@ -58,7 +58,6 @@ const dsl: PageDSL = {
       summary:
         'What it actually means to run transactions and analytics on the same live data. Covers architecture trade-offs, freshness guarantees, and how HTAP compares to a dedicated pipeline.',
       group: 'guide',
-      icon: 'Puzzle',
     },
   },
   sections: [

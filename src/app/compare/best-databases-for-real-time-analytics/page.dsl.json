@@ -7,8 +7,7 @@
     "card": {
       "title": "Best Databases for Real-Time Analytics",
       "summary": "Query latency, data freshness, and concurrency under load. Covers pure OLAP engines, streaming-first systems, and HTAP databases — and when each architecture is the right call.",
-      "group": "guide",
-      "icon": "TrendingUp"
+      "group": "guide"
     }
   },
   "sections": [
