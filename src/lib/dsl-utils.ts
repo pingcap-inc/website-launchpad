@@ -434,6 +434,7 @@ function normalizeFeatureGridProps(value: unknown): FeatureGridProps {
         ? v.autoItemsCtaText.trim()
         : undefined,
     cardStyle: v.cardStyle === 'article' ? 'article' : undefined,
+    borderStyle: v.borderStyle === 'color' ? 'color' : undefined,
     className: typeof v.className === 'string' ? v.className : undefined,
   }
 }

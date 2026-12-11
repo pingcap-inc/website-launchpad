@@ -434,6 +434,16 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         ],
       },
       {
+        type: 'select',
+        key: 'borderStyle',
+        label: 'Article Card Border',
+        noEmptyOption: true,
+        options: [
+          { label: 'Gray (default)', value: '' },
+          { label: 'Brand colors (rotating)', value: 'color' },
+        ],
+      },
+      {
         type: 'text',
         key: 'autoItemsFrom',
         label: 'Auto-list child pages of (path)',

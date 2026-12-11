@@ -68,7 +68,8 @@
         "autoItemsFrom": "/compare/",
         "autoItemsGroup": "guide",
         "autoItemsCtaText": "Read the Guide",
-        "cardStyle": "article"
+        "cardStyle": "article",
+        "borderStyle": "color"
       },
       "style": {
         "spacing": "section"

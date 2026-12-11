@@ -29,7 +29,8 @@ const colsMap = {
   4: 'md:grid-cols-2 lg:grid-cols-4',
 }
 
-const borderColorOrder = [
+/** Rotating brand border colors for borderStyle 'color' (also used by FeatureGridSection). */
+export const borderColorOrder = [
   'border-brand-red-medium',
   'border-brand-violet-medium',
   'border-brand-blue-medium',

@@ -14,6 +14,8 @@ interface ArticleCardProps {
   badge?: string
   /** Wide layout for the lead card: title and summary side by side on desktop. */
   featured?: boolean
+  /** Border color class, e.g. 'border-brand-violet-medium'. Defaults to gray. */
+  borderColor?: string
   className?: string
 }
 
@@ -29,6 +31,7 @@ export function ArticleCard({
   label,
   badge,
   featured = false,
+  borderColor,
   className,
 }: ArticleCardProps) {
   const href = safeHref(rawHref)
@@ -38,8 +41,10 @@ export function ArticleCard({
       href={href}
       {...externalLinkProps(href)}
       className={cn(
-        'group relative flex h-full flex-col border border-carbon-800 bg-bg-surface p-8 lg:p-10',
-        'transition-[transform,border-color] duration-200 ease-in-out hover:-translate-y-2 hover:border-carbon-600',
+        'group relative flex h-full flex-col border bg-bg-surface p-8 lg:p-10',
+        'transition-[transform,border-color] duration-200 ease-in-out hover:-translate-y-2',
+        // A colored border keeps its color on hover; the gray one lightens.
+        borderColor ?? 'border-carbon-800 hover:border-carbon-600',
         className
       )}
     >
