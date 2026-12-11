@@ -440,6 +440,18 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         placeholder: "e.g. /playbook/ — cards come from each child page's Hub card",
       },
       {
+        type: 'text',
+        key: 'autoItemsGroup',
+        label: 'Only list Hub group',
+        placeholder: 'e.g. guide — leave empty to list every child page',
+      },
+      {
+        type: 'text',
+        key: 'autoItemsCtaText',
+        label: 'Auto-listed card button text',
+        placeholder: 'Read more',
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Features',
@@ -496,6 +508,24 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         ],
       },
       {
+        type: 'text',
+        key: 'autoItemsFrom',
+        label: 'Auto-list child pages of (path)',
+        placeholder: "e.g. /compare/ — cards come from each child page's Hub card",
+      },
+      {
+        type: 'text',
+        key: 'autoItemsGroup',
+        label: 'Only list Hub group',
+        placeholder: 'e.g. guide — leave empty to list every child page',
+      },
+      {
+        type: 'text',
+        key: 'autoItemsCtaText',
+        label: 'Auto-listed card button text',
+        placeholder: 'e.g. Read — leave empty for no button',
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Cards',
@@ -507,6 +537,7 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
           { type: 'text', key: 'label', label: 'Label' },
           { type: 'textarea', key: 'description', label: 'Description', rows: 2 },
           { type: 'text', key: 'href', label: 'Link' },
+          { type: 'text', key: 'ctaText', label: 'Button Text' },
         ],
       },
       {

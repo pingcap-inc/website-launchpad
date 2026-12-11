@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { JsonLd } from '@/components/ui/JsonLd'
 import { buildPageSchema, withFaqFromDSL } from '@/lib/schema'
 import { PageRenderer } from '@/lib/page-renderer'
+import { resolveAutoItems } from '@/lib/child-page-cards'
 import type { PageDSL } from '@/lib/dsl-schema'
 
 export const metadata: Metadata = {
@@ -101,112 +102,12 @@ const dsl: PageDSL = {
         title: 'Detailed Workload-Driven Comparisons',
         subtitle:
           'Each comparison covers architecture, scalability, ACID behavior, HA, TCO, and a clear verdict for your use case.',
-        items: [
-          {
-            icon: 'Database',
-            title: 'TiDB vs MySQL',
-            description:
-              "Scale-out writes, HTAP, and distributed transactions vs. MySQL's single-primary simplicity. The definitive guide for teams hitting write limits or approaching sharding.",
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/mysql-vs-tidb/',
-            },
-          },
-          {
-            icon: 'Cloud',
-            title: 'TiDB vs Amazon Aurora',
-            description:
-              "Cloud-native distributed SQL vs. AWS's managed MySQL and Postgres. Covers TCO at scale, multi-region writes, HTAP, and what changes when Aurora's per-IO pricing meets your growth curve.",
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/amazon-aurora-vs-tidb/',
-            },
-          },
-          {
-            icon: 'Cpu',
-            title: 'TiDB vs CockroachDB',
-            description:
-              'Both are distributed SQL, but the architectural choices diverge fast. MySQL vs. PostgreSQL wire protocol, HTAP vs. OLTP-only, and how each handles Kubernetes operations and licensing.',
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/cockroachdb-vs-tidb/',
-            },
-          },
-          {
-            icon: 'Server',
-            title: 'TiDB vs YugabyteDB',
-            description:
-              'Two open-source distributed SQL databases that look similar on paper. Differences emerge in HTAP support, MySQL vs. PostgreSQL compatibility, licensing, and operational footprint.',
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/yugabytedb-vs-tidb/',
-            },
-          },
-          {
-            icon: 'Layers',
-            title: 'TiDB vs PostgreSQL',
-            description:
-              'When Postgres hits its scaling limits (single-primary writes, vacuum overhead, sharding pain), distributed SQL becomes the conversation. Covers horizontal scaling, HTAP, and a realistic migration path.',
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/tidb-vs-postgresql-2026-comparison-guide/',
-            },
-            layout: 'vertical',
-          },
-          {
-            icon: 'Table',
-            title: 'TiDB vs Vitess',
-            description:
-              "Vitess adds sharding on top of MySQL. TiDB replaces the stack entirely. If you're hitting MySQL's write limits and weighing your options, this covers what that difference means in practice: consistency, ops overhead, and which one fits your team.",
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/vitess-vs-tidb/',
-            },
-            layout: 'vertical',
-          },
-          {
-            title: 'TiDB vs OceanBase',
-            description:
-              'Two distributed SQL databases, different design centers. OceanBase for peak OLTP and Oracle replacement. TiDB when you need transactions and real-time analytics on the same data.',
-            cta: {
-              text: 'Compare',
-              href: 'https://www.pingcap.com/compare/tidb-vs-oceanbase/',
-            },
-            layout: 'vertical',
-          },
-          {
-            title: 'TiDB vs PlanetScale',
-            description:
-              'Vitess-based MySQL with schema branching and provisioned capacity vs. distributed SQL that scales without a sharding key. Covers PlanetScale’s retired free tier, PlanetScale Postgres, HTAP, and pricing for MySQL teams planning their next move.',
-            cta: {
-              text: 'Compare',
-              href: '/compare/planetscale-alternatives/',
-            },
-            layout: 'vertical',
-          },
-          {
-            title: 'MongoDB vs MySQL',
-            description:
-              'Document model vs. relational model across schema, joins, transactions, sharding, and reporting. For teams deciding whether their data is self-contained documents or connected entities, plus where TiDB fits when you need MySQL compatibility with horizontal scale.',
-            cta: {
-              text: 'Compare',
-              href: '/compare/mongodb-vs-mysql/',
-            },
-            layout: 'vertical',
-          },
-          {
-            title: 'TiDB Cloud Zero vs Supabase',
-            description:
-              'A bundled Postgres backend with auth, storage, and realtime vs. an instant MySQL-compatible SQL and vector database that agents can provision without signup. Covers agent state, MCP workflows, multi-tenant scale, and billing shape for AI agent backends.',
-            cta: {
-              text: 'Compare',
-              href: '/compare/supabase-alternative/',
-            },
-            layout: 'vertical',
-          },
-        ],
+        items: [],
         columns: 2,
-        itemLayout: 'vertical',
+        autoItemsFrom: '/compare/',
+        autoItemsGroup: 'head-to-head',
+        autoItemsCtaText: 'Read the Comparison',
+        cardStyle: 'article',
       },
       style: {
         spacing: 'section',
@@ -220,66 +121,12 @@ const dsl: PageDSL = {
         title: 'Not Sure Which Database to Shortlist?',
         subtitle:
           'Coverage by workload, not by vendor. Each guide compares the leading options against the criteria that actually matter for that use case.',
-        items: [
-          {
-            icon: 'Layers',
-            title: 'Best Distributed SQL Databases (2026)',
-            description:
-              'A workload-first comparison of leading distributed SQL databases. Covers architecture, consistency guarantees, ecosystem fit, and when each is the right call.',
-            href: 'https://www.pingcap.com/compare/best-distributed-sql-databases/',
-          },
-          {
-            icon: 'Bot',
-            title: 'Best Database for AI Agents (2026)',
-            description:
-              'What agents actually need from a database: durable memory, vector search, ACID state, and the throughput to run hundreds in parallel. Compares TiDB, Pinecone, Redis, pgvector, Milvus, and MongoDB.',
-            href: 'https://www.pingcap.com/compare/best-database-for-ai-agents/',
-          },
-          {
-            icon: 'GitBranch',
-            title: 'Best Vector Database for RAG (2026)',
-            description:
-              'Retrieval quality, metadata filtering, hybrid search, and production readiness. Updated quarterly to reflect real vendor capability changes.',
-            href: 'https://www.pingcap.com/compare/best-vector-database/',
-          },
-          {
-            icon: 'Building',
-            title: 'Best Databases for SaaS at Scale',
-            description:
-              'Multi-tenant isolation, horizontal scaling, schema flexibility, and cost predictability for SaaS applications hitting growth inflection points.',
-            href: 'https://www.pingcap.com/compare/best-databases-for-saas-applications-at-scale/',
-          },
-          {
-            icon: 'FileCode',
-            title: 'Best Database for AI Applications',
-            description:
-              'A practical comparison of 10 databases for RAG pipelines, vector search, and real-time AI workloads. Covers SQL support, ACID compliance, scalability, and when to use a unified platform vs. purpose-built tools.',
-            href: 'https://www.pingcap.com/compare/best-database-building-ai-apps/',
-          },
-          {
-            icon: 'Package',
-            title: 'Best MySQL-Compatible Databases',
-            description:
-              "MySQL compatibility doesn't mean MySQL behavior. Covers forks, managed services, sharding tools, and distributed SQL and what each one costs you at scale.",
-            href: 'https://www.pingcap.com/compare/mysql-compatible-database',
-          },
-          {
-            icon: 'TrendingUp',
-            title: 'Best Databases for Real-Time Analytics',
-            description:
-              'Query latency, data freshness, and concurrency under load. Covers pure OLAP engines, streaming-first systems, and HTAP databases — and when each architecture is the right call.',
-            href: 'https://www.pingcap.com/compare/best-databases-for-real-time-analytics/',
-          },
-          {
-            icon: 'Puzzle',
-            title: 'Best HTAP Database',
-            description:
-              'What it actually means to run transactions and analytics on the same live data. Covers architecture trade-offs, freshness guarantees, and how HTAP compares to a dedicated pipeline.',
-            href: 'https://www.pingcap.com/compare/htap-database/',
-          },
-        ],
+        items: [],
         columns: 2,
         borderStyle: 'color',
+        autoItemsFrom: '/compare/',
+        autoItemsGroup: 'guide',
+        autoItemsCtaText: 'Read',
       },
       style: {
         spacing: 'section',
@@ -409,7 +256,7 @@ export default function GeneratedPage() {
   return (
     <>
       <JsonLd data={withFaqFromDSL(schema, dsl)} />
-      <PageRenderer dsl={dsl} withChrome />
+      <PageRenderer dsl={resolveAutoItems(dsl)} withChrome />
     </>
   )
 }

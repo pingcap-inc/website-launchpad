@@ -59,6 +59,12 @@ const dsl: PageDSL = {
     createdAt: '2026-10-27T21:20:11.736Z',
     modifiedBy: 'liwen.xu@pingcap.com',
     modifiedAt: '2026-10-28T09:00:33.096Z',
+    card: {
+      title: 'TiDB vs PostgreSQL',
+      summary:
+        'When Postgres hits its scaling limits (single-primary writes, vacuum overhead, sharding pain), distributed SQL becomes the conversation. Covers horizontal scaling, HTAP, and a realistic migration path.',
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

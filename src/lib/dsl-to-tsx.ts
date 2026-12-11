@@ -2,7 +2,7 @@
  * Converts a PageDSL object into a complete Next.js page.tsx string.
  * This is used at publish time — never at runtime.
  */
-import type { PageDSL, HeroProps, FeatureGridProps } from './dsl-schema'
+import type { PageDSL, HeroProps, FeatureGridProps, FeatureCardProps } from './dsl-schema'
 import { normalizeDSL } from './dsl-utils'
 import { safeCanonicalPath } from './security/sanitize'
 
@@ -59,10 +59,13 @@ export function dslToTsx(dsl: PageDSL, slug: string): string {
   // schema with withFaqFromDSL — so import and apply it only when one exists.
   const hasFaq = sections.some((s) => s.type === 'faq')
 
-  // A featureGrid that lists child pages automatically (e.g. the /playbook/
-  // hub) is expanded at build time from the children's page.dsl.json files.
+  // A featureGrid or featureCard section that lists child pages automatically
+  // (the /playbook/ and /compare/ hubs) is expanded at build time from the
+  // children's page.dsl.json files.
   const hasAutoItems = sections.some(
-    (s) => s.type === 'featureGrid' && Boolean((s.props as FeatureGridProps).autoItemsFrom)
+    (s) =>
+      (s.type === 'featureGrid' || s.type === 'featureCard') &&
+      Boolean((s.props as FeatureGridProps | FeatureCardProps).autoItemsFrom)
   )
 
   // Page-specific social card, falling back to the site default. Read from the

@@ -59,6 +59,12 @@ const dsl: PageDSL = {
     createdAt: '2026-10-30T16:52:40.775Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-10-30T16:52:40.775Z',
+    card: {
+      title: 'Best Databases for SaaS at Scale',
+      summary:
+        'Multi-tenant isolation, horizontal scaling, schema flexibility, and cost predictability for SaaS applications hitting growth inflection points.',
+      group: 'guide',
+    },
   },
   sections: [
     {

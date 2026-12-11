@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Discover the top vector databases for RAG applications in 2026, including TiDB Vector Search. Find the best fit for your AI workloads.',
     canonical: '/compare/best-vector-database/',
+    card: {
+      title: 'Best Vector Database for RAG (2026)',
+      summary:
+        'Retrieval quality, metadata filtering, hybrid search, and production readiness. Updated quarterly to reflect real vendor capability changes.',
+      group: 'guide',
+    },
   },
   sections: [
     {

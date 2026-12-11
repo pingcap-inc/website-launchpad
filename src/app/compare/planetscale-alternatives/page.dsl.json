@@ -7,7 +7,12 @@
     "createdBy": "brian.foster@pingcap.com",
     "createdAt": "2026-10-14T14:54:53.227Z",
     "modifiedBy": "brian.foster@pingcap.com",
-    "modifiedAt": "2026-10-20T18:29:04.974Z"
+    "modifiedAt": "2026-10-20T18:29:04.974Z",
+    "card": {
+      "title": "TiDB vs PlanetScale",
+      "summary": "Vitess-based MySQL with schema branching and provisioned capacity vs. distributed SQL that scales without a sharding key. Covers PlanetScale’s retired free tier, PlanetScale Postgres, HTAP, and pricing for MySQL teams planning their next move.",
+      "group": "head-to-head"
+    }
   },
   "sections": [
     {
