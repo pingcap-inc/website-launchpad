@@ -55,6 +55,12 @@ const dsl: PageDSL = {
     description:
       'Compare the top 7 databases for real-time analytics in 2026. Find the best OLAP, streaming, and HTAP tools for your low-latency dashboards.',
     canonical: '/compare/best-databases-for-real-time-analytics/',
+    card: {
+      title: 'Best Databases for Real-Time Analytics',
+      summary:
+        'Query latency, data freshness, and concurrency under load. Covers pure OLAP engines, streaming-first systems, and HTAP databases — and when each architecture is the right call.',
+      group: 'guide',
+    },
   },
   sections: [
     {

@@ -52,6 +52,13 @@ export interface PageMeta {
 export interface PageCard {
   title?: string
   summary?: string
+  /**
+   * Which of the hub's auto-listed sections shows this card, matched against
+   * a section's `autoItemsGroup` (e.g. "head-to-head" or "guide" on /compare/).
+   * Unset or unknown → the hub's first auto-listed section, so a page is never
+   * left off the hub.
+   */
+  group?: string
 }
 
 export interface Cta {
@@ -272,6 +279,14 @@ export interface FeatureGridProps {
    * each child's page.dsl.json `meta.card`; see src/lib/child-page-cards.ts.
    */
   autoItemsFrom?: string
+  /**
+   * Only list children whose `meta.card.group` matches. Omit to list every
+   * child. Children whose group matches no section on the hub fall back to
+   * the first section listing the same path.
+   */
+  autoItemsGroup?: string
+  /** CTA label on auto-listed cards (default "Read more"). */
+  autoItemsCtaText?: string
   /** 'article' = icon-free linked cards, first one featured (content hubs). */
   cardStyle?: 'icon' | 'article'
   className?: string

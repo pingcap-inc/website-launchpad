@@ -440,6 +440,18 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         placeholder: "e.g. /playbook/ — cards come from each child page's Hub card",
       },
       {
+        type: 'text',
+        key: 'autoItemsGroup',
+        label: 'Only list Hub group',
+        placeholder: 'e.g. guide — leave empty to list every child page',
+      },
+      {
+        type: 'text',
+        key: 'autoItemsCtaText',
+        label: 'Auto-listed card button text',
+        placeholder: 'Read more',
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Features',

@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Compare top distributed SQL databases for global scale, ACID transactions, HTAP, and cloud options. See tradeoffs and try TiDB Cloud.',
     canonical: '/compare/best-distributed-sql-databases/',
+    card: {
+      title: 'Best Distributed SQL Databases (2026)',
+      summary:
+        'A workload-first comparison of leading distributed SQL databases. Covers architecture, consistency guarantees, ecosystem fit, and when each is the right call.',
+      group: 'guide',
+    },
   },
   sections: [
     {

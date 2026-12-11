@@ -57,6 +57,12 @@ const dsl: PageDSL = {
     createdAt: '2026-10-22T22:18:04.756Z',
     modifiedBy: 'liwen.xu@pingcap.com',
     modifiedAt: '2026-10-23T01:51:40.847Z',
+    card: {
+      title: 'MongoDB vs MySQL',
+      summary:
+        'Document model vs. relational model across schema, joins, transactions, sharding, and reporting. For teams deciding whether their data is self-contained documents or connected entities, plus where TiDB fits when you need MySQL compatibility with horizontal scale.',
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

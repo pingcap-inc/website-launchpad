@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Compare TiDB and Amazon Aurora 2026 for platform teams. Learn which distributed SQL database fits your scaling and operational needs.',
     canonical: '/compare/amazon-aurora-vs-tidb/',
+    card: {
+      title: 'TiDB vs Amazon Aurora',
+      summary:
+        "Cloud-native distributed SQL vs. AWS's managed MySQL and Postgres. Covers TCO at scale, multi-region writes, HTAP, and what changes when Aurora's per-IO pricing meets your growth curve.",
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

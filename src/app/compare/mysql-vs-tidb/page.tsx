@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       "Compare TiDB and MySQL 2026 for scalable database performance and features. Find out which is better for your platform team's needs.",
     canonical: '/compare/mysql-vs-tidb/',
+    card: {
+      title: 'TiDB vs MySQL',
+      summary:
+        "Scale-out writes, HTAP, and distributed transactions vs. MySQL's single-primary simplicity. The definitive guide for teams hitting write limits or approaching sharding.",
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

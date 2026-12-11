@@ -3,7 +3,12 @@
   "meta": {
     "title": "Best Databases for AI Applications (2026) | TiDB",
     "description": "Discover the top databases for AI apps in 2026. Compare TiDB, Pinecone, Weaviate, and more for RAG, vector search, and real-time data.",
-    "canonical": "/compare/best-database-building-ai-apps/"
+    "canonical": "/compare/best-database-building-ai-apps/",
+    "card": {
+      "title": "Best Database for AI Applications",
+      "summary": "A practical comparison of 10 databases for RAG pipelines, vector search, and real-time AI workloads. Covers SQL support, ACID compliance, scalability, and when to use a unified platform vs. purpose-built tools.",
+      "group": "guide"
+    }
   },
   "sections": [
     {

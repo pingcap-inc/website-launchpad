@@ -425,6 +425,14 @@ function normalizeFeatureGridProps(value: unknown): FeatureGridProps {
       typeof v.autoItemsFrom === 'string' && v.autoItemsFrom.trim()
         ? v.autoItemsFrom.trim()
         : undefined,
+    autoItemsGroup:
+      typeof v.autoItemsGroup === 'string' && v.autoItemsGroup.trim()
+        ? v.autoItemsGroup.trim()
+        : undefined,
+    autoItemsCtaText:
+      typeof v.autoItemsCtaText === 'string' && v.autoItemsCtaText.trim()
+        ? v.autoItemsCtaText.trim()
+        : undefined,
     cardStyle: v.cardStyle === 'article' ? 'article' : undefined,
     className: typeof v.className === 'string' ? v.className : undefined,
   }

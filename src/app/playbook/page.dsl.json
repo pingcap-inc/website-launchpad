@@ -46,6 +46,7 @@
         "title": "TiDB Engineering Playbooks",
         "items": [],
         "autoItemsFrom": "/playbook/",
+        "autoItemsCtaText": "Read the Playbook",
         "cardStyle": "article",
         "columns": 2
       }

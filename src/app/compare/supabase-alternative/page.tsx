@@ -57,6 +57,12 @@ const dsl: PageDSL = {
     createdAt: '2026-10-14T13:51:20.835Z',
     modifiedBy: 'nivanya@pingcap.com',
     modifiedAt: '2026-10-19T09:20:46.391Z',
+    card: {
+      title: 'TiDB Cloud Zero vs Supabase',
+      summary:
+        'A bundled Postgres backend with auth, storage, and realtime vs. an instant MySQL-compatible SQL and vector database that agents can provision without signup. Covers agent state, MCP workflows, multi-tenant scale, and billing shape for AI agent backends.',
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

@@ -7,7 +7,12 @@
     "createdBy": "a.hire@pingcap.com",
     "createdAt": "2026-10-30T17:08:13.449Z",
     "modifiedBy": "a.hire@pingcap.com",
-    "modifiedAt": "2026-10-30T17:08:13.449Z"
+    "modifiedAt": "2026-10-30T17:08:13.449Z",
+    "card": {
+      "title": "TiDB vs OceanBase",
+      "summary": "Two distributed SQL databases, different design centers. OceanBase for peak OLTP and Oracle replacement. TiDB when you need transactions and real-time analytics on the same data.",
+      "group": "head-to-head"
+    }
   },
   "sections": [
     {

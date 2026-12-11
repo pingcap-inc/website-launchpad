@@ -103,6 +103,7 @@ const dsl: PageDSL = {
         items: [],
         columns: 2,
         autoItemsFrom: '/playbook/',
+        autoItemsCtaText: 'Read the Playbook',
         cardStyle: 'article',
       },
     },

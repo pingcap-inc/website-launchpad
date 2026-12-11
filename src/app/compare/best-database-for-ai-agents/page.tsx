@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Discover the best databases for AI agents in 2026 , comparing options for memory layers, vector search, ACID, and scalability.',
     canonical: '/compare/best-database-for-ai-agents/',
+    card: {
+      title: 'Best Database for AI Agents (2026)',
+      summary:
+        'What agents actually need from a database: durable memory, vector search, ACID state, and the throughput to run hundreds in parallel. Compares TiDB, Pinecone, Redis, pgvector, Milvus, and MongoDB.',
+      group: 'guide',
+    },
   },
   sections: [
     {

@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Compare the best htap database options for real-time analytics, OLTP, and scale. See which platforms fit hybrid workloads best.',
     canonical: '/compare/htap-database/',
+    card: {
+      title: 'Best HTAP Database',
+      summary:
+        'What it actually means to run transactions and analytics on the same live data. Covers architecture trade-offs, freshness guarantees, and how HTAP compares to a dedicated pipeline.',
+      group: 'guide',
+    },
   },
   sections: [
     {
