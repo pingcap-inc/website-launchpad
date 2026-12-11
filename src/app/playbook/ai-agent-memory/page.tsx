@@ -58,6 +58,10 @@ const dsl: PageDSL = {
       summary:
         "AI agents lose context when every session starts from scratch. This playbook covers how to design production-ready agent memory, manage short-term and long-term state, and use TiDB's SQL and vector search capabilities to store and retrieve context at scale.",
     },
+    createdBy: 'brian.foster@pingcap.com',
+    createdAt: '2026-12-11T20:01:50.038Z',
+    modifiedBy: 'brian.foster@pingcap.com',
+    modifiedAt: '2026-12-11T20:01:50.038Z',
   },
   sections: [
     {
@@ -347,7 +351,7 @@ const dsl: PageDSL = {
           },
           {
             q: 'Why Do Production AI Agents Need a Database for Memory?',
-            a: 'Prompt-only memory fails at production requirements: it cannot guarantee durability, isolate tenants, audit what the agent knows, or update a fact reliably. A database provides the persistence, consistency, and retrieval quality that multi-user, multi-session agents depend on.\n\n:::cta bg="https://static.pingcap.com/files/2025/06/22211020/1000011435.png"\nDesign your agent\'s memory loop on one engine: SQL state, vector recall, elastic scale.\n[Explore TiDB for Agentic AI](https://www.pingcap.com/ai/)\n:::',
+            a: 'Prompt-only memory fails at production requirements: it cannot guarantee durability, isolate tenants, audit what the agent knows, or update a fact reliably. A database provides the persistence, consistency, and retrieval quality that multi-user, multi-session agents depend on.',
           },
         ],
       },
