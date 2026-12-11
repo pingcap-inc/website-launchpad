@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Compare TiDB vs CockroachDB on compatibility, ACID transactions, scaling, HTAP analytics, multi-region tradeoffs, ops, and pricing—then pick the best fit.',
     canonical: '/compare/cockroachdb-vs-tidb/',
+    card: {
+      title: 'TiDB vs CockroachDB',
+      summary:
+        'Both are distributed SQL, but the architectural choices diverge fast. MySQL vs. PostgreSQL wire protocol, HTAP vs. OLTP-only, and how each handles Kubernetes operations and licensing.',
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

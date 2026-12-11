@@ -57,6 +57,12 @@ const dsl: PageDSL = {
     createdAt: '2026-10-27T21:29:12.850Z',
     modifiedBy: 'a.hire@pingcap.com',
     modifiedAt: '2026-10-27T21:29:12.850Z',
+    card: {
+      title: 'TiDB vs Vitess',
+      summary:
+        "Vitess adds sharding on top of MySQL. TiDB replaces the stack entirely. If you're hitting MySQL's write limits and weighing your options, this covers what that difference means in practice: consistency, ops overhead, and which one fits your team.",
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

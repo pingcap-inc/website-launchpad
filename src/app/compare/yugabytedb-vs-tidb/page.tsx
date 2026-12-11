@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       "Compare TiDB and YugabyteDB for distributed SQL workloads. Choose the right cloud-native database for your platform team's needs.",
     canonical: '/compare/yugabytedb-vs-tidb/',
+    card: {
+      title: 'TiDB vs YugabyteDB',
+      summary:
+        'Two open-source distributed SQL databases that look similar on paper. Differences emerge in HTAP support, MySQL vs. PostgreSQL compatibility, licensing, and operational footprint.',
+      group: 'head-to-head',
+    },
   },
   sections: [
     {

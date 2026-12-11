@@ -16,6 +16,7 @@ import { ImageField } from './ImageField'
 import { isVideoUrl } from '@/lib/utils'
 import type { ContentPageType } from '@/lib/detect-page-type'
 import { SITE_BASE_URL } from '@/lib/env'
+import { hubGroupsFor } from '@/lib/hub-groups'
 import type { PageScoreResult, TopIssue } from '@/lib/scoring'
 import type { LinkCheckResult } from '@/lib/validate-links'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -89,6 +90,7 @@ export function PublishDrawer({
   const hasTriggeredLinkCheckRef = useRef(false)
 
   const localSlug = slug.trim().replace(/^\/|\/$/g, '')
+  const hubGroups = hubGroupsFor(localSlug)
   const slugValid = (() => {
     if (!localSlug) return false
     const segments = localSlug.split('/').filter(Boolean)
@@ -637,6 +639,24 @@ export function PublishDrawer({
                 placeholder="Card summary (defaults to the meta description)"
                 className="w-full bg-white border border-gray-200 rounded px-2.5 py-1.5 text-body-sm text-gray-800 focus:outline-none focus:border-gray-400 transition-colors resize-none placeholder:text-gray-300"
               />
+              {hubGroups && (
+                <label className="block space-y-1">
+                  <span className="block text-label text-gray-500">Hub group</span>
+                  <select
+                    value={dsl.meta.card?.group ?? hubGroups[0].value}
+                    onChange={(e) =>
+                      onMetaChange({ card: { ...dsl.meta.card, group: e.target.value } })
+                    }
+                    className="w-full bg-white border border-gray-200 rounded px-2.5 py-1.5 text-body-sm text-gray-800 focus:outline-none focus:border-gray-400 transition-colors"
+                  >
+                    {hubGroups.map((g) => (
+                      <option key={g.value} value={g.value}>
+                        {g.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </div>
           )}
 

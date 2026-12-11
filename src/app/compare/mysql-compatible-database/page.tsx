@@ -53,6 +53,12 @@ const dsl: PageDSL = {
     description:
       'Compare the best mysql compatible database options for scale, analytics, and operations. See which tools fit MySQL teams in 2026.',
     canonical: '/compare/mysql-compatible-database/',
+    card: {
+      title: 'Best MySQL-Compatible Databases',
+      summary:
+        "MySQL compatibility doesn't mean MySQL behavior. Covers forks, managed services, sharding tools, and distributed SQL and what each one costs you at scale.",
+      group: 'guide',
+    },
   },
   sections: [
     {
