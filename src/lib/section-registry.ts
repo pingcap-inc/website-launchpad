@@ -508,6 +508,18 @@ export const schemaMap: Record<SectionType, SectionSchema<any>> = {
         ],
       },
       {
+        type: 'text',
+        key: 'autoItemsFrom',
+        label: 'Auto-list child pages of (path)',
+        placeholder: "e.g. /compare/ — cards come from each child page's Hub card",
+      },
+      {
+        type: 'text',
+        key: 'autoItemsGroup',
+        label: 'Only list Hub group',
+        placeholder: 'e.g. guide — leave empty to list every child page',
+      },
+      {
         type: 'array',
         key: 'items',
         label: 'Cards',

@@ -448,6 +448,14 @@ function normalizeFeatureCardProps(value: unknown): FeatureCardProps {
     items: items as FeatureCardItem[],
     columns: v.columns,
     borderStyle: v.borderStyle,
+    autoItemsFrom:
+      typeof v.autoItemsFrom === 'string' && v.autoItemsFrom.trim()
+        ? v.autoItemsFrom.trim()
+        : undefined,
+    autoItemsGroup:
+      typeof v.autoItemsGroup === 'string' && v.autoItemsGroup.trim()
+        ? v.autoItemsGroup.trim()
+        : undefined,
     className: typeof v.className === 'string' ? v.className : undefined,
   }
 }

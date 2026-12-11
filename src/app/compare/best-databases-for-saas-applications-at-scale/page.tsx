@@ -64,6 +64,7 @@ const dsl: PageDSL = {
       summary:
         'Multi-tenant isolation, horizontal scaling, schema flexibility, and cost predictability for SaaS applications hitting growth inflection points.',
       group: 'guide',
+      icon: 'Building',
     },
   },
   sections: [

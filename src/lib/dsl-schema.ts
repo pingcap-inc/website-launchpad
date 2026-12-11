@@ -59,6 +59,11 @@ export interface PageCard {
    * left off the hub.
    */
   group?: string
+  /**
+   * Lucide icon name, for hubs whose cards show icons (featureCard sections,
+   * e.g. the /compare/ guides). Ignored by article cards.
+   */
+  icon?: IconName
 }
 
 export interface Cta {
@@ -314,6 +319,10 @@ export interface FeatureCardProps {
   items: FeatureCardItem[]
   columns?: 2 | 3 | 4
   borderStyle?: 'gray' | 'color'
+  /** Same as FeatureGridProps.autoItemsFrom: list this path's child pages as cards. */
+  autoItemsFrom?: string
+  /** Same as FeatureGridProps.autoItemsGroup. */
+  autoItemsGroup?: string
   className?: string
 }
 
@@ -853,7 +862,7 @@ Available section types (choose appropriate mix):
   )
 - { type: "stats", props: { eyebrow?, title?, subtitle?, items: [{icon?, value, label, description?}], columns?: 2|3|4, className? } }
 - { type: "featureGrid", props: { eyebrow?, title, subtitle?, items: [{icon?, title, description, cta?: {text, href}, layout?: "horizontal"|"vertical", label?, badge?}], columns?: 2|3|4, viewMore?: {text, href}, itemLayout?: "horizontal"|"vertical", iconSize?: 32|48, autoItemsFrom?: "/parent-path/", cardStyle?: "icon"|"article", className? } }
-- { type: "featureCard", props: { eyebrow?, title, subtitle?, items: [{icon?, title, label?, description, borderColor?, href?, className?}], columns?: 2|3|4, borderStyle?: "gray"|"color", className? } }
+- { type: "featureCard", props: { eyebrow?, title, subtitle?, items: [{icon?, title, label?, description, borderColor?, href?, className?}], columns?: 2|3|4, borderStyle?: "gray"|"color", autoItemsFrom?: "/parent-path/", autoItemsGroup?, className? } }
 - { type: "caseStudyCards", props: { eyebrow?, title, items: [{badge?, logo?: { image: {assetId?, url}, alt?, width?, height? }, title, description, stats: [{value, label}], href?, cta?}], className? } }
 - { type: "featureTabs", props: { eyebrow?, title, subtitle?, tabs: [{id, label, description?, bullets?, primaryCta?, secondaryCta?, content?, image: { image: {assetId?, url}, alt?, width?, height? }}], autoSwitch?, autoSwitchInterval?, className? } }
 - { type: "featureHighlights", props: { eyebrow?, title, subtitle?, items: [{variant: "red"|"violet"|"blue"|"teal", title, description, cta: {text, href}, icon?}], columns?: 2|3|4, viewMore?: {text, href}, iconSize?: 32|48, className? } }

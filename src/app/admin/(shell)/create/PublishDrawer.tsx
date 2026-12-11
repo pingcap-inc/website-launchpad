@@ -11,7 +11,9 @@ import {
   ChevronUp,
   Info,
 } from 'lucide-react'
-import type { PageDSL } from '@/lib/dsl-schema'
+import type { IconName, PageDSL } from '@/lib/dsl-schema'
+import { ALL_ICON_NAMES } from '@/lib/dsl-schema'
+import { IconPicker } from './IconPicker'
 import { ImageField } from './ImageField'
 import { isVideoUrl } from '@/lib/utils'
 import type { ContentPageType } from '@/lib/detect-page-type'
@@ -656,6 +658,26 @@ export function PublishDrawer({
                     ))}
                   </select>
                 </label>
+              )}
+              {hubGroups?.find((g) => g.value === (dsl.meta.card?.group ?? hubGroups[0].value))
+                ?.icon && (
+                <div className="space-y-1">
+                  <IconPicker
+                    value={dsl.meta.card?.icon}
+                    onChange={(v) =>
+                      onMetaChange({
+                        card: {
+                          ...dsl.meta.card,
+                          // Hub cards take a Lucide icon name only, not an image.
+                          icon:
+                            typeof v === 'string' && ALL_ICON_NAMES.includes(v as IconName)
+                              ? (v as IconName)
+                              : undefined,
+                        },
+                      })
+                    }
+                  />
+                </div>
               )}
             </div>
           )}

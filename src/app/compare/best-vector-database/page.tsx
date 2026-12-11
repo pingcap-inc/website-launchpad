@@ -58,6 +58,7 @@ const dsl: PageDSL = {
       summary:
         'Retrieval quality, metadata filtering, hybrid search, and production readiness. Updated quarterly to reflect real vendor capability changes.',
       group: 'guide',
+      icon: 'GitBranch',
     },
   },
   sections: [

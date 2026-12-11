@@ -9,12 +9,14 @@
 export interface HubGroupOption {
   value: string
   label: string
+  /** Cards in this group show an icon (a featureCard section), so offer an icon picker. */
+  icon?: boolean
 }
 
 export const HUB_GROUPS: Record<string, HubGroupOption[]> = {
   compare: [
     { value: 'head-to-head', label: 'Head-to-head comparison' },
-    { value: 'guide', label: 'Guide or listicle' },
+    { value: 'guide', label: 'Guide or listicle', icon: true },
   ],
 }
 

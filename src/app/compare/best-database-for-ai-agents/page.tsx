@@ -58,6 +58,7 @@ const dsl: PageDSL = {
       summary:
         'What agents actually need from a database: durable memory, vector search, ACID state, and the throughput to run hundreds in parallel. Compares TiDB, Pinecone, Redis, pgvector, Milvus, and MongoDB.',
       group: 'guide',
+      icon: 'Bot',
     },
   },
   sections: [

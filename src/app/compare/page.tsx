@@ -115,7 +115,7 @@ const dsl: PageDSL = {
     },
     {
       id: 'guides',
-      type: 'featureGrid',
+      type: 'featureCard',
       props: {
         eyebrow: 'Guides & Listicles',
         title: 'Not Sure Which Database to Shortlist?',
@@ -123,10 +123,9 @@ const dsl: PageDSL = {
           'Coverage by workload, not by vendor. Each guide compares the leading options against the criteria that actually matter for that use case.',
         items: [],
         columns: 2,
+        borderStyle: 'color',
         autoItemsFrom: '/compare/',
         autoItemsGroup: 'guide',
-        autoItemsCtaText: 'Read the Guide',
-        cardStyle: 'article',
       },
       style: {
         spacing: 'section',

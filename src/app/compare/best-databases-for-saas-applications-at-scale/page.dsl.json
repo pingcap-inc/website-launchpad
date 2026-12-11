@@ -11,7 +11,8 @@
     "card": {
       "title": "Best Databases for SaaS at Scale",
       "summary": "Multi-tenant isolation, horizontal scaling, schema flexibility, and cost predictability for SaaS applications hitting growth inflection points.",
-      "group": "guide"
+      "group": "guide",
+      "icon": "Building"
     }
   },
   "sections": [

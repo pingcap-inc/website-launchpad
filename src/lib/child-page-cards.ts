@@ -6,7 +6,8 @@
  * to the hub without editing the hub. Each child describes its own card in its
  * page.dsl.json `meta.card` (see PageCard in dsl-schema.ts).
  *
- * A hub can split its children across several sections (/compare/ has
+ * featureCard sections can list children too (with the card's `icon`). A hub
+ * can split its children across several sections (/compare/ has
  * "head-to-head" and "guide"): each section sets `autoItemsGroup`, and a child
  * goes to the section matching its `meta.card.group`. A child whose group
  * matches none of them lands in the first section listing that path, so a
@@ -19,7 +20,16 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import type { FeatureGridItem, FeatureGridProps, HeroProps, PageDSL } from './dsl-schema'
+import type {
+  FeatureCardItem,
+  FeatureCardProps,
+  FeatureGridItem,
+  FeatureGridProps,
+  HeroProps,
+  IconName,
+  PageDSL,
+} from './dsl-schema'
+import { ALL_ICON_NAMES } from './dsl-schema'
 
 const APP_DIR = path.join(process.cwd(), 'src/app')
 const SAFE_ROUTE = /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/
@@ -27,9 +37,18 @@ const SAFE_ROUTE = /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/
 /** CTA label when the section sets no `autoItemsCtaText`. */
 const DEFAULT_CTA_TEXT = 'Read more'
 
+/** featureCard cards always show an icon; this one when the page picked none. */
+const DEFAULT_CARD_ICON: IconName = 'Lightbulb'
+const ICON_NAMES = new Set<string>(ALL_ICON_NAMES)
+
+/** Section types that can list child pages automatically. */
+const AUTO_TYPES = new Set(['featureGrid', 'featureCard'])
+type AutoProps = FeatureGridProps | FeatureCardProps
+
 interface ChildCard {
   item: FeatureGridItem
   group?: string
+  icon?: IconName
   href: string
   published?: string
   slug: string
@@ -132,6 +151,8 @@ function readChildCards(route: string): ChildCard[] {
       slug: entry.name,
       href,
       group: card.group?.trim() || undefined,
+      // Only a known icon name; anything else falls back to the default.
+      icon: card.icon && ICON_NAMES.has(card.icon) ? card.icon : undefined,
       published,
       item: {
         title,
@@ -155,34 +176,54 @@ function readChildCards(route: string): ChildCard[] {
   return cards
 }
 
+/** A child card in the item shape of the section it is listed in. */
+function toItem(type: string, props: AutoProps, c: ChildCard): FeatureGridItem | FeatureCardItem {
+  if (type === 'featureCard') {
+    // The featureCard is itself the link and has no button or badge.
+    return {
+      icon: c.icon || DEFAULT_CARD_ICON,
+      title: c.item.title,
+      label: c.item.label,
+      description: c.item.description,
+      href: c.href,
+    }
+  }
+  const ctaText = (props as FeatureGridProps).autoItemsCtaText || DEFAULT_CTA_TEXT
+  return { ...c.item, cta: { text: ctaText, href: c.href } }
+}
+
+/** Every link a hand-written item makes, so a pinned card is never repeated. */
+function pinnedHrefs(type: string, props: AutoProps): (string | undefined)[] {
+  if (type === 'featureCard') return (props as FeatureCardProps).items?.map((i) => i.href) ?? []
+  return (props as FeatureGridProps).items?.map((i) => i.cta?.href) ?? []
+}
+
 /**
- * Expand every featureGrid `autoItemsFrom` into cards: hand-written `items`
- * first (pinned), then each child page in the section's group that no
- * hand-written item on the page already links to.
+ * Expand every featureGrid / featureCard `autoItemsFrom` into cards:
+ * hand-written `items` first (pinned), then each child page in the section's
+ * group that no hand-written item on the page already links to.
  */
 export function resolveAutoItems(dsl: PageDSL): PageDSL {
-  const grids = dsl.sections
-    .filter((s) => s.type === 'featureGrid')
-    .map((s) => s.props as FeatureGridProps)
-  const autoGrids = grids.filter((p) => p.autoItemsFrom)
+  const listing = dsl.sections.filter((s) => AUTO_TYPES.has(s.type))
+  const autoProps = listing.map((s) => s.props as AutoProps).filter((p) => p.autoItemsFrom)
 
-  // Every hand-written link on the page, so a pinned card is never repeated.
   const linked = new Set(
-    grids.flatMap((p) => (p.items ?? []).map((i) => i.cta?.href && normalizeHref(i.cta.href)))
+    listing.flatMap((s) =>
+      pinnedHrefs(s.type, s.props as AutoProps).map((h) => h && normalizeHref(h))
+    )
   )
 
   return {
     ...dsl,
     sections: dsl.sections.map((section) => {
-      if (section.type !== 'featureGrid') return section
-      const props = section.props as FeatureGridProps
+      if (!AUTO_TYPES.has(section.type)) return section
+      const props = section.props as AutoProps
       const route = props.autoItemsFrom
       if (!route) return section
 
-      const sameRoute = autoGrids.filter((p) => p.autoItemsFrom === route)
+      const sameRoute = autoProps.filter((p) => p.autoItemsFrom === route)
       const knownGroups = new Set(sameRoute.map((p) => p.autoItemsGroup).filter(Boolean))
       const isFirst = sameRoute[0] === props
-      const ctaText = props.autoItemsCtaText || DEFAULT_CTA_TEXT
 
       const auto = readChildCards(route)
         .filter((c) => !linked.has(normalizeHref(c.href)))
@@ -192,9 +233,12 @@ export function resolveAutoItems(dsl: PageDSL): PageDSL {
             c.group === props.autoItemsGroup ||
             (isFirst && !knownGroups.has(c.group))
         )
-        .map((c) => ({ ...c.item, cta: { text: ctaText, href: c.href } }))
+        .map((c) => toItem(section.type, props, c))
 
-      return { ...section, props: { ...props, items: [...(props.items ?? []), ...auto] } }
+      return {
+        ...section,
+        props: { ...props, items: [...(props.items ?? []), ...auto] },
+      } as typeof section
     }),
   }
 }
