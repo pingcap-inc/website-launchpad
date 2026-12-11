@@ -289,8 +289,6 @@ export interface FeatureGridProps {
   autoItemsCtaText?: string
   /** 'article' = icon-free linked cards, first one featured (content hubs). */
   cardStyle?: 'icon' | 'article'
-  /** Article cards only: 'color' rotates red/violet/blue/teal borders. */
-  borderStyle?: 'gray' | 'color'
   className?: string
 }
 
@@ -854,7 +852,7 @@ Available section types (choose appropriate mix):
     <span class="text-gradient-violet animate-glow-sweep">word</span>
   )
 - { type: "stats", props: { eyebrow?, title?, subtitle?, items: [{icon?, value, label, description?}], columns?: 2|3|4, className? } }
-- { type: "featureGrid", props: { eyebrow?, title, subtitle?, items: [{icon?, title, description, cta?: {text, href}, layout?: "horizontal"|"vertical", label?, badge?}], columns?: 2|3|4, viewMore?: {text, href}, itemLayout?: "horizontal"|"vertical", iconSize?: 32|48, autoItemsFrom?: "/parent-path/", autoItemsGroup?, autoItemsCtaText?, cardStyle?: "icon"|"article", borderStyle?: "gray"|"color", className? } }
+- { type: "featureGrid", props: { eyebrow?, title, subtitle?, items: [{icon?, title, description, cta?: {text, href}, layout?: "horizontal"|"vertical", label?, badge?}], columns?: 2|3|4, viewMore?: {text, href}, itemLayout?: "horizontal"|"vertical", iconSize?: 32|48, autoItemsFrom?: "/parent-path/", cardStyle?: "icon"|"article", className? } }
 - { type: "featureCard", props: { eyebrow?, title, subtitle?, items: [{icon?, title, label?, description, borderColor?, href?, className?}], columns?: 2|3|4, borderStyle?: "gray"|"color", className? } }
 - { type: "caseStudyCards", props: { eyebrow?, title, items: [{badge?, logo?: { image: {assetId?, url}, alt?, width?, height? }, title, description, stats: [{value, label}], href?, cta?}], className? } }
 - { type: "featureTabs", props: { eyebrow?, title, subtitle?, tabs: [{id, label, description?, bullets?, primaryCta?, secondaryCta?, content?, image: { image: {assetId?, url}, alt?, width?, height? }}], autoSwitch?, autoSwitchInterval?, className? } }

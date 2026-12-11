@@ -127,7 +127,6 @@ const dsl: PageDSL = {
         autoItemsGroup: 'guide',
         autoItemsCtaText: 'Read the Guide',
         cardStyle: 'article',
-        borderStyle: 'color',
       },
       style: {
         spacing: 'section',

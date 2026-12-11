@@ -2,7 +2,6 @@ import { SectionHeader } from '@/components/ui/SectionHeader'
 import { SecondaryButton } from '@/components/ui/SecondaryButton'
 import { IconFeatureItem } from '@/components/ui/IconFeatureItem'
 import { ArticleCard } from '@/components/ui/ArticleCard'
-import { borderColorOrder } from '@/components/sections/FeatureCardSection'
 import { cn } from '@/lib/utils'
 
 interface Feature {
@@ -32,8 +31,6 @@ interface FeaturesGridProps {
    * a full-width featured card.
    */
   cardStyle?: 'icon' | 'article'
-  /** Article cards only: 'color' rotates brand border colors, as featureCard does. */
-  borderStyle?: 'gray' | 'color'
   dark?: boolean
 }
 
@@ -53,7 +50,6 @@ export function FeatureGridSection({
   className,
   itemLayout = 'vertical',
   cardStyle = 'icon',
-  borderStyle = 'gray',
   dark = false,
 }: FeaturesGridProps) {
   if (cardStyle === 'article') {
@@ -71,11 +67,6 @@ export function FeatureGridSection({
               label={feature.label}
               badge={feature.badge}
               featured={index === 0}
-              borderColor={
-                borderStyle === 'color'
-                  ? borderColorOrder[index % borderColorOrder.length]
-                  : undefined
-              }
               className={index === 0 ? 'md:col-span-full' : undefined}
             />
           ))}
