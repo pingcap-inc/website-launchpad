@@ -495,6 +495,24 @@ const partnerLogos = [
     height: 220,
     className: 'h-9 sm:h-10 lg:h-11',
   },
+  {
+    // Supplied as navy + orange on white; knocked out to transparent and
+    // flattened to white, accent mark included.
+    name: 'Foursys',
+    src: '/images/logos/latam-foursys-logo-white.png',
+    width: 386,
+    height: 121,
+    className: 'h-9 sm:h-10 lg:h-12',
+  },
+  {
+    // Supplied as black + white on an orange field; the field was knocked out
+    // and both inks flattened to white, keeping the tagline.
+    name: 'LEEGA',
+    src: '/images/logos/latam-leega-logo-white.png',
+    width: 542,
+    height: 158,
+    className: 'h-10 sm:h-11 lg:h-14',
+  },
 ]
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -786,14 +804,16 @@ export function LatamPageClient({ initialLocale = DEFAULT_LOCALE }: { initialLoc
 
           {/* Regional partner logos — same treatment as the customer row in the
             hero, so the two logo strips read as a matched pair.
-            Three across rather than six: these are wide horizontal lockups, and
-            at six columns every one but SoftwareOne hit the column width and got
-            squeezed to between 35px and 63px tall — an uneven, cramped row. */}
+            Four across at most, never six: these are wide horizontal lockups,
+            and at six columns every one but SoftwareOne hit the column width and
+            got squeezed to between 35px and 63px tall — an uneven, cramped row.
+            Two and four columns both divide the eight logos evenly, so no row
+            is left with an orphan. */}
           <div className="mt-16 border-t border-text-inverse/15 pt-12">
             <p className="font-mono text-eyebrow text-carbon-100 mb-8 text-center">
               {t.ecosystem.partnerLogosTitle}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-10 sm:gap-8">
               {partnerLogos.map((logo) => (
                 <div key={logo.name} className="flex items-center justify-center h-16 lg:h-20">
                   <Image
