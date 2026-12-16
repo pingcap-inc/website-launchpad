@@ -296,7 +296,7 @@ export function PricingView({ locale }: { locale: PricingLocale }) {
             title={t.cloud.title}
             subtitle={t.cloud.subtitle}
             currency={t.cloud.currency}
-            columns={4}
+            columns={'3-2'}
             deploymentLink={{ text: t.cloud.deploymentLink, href: '#byoc' }}
             plans={localizePlans(locale, cloudPlans(t.cloud.plans))}
             notes={cloudNotes(t.cloud.notes)}
