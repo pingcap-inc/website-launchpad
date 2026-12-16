@@ -1,3 +1,4 @@
+import { navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import { ArrowUpRightIcon } from './PrimaryButton'
 
 /**
@@ -37,15 +38,18 @@ function HelloBarLink({ href, label }: { href: string; label: string }) {
   )
 }
 
-export function HelloBar() {
-  const [first, second] = HELLO_BAR.links
+export function HelloBar({ locale = 'en' }: { locale?: NavLocale } = {}) {
+  const [first, second] = HELLO_BAR.links.map((link) => ({
+    label: navText(locale, link.label),
+    href: navHref(locale, link.href),
+  }))
 
   return (
     <div className="bg-brand-teal-medium py-1.5 text-base leading-6 text-text-primary">
       <div className="contain text-center">
-        {HELLO_BAR.intro}
+        {navText(locale, HELLO_BAR.intro)}
         <HelloBarLink href={first.href} label={first.label} />
-        {HELLO_BAR.separator}
+        {navText(locale, HELLO_BAR.separator)}
         <HelloBarLink href={second.href} label={second.label} />
       </div>
     </div>

@@ -10,6 +10,7 @@ import {
 } from '@/lib/languages'
 import { externalLinkProps } from '@/lib/links'
 import { cn } from '@/lib/utils'
+import { navText } from '@/lib/site-nav-i18n'
 
 /**
  * Desktop header language selector, matching the one the WordPress theme
@@ -77,7 +78,7 @@ export function HeaderLanguageSwitcher({ language }: { language?: LanguageContro
         type="button"
         aria-expanded={open}
         aria-controls="header-language-options"
-        aria-label={`Language: ${current.label}`}
+        aria-label={`${navText(current.code === 'ko' ? 'ko' : 'en', 'Language')}: ${current.label}`}
         onClick={() => {
           if (openedByHoverRef.current) {
             openedByHoverRef.current = false

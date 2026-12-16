@@ -5,6 +5,7 @@ import { ChevronRight, Globe, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { externalLinkProps, isExternalHref } from '@/lib/links'
 import { DEFAULT_LANGUAGE, SITE_LANGUAGES, type LanguageControl } from '@/lib/languages'
+import { localizeNav, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import {
   type IconProps,
   CloudTIcon,
@@ -832,9 +833,11 @@ function ProductMegaMenu({ item }: { item: NavDropdown }) {
   )
 }
 
-export function HeaderMegaMenu({ label }: { label: string }) {
-  const item = dropdownMap.get(label)
-  if (!item) return null
+export function HeaderMegaMenu({ label, locale = 'en' }: { label: string; locale?: NavLocale }) {
+  // Looked up by the English label; only what is shown is translated.
+  const english = dropdownMap.get(label)
+  if (!english) return null
+  const item = localizeNav(locale, english)
   if (label === 'AI') return <AiMegaMenu item={item} />
   if (item.product) return <ProductMegaMenu item={item} />
   return <MegaMenu item={item} />
@@ -852,6 +855,8 @@ export function HeaderMobileMenu({
   language?: LanguageControl
 }) {
   const currentLanguage = language?.current ?? DEFAULT_LANGUAGE
+  const locale: NavLocale = currentLanguage === 'ko' ? 'ko' : 'en'
+  const navItems = localizeNav(locale, mobileNavItems)
 
   return (
     <div
@@ -863,7 +868,7 @@ export function HeaderMobileMenu({
       <div className="bg-bg-primary h-[calc(100vh-62px)] overflow-y-auto">
         <div className="max-w-container mx-auto px-4 md:px-8">
           <ul className="py-2 divide-y divide-carbon-800">
-            {mobileNavItems.map((item) =>
+            {navItems.map((item) =>
               isDropdown(item) ? (
                 <MobileAccordionItem
                   key={item.label}
@@ -891,7 +896,7 @@ export function HeaderMobileMenu({
                 className="flex items-center py-3 text-base font-medium text-text-inverse"
                 {...externalLinkProps('https://tidbcloud.com/signin')}
               >
-                Sign In
+                {navText(locale, 'Sign In')}
               </a>
             </li>
           </ul>
@@ -899,7 +904,7 @@ export function HeaderMobileMenu({
             globe rather than under it, and are padded to a comfortable tap
             height. */}
           <nav
-            aria-label="Language"
+            aria-label={navText(locale, 'Language')}
             className="flex items-start gap-3 border-t border-carbon-800 pt-3 pb-4"
           >
             {/* Lined up with the first row of languages, not the whole block. */}
@@ -939,7 +944,7 @@ export function HeaderMobileMenu({
               href="https://tidbcloud.com/free-trial/"
               className="w-full max-w-[230px] justify-center"
             >
-              Start for Free
+              {navText(locale, 'Start for Free')}
             </PrimaryButton>
           </div>
         </div>

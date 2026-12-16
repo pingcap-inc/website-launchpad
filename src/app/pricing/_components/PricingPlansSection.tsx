@@ -34,6 +34,8 @@ export interface PricingPlan {
 
 export interface PricingPlansProps {
   intro?: string
+  /** Screen-reader text, translated with the page. Default: English. */
+  labels?: { sectionNav: string; releaseStatus: string }
   navigation?: Array<{ text: string; href: string }>
   title: string
   subtitle?: string
@@ -88,6 +90,8 @@ const NOTE_COLUMNS: Record<number, string> = {
   4: 'md:grid-cols-2 lg:grid-cols-4',
 }
 
+const DEFAULT_LABELS = { sectionNav: 'Pricing sections', releaseStatus: 'Release status:' }
+
 function Rates({ rates }: { rates: PricingRate[] }) {
   return (
     <dl className="space-y-4">
@@ -123,6 +127,7 @@ function Features({ features }: { features: string[] }) {
 
 export function PricingPlansSection({
   intro,
+  labels = DEFAULT_LABELS,
   navigation,
   title,
   subtitle,
@@ -141,7 +146,10 @@ export function PricingPlansSection({
         <div className="mb-12 text-center">
           {intro && <p className="text-body-2xl text-carbon-400">{intro}</p>}
           {!!navigation?.length && (
-            <nav aria-label="Pricing sections" className="mt-5 flex flex-wrap justify-center gap-8">
+            <nav
+              aria-label={labels.sectionNav}
+              className="mt-5 flex flex-wrap justify-center gap-8"
+            >
               {navigation.map((link, index) => (
                 <a
                   key={index}
@@ -192,7 +200,7 @@ export function PricingPlansSection({
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <h3 className="text-h3-lg font-bold">{plan.name}</h3>
               {plan.statusBadge && (
-                <Badge variant="violet" aria-label={`Release status: ${plan.statusBadge}`}>
+                <Badge variant="violet" aria-label={`${labels.releaseStatus} ${plan.statusBadge}`}>
                   {plan.statusBadge}
                 </Badge>
               )}

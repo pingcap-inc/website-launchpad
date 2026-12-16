@@ -1,6 +1,8 @@
+import type { SiteLanguageCode } from '@/lib/languages'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { HubSpotForm } from './HubSpotForm'
 import { externalLinkProps } from '@/lib/links'
+import { localizeNav, navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
 
 const NEWSLETTER_FORM_ID =
   process.env.NEXT_PUBLIC_HUBSPOT_FORM_ID ?? 'd74dfb7c-a14a-4f8d-ab28-eba7a00e7900'
@@ -109,14 +111,25 @@ const socialLinks: { label: string; href: string; svgContent: string }[] = [
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 
-export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?: boolean } = {}) {
+export function Footer({
+  showLanguageSwitcher = true,
+  language,
+}: {
+  showLanguageSwitcher?: boolean
+  /** Language of the page, marked as current in the selector. Default: English. */
+  language?: SiteLanguageCode
+} = {}) {
+  const locale: NavLocale = language === 'ko' ? 'ko' : 'en'
+  const t = (text: string) => navText(locale, text)
+  const nav = localizeNav(locale, footerNav)
+
   return (
     <footer className="bg-bg-primary">
       <div className="contain py-16 lg:py-20">
         {/* Language switcher — mobile only, first row */}
         {showLanguageSwitcher && (
           <div className="lg:hidden mb-8">
-            <LanguageSwitcher />
+            <LanguageSwitcher current={language} />
           </div>
         )}
 
@@ -124,9 +137,9 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[repeat(4,1fr)_minmax(260px,1.4fr)] gap-10 lg:gap-8">
           {/* Product column — rendered separately to host desktop language switcher */}
           <div className="space-y-6">
-            <p className="font-mono text-eyebrow text-carbon-400">{footerNav[0].title}</p>
+            <p className="font-mono text-eyebrow text-carbon-400">{nav[0].title}</p>
             <ul className="space-y-3">
-              {footerNav[0].links.map((link) => (
+              {nav[0].links.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
@@ -141,13 +154,13 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
             {/* Language switcher — desktop only, under Product */}
             {showLanguageSwitcher && (
               <div className="hidden lg:flex pt-2">
-                <LanguageSwitcher />
+                <LanguageSwitcher current={language} />
               </div>
             )}
           </div>
 
           {/* Remaining nav columns */}
-          {footerNav.slice(1).map((col) => (
+          {nav.slice(1).map((col) => (
             <div key={col.title} className="space-y-6">
               <p className="font-mono text-eyebrow text-carbon-400">{col.title}</p>
               <ul className="space-y-3">
@@ -168,7 +181,7 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
 
           {/* Stay Connected */}
           <div className="col-span-2 md:col-span-1 space-y-6 text-center md:text-left">
-            <p className="font-mono text-eyebrow text-carbon-400">Stay Connected</p>
+            <p className="font-mono text-eyebrow text-carbon-400">{t('Stay Connected')}</p>
             <div className="space-y-3">
               <HubSpotForm
                 formId={NEWSLETTER_FORM_ID}
@@ -176,10 +189,10 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
                   ? { sfdcCampaignId: NEWSLETTER_SFDC_CAMPAIGN_ID }
                   : {})}
                 className="hs-newsletter"
-                loadingText="Loading subscription form..."
+                loadingText={t('Loading subscription form...')}
               />
               <p className="text-body-sm text-carbon-400 leading-relaxed">
-                Sign up to receive periodic updates and feature releases to your email.
+                {t('Sign up to receive periodic updates and feature releases to your email.')}
               </p>
             </div>
             {/* Social icons */}
@@ -210,19 +223,20 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
         {/* Bottom bar */}
         <div className="mt-16">
           <p className="text-body-sm font-mono text-carbon-400">
-            © 2026 PingCAP. All Rights Reserved. <span className="mx-1 text-carbon-700">/</span>
+            {t('© 2026 PingCAP. All Rights Reserved.')}{' '}
+            <span className="mx-1 text-carbon-700">/</span>
             <a
-              href="https://www.pingcap.com/privacy-policy/"
+              href={navHref(locale, 'https://www.pingcap.com/privacy-policy/')}
               className="hover:text-text-inverse transition-colors duration-150"
             >
-              Privacy Policy
+              {t('Privacy Policy')}
             </a>
             <span className="mx-1 text-carbon-700">/</span>
             <a
-              href="https://www.pingcap.com/legal/"
+              href={navHref(locale, 'https://www.pingcap.com/legal/')}
               className="hover:text-text-inverse transition-colors duration-150"
             >
-              Legal
+              {t('Legal')}
             </a>
           </p>
         </div>
