@@ -1,6 +1,7 @@
 import { JsonLd } from '@/components/ui/JsonLd'
 import { externalLinkProps } from '@/lib/links'
 import { buildPageSchema } from '@/lib/schema'
+import { cn } from '@/lib/utils'
 import { Header } from '@/components/ui/Header'
 import { Footer } from '@/components/ui/Footer'
 import { SectionWrapper } from '@/components/ui/SectionWrapper'
@@ -270,7 +271,14 @@ export function PricingView({ locale }: { locale: PricingLocale }) {
       <Header language={{ current: locale }} />
       {/* The root layout fixes <html lang="en">, so the page content declares
           its own language, as the LATAM page does. */}
-      <main lang={locale} className="bg-bg-primary pt-[62px] text-text-inverse lg:pt-20">
+      {/* Korean wraps between words, not between syllables (keep-all). */}
+      <main
+        lang={locale}
+        className={cn(
+          'bg-bg-primary pt-[62px] text-text-inverse lg:pt-20',
+          locale === 'ko' && 'break-keep'
+        )}
+      >
         <SectionWrapper style={{ spacing: 'hero' }}>
           {/* heroImage is deliberately omitted: HeroSection only renders it in the
               image-right layout, so on a centered hero it is dead configuration. */}

@@ -1,223 +1,217 @@
 {
   "meta": {
-    "title": "TiDB Pricing | TiDB Cloud and TiDB Cloud Lake",
-    "description": "Compare TiDB Cloud plans and TiDB Cloud Lake editions. Explore free usage, starting compute prices, and BYOC deployment to find the right fit for your workload."
+    "title": "TiDB 요금제 | TiDB Cloud 및 TiDB Cloud Lake",
+    "description": "TiDB Cloud 요금제와 TiDB Cloud Lake 에디션을 비교해 보세요. 무료 사용량, 컴퓨팅 시작 가격, BYOC 배포 옵션을 확인하고 워크로드에 맞는 요금제를 찾아보세요."
   },
   "breadcrumbs": {
-    "home": "Home",
-    "pricing": "Pricing"
+    "home": "홈",
+    "pricing": "요금제"
   },
   "a11y": {
-    "sectionNav": "Pricing sections",
-    "releaseStatus": "Release status:"
+    "sectionNav": "요금제 섹션",
+    "releaseStatus": "출시 상태:"
   },
   "hero": {
-    "headline": "Pricing"
+    "headline": "요금제"
   },
   "cloud": {
-    "intro": "Find the right fit for your workload.",
+    "intro": "워크로드에 맞는 요금제를 찾아보세요.",
     "nav": {
       "cloud": "TiDB Cloud",
       "lake": "TiDB Cloud Lake"
     },
     "title": "TiDB Cloud",
-    "subtitle": "Build and scale your applications with a fully managed distributed SQL database.",
-    "currency": "All prices in USD.",
-    "deploymentLink": "Need to Keep Data in Your Cloud Account? Explore BYOC",
+    "subtitle": "완전 관리형 분산 SQL 데이터베이스로 애플리케이션을 구축하고 확장하세요.",
+    "currency": "모든 가격은 USD 기준입니다.",
+    "deploymentLink": "데이터를 자체 클라우드 계정에 보관해야 하나요? BYOC 알아보기",
     "plans": {
       "starter": {
         "name": "Starter",
-        "heading": "Start Building for Free",
-        "description": "For developers who want on-demand compute that scales to zero when idle, with spend limits to control costs.",
-        "priceLabel": "Start with",
+        "heading": "무료로 시작하세요",
+        "description": "유휴 시 0으로 축소되는 온디맨드 컴퓨팅과 비용 관리를 위한 지출 한도가 필요한 개발자를 위한 요금제입니다.",
+        "priceLabel": "시작 가격",
         "price": "$0",
-        "unit": "/month",
-        "priceNote": "Pay for usage beyond the free allowance.",
-        "primaryCta": "Start for Free",
-        "secondaryCta": "View Pricing Details",
-        "detailsLabel": "Free Monthly Allowance¹",
-        "features": ["25 GiB row storage", "25 GiB columnar storage", "250M Request Units"],
-        "detailNote": "Per organization, across up to five eligible instances.",
+        "unit": "/월",
+        "priceNote": "무료 사용량을 초과한 사용분에 대해서만 비용을 지불합니다.",
+        "primaryCta": "무료로 시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "detailsLabel": "월간 무료 사용량¹",
+        "features": ["로우 스토리지 25GiB", "컬럼형 스토리지 25GiB", "Request Unit 2억 5,000만 RU"],
+        "detailNote": "조직당 최대 5개의 대상 인스턴스에 걸쳐 제공됩니다.",
         "overage": {
-          "summary": "Rates Beyond the Free Allowance",
+          "summary": "무료 사용량 초과 시 요금",
           "rates": [
-            { "label": "Request Units", "value": "From $0.10", "unit": "/million RUs" },
-            { "label": "Row storage", "value": "From $0.20", "unit": "/GiB-month" },
-            { "label": "Columnar storage", "value": "From $0.05", "unit": "/GiB-month" }
+            { "label": "Request Unit", "value": "$0.10부터", "unit": "/100만 RU" },
+            { "label": "로우 스토리지", "value": "$0.20부터", "unit": "/GiB-월" },
+            { "label": "컬럼형 스토리지", "value": "$0.05부터", "unit": "/GiB-월" }
           ],
-          "note": "Rates vary by cloud provider and region. See pricing details for all applicable charges."
+          "note": "요금은 클라우드 제공업체와 리전에 따라 다릅니다. 적용되는 모든 요금은 요금 상세 정보에서 확인하세요."
         }
       },
       "essential": {
         "name": "Essential",
-        "statusBadge": "Public Preview",
-        "heading": "Scale with Capacity Control",
-        "description": "For growing applications that need provisioned compute capacity, with limits you set to match workload demand.",
-        "priceLabel": "Compute from",
+        "statusBadge": "퍼블릭 프리뷰",
+        "heading": "용량을 제어하며 확장하세요",
+        "description": "워크로드 수요에 맞춰 직접 설정한 한도 내에서 프로비저닝된 컴퓨팅 용량이 필요한, 성장 중인 애플리케이션을 위한 요금제입니다.",
+        "priceLabel": "컴퓨팅 시작 가격",
         "price": "$400",
-        "unit": "/month",
-        "priceNote": "Minimum capacity charges apply. Storage and other services are extra.²",
-        "primaryCta": "Get Started",
-        "secondaryCta": "View Pricing Details",
-        "detailsLabel": "Key Capabilities",
+        "unit": "/월",
+        "priceNote": "최소 용량 요금이 적용됩니다. 스토리지 및 기타 서비스는 별도입니다.²",
+        "primaryCta": "시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "detailsLabel": "주요 기능",
         "features": [
-          "Autoscaling within your compute limit",
-          "Point-in-time recovery",
-          "Encryption in transit and at rest"
+          "컴퓨팅 한도 내 자동 확장",
+          "특정 시점 복구(PITR)",
+          "전송 중 및 저장 데이터 암호화"
         ]
       },
       "premium": {
         "name": "Premium",
-        "statusBadge": "Public Preview",
-        "heading": "Scale Automatically as Demand Changes",
-        "description": "For business-critical applications that need automatic compute scaling, isolated resources, and advanced security as workload demand changes.",
-        "priceLabel": "Compute from",
+        "statusBadge": "퍼블릭 프리뷰",
+        "heading": "수요 변화에 따라 자동으로 확장하세요",
+        "description": "워크로드 수요 변화에 따른 자동 컴퓨팅 확장, 격리된 리소스, 고급 보안이 필요한 비즈니스 크리티컬 애플리케이션을 위한 요금제입니다.",
+        "priceLabel": "컴퓨팅 시작 가격",
         "price": "$1,800",
-        "unit": "/month",
-        "priceNote": "Minimum capacity charges apply. Storage and other services are extra.²",
-        "primaryCta": "Get Started",
-        "secondaryCta": "View Pricing Details",
-        "detailsLabel": "Key Capabilities",
+        "unit": "/월",
+        "priceNote": "최소 용량 요금이 적용됩니다. 스토리지 및 기타 서비스는 별도입니다.²",
+        "primaryCta": "시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "detailsLabel": "주요 기능",
         "features": [
-          "Isolated compute, storage, and network",
-          "Private connectivity and customer-managed keys",
-          "99.99% availability with multi-zone protection"
+          "격리된 컴퓨팅, 스토리지, 네트워크",
+          "프라이빗 연결 및 고객 관리형 키",
+          "멀티 존 보호를 통한 99.99% 가용성"
         ]
       },
       "dedicated": {
         "name": "Dedicated",
-        "heading": "Choose Your Cloud and Cluster Size",
-        "description": "For applications that need configurable clusters on AWS, Google Cloud, or Azure. Choose node sizes and counts to match your workload.",
-        "priceLabel": "Cluster from",
+        "heading": "클라우드와 클러스터 규모를 선택하세요",
+        "description": "AWS, Google Cloud 또는 Azure에서 구성 가능한 클러스터가 필요한 애플리케이션을 위한 요금제입니다. 워크로드에 맞게 노드 크기와 개수를 선택하세요.",
+        "priceLabel": "클러스터 시작 가격",
         "price": "$1,376",
-        "unit": "/month",
-        "priceNote": "Rates vary by cloud provider, region, and cluster configuration.³",
-        "primaryCta": "Get Started",
-        "secondaryCta": "View Pricing Details",
-        "detailsLabel": "Key Capabilities",
+        "unit": "/월",
+        "priceNote": "요금은 클라우드 제공업체, 리전, 클러스터 구성에 따라 다릅니다.³",
+        "primaryCta": "시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "detailsLabel": "주요 기능",
         "features": [
-          "Configurable node sizes and counts",
-          "Independent compute and storage scaling",
-          "Private endpoints and automated backups"
+          "구성 가능한 노드 크기 및 개수",
+          "컴퓨팅과 스토리지의 독립적 확장",
+          "프라이빗 엔드포인트 및 자동 백업"
         ]
       }
     },
     "notes": {
       "starterAllowance": {
-        "label": "1. Starter Allowance",
-        "text": "For MySQL-compatible instances, each of up to five eligible instances includes 5 GiB row storage, 5 GiB columnar storage, and 50M Request Units per month. The allowance applies separately to each instance."
+        "label": "1. Starter 무료 사용량",
+        "text": "MySQL 호환 인스턴스의 경우, 최대 5개의 대상 인스턴스마다 매월 로우 스토리지 5GiB, 컬럼형 스토리지 5GiB, Request Unit 5,000만 RU가 포함됩니다. 무료 사용량은 인스턴스별로 개별 적용됩니다."
       },
       "computePricing": {
-        "label": "2. Essential and Premium Pricing",
-        "text": "Starting compute prices use minimum capacity at the lowest published regional rate. Storage, backup, data transfer, and other services are billed separately. Charges vary by region, configuration, and usage."
+        "label": "2. Essential 및 Premium 요금",
+        "text": "컴퓨팅 시작 가격은 공개된 리전별 요금 중 가장 낮은 요금에 최소 용량을 적용한 금액입니다. 스토리지, 백업, 데이터 전송 및 기타 서비스는 별도로 청구됩니다. 요금은 리전, 구성, 사용량에 따라 달라집니다."
       },
       "dedicatedPricing": {
-        "label": "3. Dedicated Pricing",
-        "text": "Displayed starting price uses an AWS configuration with 4 vCPUs per node. Pricing varies by cloud provider, region, configuration, and additional services."
+        "label": "3. Dedicated 요금",
+        "text": "표시된 시작 가격은 노드당 vCPU 4개의 AWS 구성을 기준으로 합니다. 요금은 클라우드 제공업체, 리전, 구성 및 추가 서비스에 따라 달라집니다."
       }
     },
     "byoc": {
-      "label": "BYOC Deployment Option",
-      "statusBadge": "Public Preview",
-      "title": "Keep Data in Your Cloud",
-      "description": "Run TiDB as a managed service in your cloud account. You manage your data and application access; TiDB Cloud handles database operations.",
-      "detailsTitle": "Pricing for Your Deployment",
-      "features": [
-        "TiDB Cloud service and support fees",
-        "Infrastructure billed by your cloud provider"
-      ],
-      "primaryCta": "Contact Sales",
-      "secondaryCta": "Learn More"
+      "label": "BYOC 배포 옵션",
+      "statusBadge": "퍼블릭 프리뷰",
+      "title": "데이터를 자체 클라우드에 보관하세요",
+      "description": "고객의 클라우드 계정에서 TiDB를 관리형 서비스로 실행하세요. 데이터와 애플리케이션 액세스는 고객이 관리하고, 데이터베이스 운영은 TiDB Cloud가 담당합니다.",
+      "detailsTitle": "배포 요금 구성",
+      "features": ["TiDB Cloud 서비스 및 지원 요금", "클라우드 제공업체가 청구하는 인프라 비용"],
+      "primaryCta": "영업팀 문의",
+      "secondaryCta": "자세히 알아보기"
     }
   },
   "lake": {
     "title": "TiDB Cloud Lake",
-    "subtitle": "Run analytics and search in a managed warehouse, with compute that scales independently of storage.",
-    "currency": "All prices in USD.",
+    "subtitle": "스토리지와 독립적으로 확장되는 컴퓨팅을 갖춘 관리형 웨어하우스에서 분석과 검색을 실행하세요.",
+    "currency": "모든 가격은 USD 기준입니다.",
     "plans": {
       "personal": {
         "name": "Personal",
-        "statusBadge": "Public Preview",
-        "description": "For developers getting started with analytics and search.",
-        "priceLabel": "Warehouse compute from",
+        "statusBadge": "퍼블릭 프리뷰",
+        "description": "분석과 검색을 처음 시작하는 개발자를 위한 요금제입니다.",
+        "priceLabel": "웨어하우스 컴퓨팅 시작 가격",
         "price": "$1.60",
-        "unit": "/hour",
-        "priceNote": "Storage and cloud services billed separately.",
-        "primaryCta": "Get Started",
-        "secondaryCta": "View Pricing Details",
-        "features": ["On-demand warehouse compute", "Up to 1 day of data history"],
+        "unit": "/시간",
+        "priceNote": "스토리지 및 클라우드 서비스는 별도로 청구됩니다.",
+        "primaryCta": "시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "features": ["온디맨드 웨어하우스 컴퓨팅", "최대 1일의 데이터 히스토리"],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
-          { "label": "Cloud services", "value": "$1", "unit": "/10,000 API requests" }
+          { "label": "스토리지", "value": "$23", "unit": "/TB-월" },
+          { "label": "클라우드 서비스", "value": "$1", "unit": "/API 요청 10,000건" }
         ]
       },
       "business": {
         "name": "Business",
-        "statusBadge": "Public Preview",
-        "description": "For teams that need private connectivity and longer data retention.",
-        "priceLabel": "Warehouse compute from",
+        "statusBadge": "퍼블릭 프리뷰",
+        "description": "프라이빗 연결과 더 긴 데이터 보존 기간이 필요한 팀을 위한 요금제입니다.",
+        "priceLabel": "웨어하우스 컴퓨팅 시작 가격",
         "price": "$2.40",
-        "unit": "/hour",
-        "priceNote": "Storage and cloud services billed separately.",
-        "primaryCta": "Get Started",
-        "secondaryCta": "View Pricing Details",
-        "features": ["Private connectivity with PrivateLink", "Up to 90 days of data history"],
+        "unit": "/시간",
+        "priceNote": "스토리지 및 클라우드 서비스는 별도로 청구됩니다.",
+        "primaryCta": "시작하기",
+        "secondaryCta": "요금 상세 보기",
+        "features": ["PrivateLink를 통한 프라이빗 연결", "최대 90일의 데이터 히스토리"],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
-          { "label": "Cloud services", "value": "$2", "unit": "/10,000 API requests" }
+          { "label": "스토리지", "value": "$23", "unit": "/TB-월" },
+          { "label": "클라우드 서비스", "value": "$2", "unit": "/API 요청 10,000건" }
         ]
       },
       "dedicated": {
         "name": "Dedicated",
-        "statusBadge": "Public Preview",
-        "description": "For workloads that need an isolated environment and custom resources.",
-        "priceLabel": "Warehouse compute",
-        "price": "Contact Sales",
-        "priceNote": "Storage and cloud services billed separately.",
-        "primaryCta": "Contact Sales",
-        "secondaryCta": "View Pricing Details",
-        "features": [
-          "Isolated environment with custom resources",
-          "Scheduled upgrades to fit your operations"
-        ],
+        "statusBadge": "퍼블릭 프리뷰",
+        "description": "격리된 환경과 맞춤형 리소스가 필요한 워크로드를 위한 요금제입니다.",
+        "priceLabel": "웨어하우스 컴퓨팅",
+        "price": "영업팀 문의",
+        "priceNote": "스토리지 및 클라우드 서비스는 별도로 청구됩니다.",
+        "primaryCta": "영업팀 문의",
+        "secondaryCta": "요금 상세 보기",
+        "features": ["맞춤형 리소스를 갖춘 격리된 환경", "운영 일정에 맞춘 예약 업그레이드"],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
-          { "label": "Cloud services", "value": "Contact Sales" }
+          { "label": "스토리지", "value": "$23", "unit": "/TB-월" },
+          { "label": "클라우드 서비스", "value": "영업팀 문의" }
         ]
       }
     },
-    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue.",
-    "integration": "Data integration services incur additional charges.",
-    "billingLink": "See How Billing Works",
-    "openSource": "Looking for open source?",
-    "openSourceLink": "Download TiDB Community"
+    "billing": "웨어하우스 컴퓨팅은 실행 중일 때 초 단위로 청구됩니다. 웨어하우스를 일시 중지하면 컴퓨팅 요금은 중단되지만, 스토리지 및 기타 해당 요금은 계속 발생합니다.",
+    "integration": "데이터 통합 서비스에는 추가 요금이 발생합니다.",
+    "billingLink": "청구 방식 알아보기",
+    "openSource": "오픈 소스를 찾고 계신가요?",
+    "openSourceLink": "TiDB Community 다운로드"
   },
   "compliance": {
-    "title": "Security and Compliance",
-    "subtitle": "Review security controls, privacy practices, and compliance documentation in the Trust Hub.",
-    "cta": "Explore the Trust Hub"
+    "title": "보안 및 규정 준수",
+    "subtitle": "Trust Hub에서 보안 통제, 개인정보 보호 관행, 규정 준수 문서를 확인하세요.",
+    "cta": "Trust Hub 살펴보기"
   },
   "help": {
-    "title": "Need Help Choosing?",
-    "subtitle": "Talk through your workload, deployment needs, and expected usage to find the right fit.",
-    "imageAlt": "Decorative purple cubes",
-    "cta": "Contact Sales"
+    "title": "어떤 요금제가 맞을지 고민되시나요?",
+    "subtitle": "워크로드, 배포 요구 사항, 예상 사용량을 함께 검토하여 가장 적합한 요금제를 찾아 드립니다.",
+    "imageAlt": "장식용 보라색 큐브",
+    "cta": "영업팀 문의"
   },
   "resources": {
     "docs": {
-      "title": "TiDB Cloud Documentation",
-      "description": "Explore setup guides, product capabilities, and billing details.",
-      "cta": "Read the Docs"
+      "title": "TiDB Cloud 문서",
+      "description": "설정 가이드, 제품 기능, 청구 관련 정보를 확인하세요.",
+      "cta": "문서 읽기"
     },
     "lakeQuickStart": {
-      "title": "TiDB Cloud Lake Quick Start",
-      "description": "Create a warehouse and run your first query.",
-      "cta": "Follow the Guide"
+      "title": "TiDB Cloud Lake 빠른 시작",
+      "description": "웨어하우스를 생성하고 첫 번째 쿼리를 실행해 보세요.",
+      "cta": "가이드 따라 하기"
     },
     "faq": {
-      "title": "TiDB FAQs",
-      "description": "Find answers about TiDB features, compatibility, and operations.",
-      "cta": "Browse FAQs"
+      "title": "TiDB FAQ",
+      "description": "TiDB 기능, 호환성, 운영에 관한 답변을 찾아보세요.",
+      "cta": "FAQ 둘러보기"
     }
   }
 }

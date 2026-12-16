@@ -7,21 +7,28 @@ The Pricing page is built once (`../_views/PricingView.tsx`) and published per l
 | English | `https://www.pingcap.com/pricing/`    | `src/app/pricing/`    | `en.json` |
 | Korean  | `https://www.pingcap.com/ko/pricing/` | `src/app/ko/pricing/` | `ko.json` |
 
-## Status: Korean copy not yet supplied
+## Status: Korean draft, awaiting native review
 
-`ko.json` is currently a copy of `en.json`, and `KO_PRICING_LIVE` in `index.ts` is
-`false`. While it is false, `/ko/pricing/` renders with `noindex` and neither page
-lists the other in hreflang.
+`ko.json` holds a Korean draft (Dec 2026), not yet reviewed by a native speaker.
+`KO_PRICING_LIVE` in `index.ts` is `false`, so `/ko/pricing/` renders with
+`noindex` and neither page lists the other in hreflang.
 
-## Adding the Korean text
+Conventions used in the draft:
 
-1. Replace the values in `ko.json` with the reviewed Korean text. **Change values,
-   not keys**: the file must keep `en.json`'s keys and list lengths, or
+- Product and plan names stay in English: TiDB Cloud, TiDB Cloud Lake, Starter,
+  Essential, Premium, Dedicated, Personal, Business, BYOC, Trust Hub, Request Unit (RU).
+- Prices are unchanged. Units are Korean: `/월`, `/시간`, `/GiB-월`, `/TB-월`,
+  `/100만 RU`, `/API 요청 10,000건`. 250M and 50M RUs are written 2억 5,000만 and 5,000만.
+- Public Preview is 퍼블릭 프리뷰; Contact Sales is 영업팀 문의.
+- The Korean page sets `word-break: keep-all`, so lines break between words.
+
+## Editing the Korean text
+
+1. Edit the values in `ko.json`. **Change values, not keys**: the file must keep `en.json`'s keys and list lengths, or
    `pnpm type-check` fails.
-2. Keep prices, units and product/plan names exactly as Product publishes them
-   (for example `$0`, `/month`, `TiDB Cloud`, `Starter`), unless Product supplies a
-   Korean form.
-3. Set `KO_PRICING_LIVE = true` in `index.ts` in the same PR.
+2. Keep prices and product/plan names exactly as Product publishes them
+   (for example `$0`, `TiDB Cloud`, `Starter`), unless Product supplies a Korean form.
+3. Once the text is reviewed, set `KO_PRICING_LIVE = true` in `index.ts`.
 
 Links are not in the JSON. On the Korean page, every `https://www.pingcap.com/...`
 link is pointed at its `/ko/...` copy (the WordPress TranslatePress pages);
