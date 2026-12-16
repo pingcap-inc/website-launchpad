@@ -7,13 +7,13 @@ The Pricing page is built once (`../_views/PricingView.tsx`) and published per l
 | English | `https://www.pingcap.com/pricing/`    | `src/app/pricing/`    | `en.json` |
 | Korean  | `https://www.pingcap.com/ko/pricing/` | `src/app/ko/pricing/` | `ko.json` |
 
-## Status: Korean draft, awaiting native review
+## Korean text
 
-`ko.json` holds a Korean draft (Dec 2026), not yet reviewed by a native speaker.
-`KO_PRICING_LIVE` in `index.ts` is `false`, so `/ko/pricing/` renders with
-`noindex` and neither page lists the other in hreflang.
+`ko.json` was translated in Dec 2026 and published without a separate native
+review. Both pages are indexable and list each other in hreflang
+(`en`, `ko`, `x-default` → English).
 
-Conventions used in the draft:
+Conventions used in the translation:
 
 - Product and plan names stay in English: TiDB Cloud, TiDB Cloud Lake, Starter,
   Essential, Premium, Dedicated, Personal, Business, BYOC, Trust Hub, Request Unit (RU).
@@ -28,7 +28,6 @@ Conventions used in the draft:
    `pnpm type-check` fails.
 2. Keep prices and product/plan names exactly as Product publishes them
    (for example `$0`, `TiDB Cloud`, `Starter`), unless Product supplies a Korean form.
-3. Once the text is reviewed, set `KO_PRICING_LIVE = true` in `index.ts`.
 
 Links are not in the JSON. On the Korean page, every `https://www.pingcap.com/...`
 link is pointed at its `/ko/...` copy (the WordPress TranslatePress pages);
