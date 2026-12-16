@@ -1,3 +1,4 @@
+import type { SiteLanguageCode } from '@/lib/languages'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { HubSpotForm } from './HubSpotForm'
 import { externalLinkProps } from '@/lib/links'
@@ -109,14 +110,21 @@ const socialLinks: { label: string; href: string; svgContent: string }[] = [
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 
-export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?: boolean } = {}) {
+export function Footer({
+  showLanguageSwitcher = true,
+  language,
+}: {
+  showLanguageSwitcher?: boolean
+  /** Language of the page, marked as current in the selector. Default: English. */
+  language?: SiteLanguageCode
+} = {}) {
   return (
     <footer className="bg-bg-primary">
       <div className="contain py-16 lg:py-20">
         {/* Language switcher — mobile only, first row */}
         {showLanguageSwitcher && (
           <div className="lg:hidden mb-8">
-            <LanguageSwitcher />
+            <LanguageSwitcher current={language} />
           </div>
         )}
 
@@ -141,7 +149,7 @@ export function Footer({ showLanguageSwitcher = true }: { showLanguageSwitcher?:
             {/* Language switcher — desktop only, under Product */}
             {showLanguageSwitcher && (
               <div className="hidden lg:flex pt-2">
-                <LanguageSwitcher />
+                <LanguageSwitcher current={language} />
               </div>
             )}
           </div>

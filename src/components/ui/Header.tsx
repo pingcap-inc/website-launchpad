@@ -129,8 +129,9 @@ function Navbar() {
 }
 
 /**
- * `language` is only passed by a page that can switch language in place (the
- * LATAM page); every other page is English and its selector links out.
+ * `language` is passed by a page that is not in English: the LATAM page, which
+ * can also switch language in place, and the Korean pricing page. Without it
+ * the page is English and its selector links out.
  */
 export function Header({ language }: { language?: LanguageControl } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false)
