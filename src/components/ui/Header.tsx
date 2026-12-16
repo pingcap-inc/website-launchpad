@@ -10,6 +10,7 @@ import { Menu, X } from 'lucide-react'
 import { isExternalHref } from '@/lib/links'
 import type { LanguageControl } from '@/lib/languages'
 import { cn } from '@/lib/utils'
+import { navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import { HeaderLanguageSwitcher } from './HeaderLanguageSwitcher'
 
 const HeaderMegaMenu = dynamic(() => import('./HeaderMenus').then((mod) => mod.HeaderMegaMenu))
@@ -52,7 +53,7 @@ const navItems: NavItemLite[] = [
 // own padding. Measured to keep the row from overflowing down to 1024px.
 const NAV_ITEM_NARROW_PADDING = 'max-[1149px]:px-2 max-[1099px]:px-1'
 
-function Navbar() {
+function Navbar({ locale }: { locale: NavLocale }) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -103,14 +104,14 @@ function Navbar() {
               {item.label === 'AI' && (
                 <span className="inline-block w-1 h-1 rounded-full bg-white animate-pulse" />
               )}
-              {item.label}
+              {navText(locale, item.label)}
             </button>
-            {openDropdown === item.label && <HeaderMegaMenu label={item.label} />}
+            {openDropdown === item.label && <HeaderMegaMenu label={item.label} locale={locale} />}
           </li>
         ) : (
           <li key={item.label}>
             <a
-              href={item.href}
+              href={navHref(locale, item.href)}
               {...(item.external || isExternalHref(item.href)
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
@@ -119,7 +120,7 @@ function Navbar() {
                 NAV_ITEM_NARROW_PADDING
               )}
             >
-              {item.label}
+              {navText(locale, item.label)}
             </a>
           </li>
         )
@@ -137,6 +138,10 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openAccordion, setOpenAccordion] = useState<string | null>(null)
   const headerRef = useRef<HTMLElement>(null)
+
+  // Menus follow the page's language where a translation exists (Korean);
+  // other languages (the LATAM page's Spanish and Portuguese) keep English menus.
+  const locale: NavLocale = language?.current === 'ko' ? 'ko' : 'en'
 
   const toggleAccordion = (label: string) =>
     setOpenAccordion((prev) => (prev === label ? null : label))
@@ -170,7 +175,7 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
 
   return (
     <>
-      <HelloBar />
+      <HelloBar locale={locale} />
       <header
         ref={headerRef}
         // Sticky rather than fixed so the hello bar above it can scroll away,
@@ -182,9 +187,9 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
         <div className="h-[62px] lg:h-20">
           <nav
             className="contain h-full flex items-center justify-between"
-            aria-label="Main navigation"
+            aria-label={navText(locale, 'Main navigation')}
           >
-            <a href="/" className="shrink-0">
+            <a href={navHref(locale, '/')} className="shrink-0">
               <Image
                 src="https://static.pingcap.com/files/2026/02/12215103/logo-TiDB.svg"
                 alt="TiDB"
@@ -195,17 +200,21 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
               />
             </a>
 
-            <Navbar />
+            <Navbar locale={locale} />
 
             <div className="hidden lg:flex items-center gap-4 max-[1099px]:gap-3 shrink-0">
               <HeaderLanguageSwitcher language={language} />
-              <GhostButton href="https://tidbcloud.com/signin">Sign In</GhostButton>
-              <PrimaryButton href="https://tidbcloud.com/free-trial/">Start for Free</PrimaryButton>
+              <GhostButton href="https://tidbcloud.com/signin">
+                {navText(locale, 'Sign In')}
+              </GhostButton>
+              <PrimaryButton href="https://tidbcloud.com/free-trial/">
+                {navText(locale, 'Start for Free')}
+              </PrimaryButton>
             </div>
 
             <button
               className="lg:hidden flex items-center justify-center w-6 h-6 text-text-inverse"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={navText(locale, mobileOpen ? 'Close menu' : 'Open menu')}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => {
