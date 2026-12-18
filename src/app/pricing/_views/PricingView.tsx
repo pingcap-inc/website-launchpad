@@ -135,7 +135,6 @@ function cloudDeployment(t: PricingCopy['cloud']['byoc']) {
   return {
     id: 'byoc',
     label: t.label,
-    statusBadge: t.statusBadge,
     title: t.title,
     description: t.description,
     detailsTitle: t.detailsTitle,
@@ -296,7 +295,7 @@ export function PricingView({ locale }: { locale: PricingLocale }) {
             title={t.cloud.title}
             subtitle={t.cloud.subtitle}
             currency={t.cloud.currency}
-            columns={'3-2'}
+            columns={4}
             deploymentLink={{ text: t.cloud.deploymentLink, href: '#byoc' }}
             plans={localizePlans(locale, cloudPlans(t.cloud.plans))}
             notes={cloudNotes(t.cloud.notes)}

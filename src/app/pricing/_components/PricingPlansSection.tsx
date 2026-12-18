@@ -40,12 +40,7 @@ export interface PricingPlansProps {
   title: string
   subtitle?: string
   currency?: string
-  /**
-   * 3 or 4 equal columns, or '3-2': three cards on the first row and two wider
-   * ones on the second. In '3-2' the deployment option is the last card of the
-   * grid rather than a full-width panel under it.
-   */
-  columns?: 3 | 4 | '3-2'
+  columns?: 3 | 4
   plans: PricingPlan[]
   notes?: Array<{ id?: string; label: string; text: string }>
   deployment?: {
@@ -145,19 +140,6 @@ export function PricingPlansSection({
   footer,
   className,
 }: PricingPlansProps) {
-  const split = columns === '3-2'
-  // In '3-2', the first three cards take a third of the row and the rest a half
-  // (of a six-column grid). At md the grid has two columns, so a lone last card
-  // spans both rather than leaving a hole.
-  const cardCount = plans.length + (split && deployment ? 1 : 0)
-  const spanFor = (index: number) =>
-    !split
-      ? undefined
-      : cn(
-          index < 3 ? 'lg:col-span-2' : 'lg:col-span-3',
-          index === cardCount - 1 && cardCount % 2 === 1 && 'md:col-span-2'
-        )
-
   return (
     <div className={cn('min-w-0', className)}>
       {(intro || !!navigation?.length) && (
@@ -202,11 +184,7 @@ export function PricingPlansSection({
       <div
         className={cn(
           'grid grid-cols-1 gap-5',
-          columns === 3
-            ? 'lg:grid-cols-3'
-            : split
-              ? 'md:grid-cols-2 lg:grid-cols-6'
-              : 'md:grid-cols-2 xl:grid-cols-4'
+          columns === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2 xl:grid-cols-4'
         )}
       >
         {plans.map((plan, index) => (
@@ -216,8 +194,7 @@ export function PricingPlansSection({
             className={cn(
               'grid min-w-0 grid-rows-[auto_auto_auto_auto_1fr_auto] gap-y-0 border p-6 md:row-span-6 md:grid-rows-subgrid',
               accents[plan.accent ?? 'violet'],
-              borders[plan.border ?? 'violet'],
-              spanFor(index)
+              borders[plan.border ?? 'violet']
             )}
           >
             <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -252,12 +229,7 @@ export function PricingPlansSection({
               <PrimaryButton
                 href={plan.primaryCta.href}
                 newTab={plan.primaryCta.newTab}
-                className={cn(
-                  'h-auto min-h-11 whitespace-normal',
-                  // In '3-2' the buttons keep their natural size, as in the approved
-                  // design; the equal-column layouts stretch them to the card width.
-                  !split && 'w-full justify-between'
-                )}
+                className="h-auto min-h-11 w-full justify-between whitespace-normal"
               >
                 <span className="sr-only">{`${title} ${plan.name}: `} </span>
                 {plan.primaryCta.text}
@@ -304,61 +276,6 @@ export function PricingPlansSection({
             </div>
           </article>
         ))}
-        {split && deployment && (
-          <article
-            id={deployment.id}
-            aria-label={deployment.title}
-            className={cn(
-              'grid min-w-0 scroll-mt-24 grid-rows-[auto_auto_auto_auto_1fr_auto] gap-y-0 border border-brand-teal-medium p-6 text-brand-teal-light md:row-span-6 md:grid-rows-subgrid',
-              spanFor(plans.length)
-            )}
-          >
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <h3 className="text-h3-lg font-bold">{deployment.label}</h3>
-              {deployment.statusBadge && (
-                <Badge
-                  variant="violet"
-                  aria-label={`${labels.releaseStatus} ${deployment.statusBadge}`}
-                >
-                  {deployment.statusBadge}
-                </Badge>
-              )}
-            </div>
-            <div className="mb-4">
-              <h4 className="mb-3 text-h3-sm font-bold text-white">{deployment.title}</h4>
-              <p className="text-body-md text-carbon-400">{deployment.description}</p>
-            </div>
-            {/* No price: keeps the price row of the subgrid so the CTA and
-                details line up with the Dedicated card beside it. */}
-            <div />
-            <div className="mb-6">
-              <PrimaryButton
-                href={deployment.primaryCta.href}
-                newTab={deployment.primaryCta.newTab}
-                className="h-auto min-h-11 whitespace-normal"
-              >
-                <span className="sr-only">{`${deployment.label}: `} </span>
-                {deployment.primaryCta.text}
-              </PrimaryButton>
-            </div>
-            <div className="border-t border-carbon-800 pt-5">
-              <p className="mb-4 text-body-sm font-bold text-white">{deployment.detailsTitle}</p>
-              <Features features={deployment.features} />
-            </div>
-            <div className="pt-6">
-              {deployment.secondaryCta && (
-                <SecondaryButton
-                  href={deployment.secondaryCta.href}
-                  newTab={deployment.secondaryCta.newTab}
-                  className="whitespace-normal text-body-sm"
-                >
-                  <span className="sr-only">{`${deployment.label}: `} </span>
-                  {deployment.secondaryCta.text}
-                </SecondaryButton>
-              )}
-            </div>
-          </article>
-        )}
       </div>
       {!!notes?.length && (
         <div
@@ -375,7 +292,7 @@ export function PricingPlansSection({
           ))}
         </div>
       )}
-      {deployment && !split && (
+      {deployment && (
         <aside
           id={deployment.id}
           className="mt-10 grid scroll-mt-24 gap-8 border border-brand-teal-medium bg-brand-teal-bg/30 p-6 md:grid-cols-[minmax(0,6fr)_minmax(0,4fr)] md:p-8"
