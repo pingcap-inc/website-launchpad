@@ -140,7 +140,7 @@ const plans: Plan[] = [
     description:
       'For developers building MySQL-compatible applications with on-demand compute that scales to zero when idle and a free usage quota. Explore PostgreSQL-compatible instances in public preview.',
     primary: { text: 'Start For Free', href: SIGNUP },
-    secondary: { text: 'Learn More', href: '/tidb-cloud-starter/' },
+    secondary: { text: 'Learn More', href: 'https://www.pingcap.com/tidb-cloud-starter/' },
     tidbX: true,
   },
   {
@@ -333,13 +333,13 @@ const resources = [
     icon: <FlaskConical strokeWidth={1.5} className={iconClass} />,
     title: 'Hands-On Labs',
     description: 'Dive in and master TiDB’s unique capabilities through hands-on practices.',
-    cta: { text: 'Explore', href: '/education/tidb-hands-on-labs/' },
+    cta: { text: 'Explore', href: 'https://www.pingcap.com/education/tidb-hands-on-labs/' },
   },
   {
     icon: <Users strokeWidth={1.5} className={iconClass} />,
     title: 'Customer Stories',
     description: 'Read how companies support their most important workloads.',
-    cta: { text: 'See TiDB in Action', href: '/customers/' },
+    cta: { text: 'See TiDB in Action', href: 'https://www.pingcap.com/customers/' },
   },
 ]
 
@@ -358,7 +358,7 @@ export default function TiDBCloudPage() {
             headline="The Easiest Way to Run TiDB at Scale"
             subheadline="TiDB Cloud delivers a fully managed, cloud-native database with autoscaling, durable object storage, and built-in support for modern AI and other workloads. It combines serverless simplicity with enterprise-grade scale and reliability."
             primaryCta={{ text: 'Start for Free', href: SIGNUP }}
-            secondaryCta={{ text: 'Contact Sales', href: '/contact-us/' }}
+            secondaryCta={{ text: 'Contact Sales', href: 'https://www.pingcap.com/contact-us/' }}
             heroImage={{
               image: {
                 url: 'https://static.pingcap.com/files/2026/10/13004045/TiDB-Cloud-right-side-visual-storage-update-10s.mp4',
