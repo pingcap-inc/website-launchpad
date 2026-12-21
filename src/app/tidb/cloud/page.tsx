@@ -122,6 +122,8 @@ const stories = [
 type BadgeTone = 'preview' | 'ga'
 
 interface Plan {
+  /** Anchor id; other pages link to /tidb/cloud/#byoc. */
+  id?: string
   name: string
   badge?: { text: string; tone: BadgeTone }
   tagline: string
@@ -172,6 +174,7 @@ const plans: Plan[] = [
     tidbX: false,
   },
   {
+    id: 'byoc',
     name: 'Bring Your Own Cloud',
     // Was "Preview" on the WordPress page; BYOC is now generally available on AWS.
     badge: { text: 'GA on AWS', tone: 'ga' },
@@ -191,7 +194,10 @@ const BADGE_TONE: Record<BadgeTone, string> = {
 
 function PlanCard({ plan }: { plan: Plan }) {
   return (
-    <article className="flex h-full flex-col border border-carbon-800 bg-bg-primary p-6 lg:p-8">
+    <article
+      id={plan.id}
+      className="flex h-full scroll-mt-24 flex-col border border-carbon-800 bg-bg-primary p-6 lg:p-8"
+    >
       <div className="flex flex-wrap items-center gap-3">
         <h3 className="text-h3-sm font-bold text-gradient-violet">{plan.name}</h3>
         {plan.badge && (
