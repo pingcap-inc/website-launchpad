@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { BookOpen, Check, Code, Network, SlidersHorizontal, Users } from 'lucide-react'
+import { Network, SlidersHorizontal, Users } from 'lucide-react'
 import {
   FaqSection,
   FeatureGridSection,
@@ -16,6 +16,7 @@ import {
 import { IconGrid, SeeTidbInAction } from '@/app/solutions/_components/shared'
 import { buildPageSchema, faqSchema, softwareApplicationSchema } from '@/lib/schema'
 import { reactNodeToPlainText } from '@/lib/react-text'
+import { cn } from '@/lib/utils'
 
 // Rebuilt from the WordPress page at the same URL (WP page 29802), copy kept
 // as published except where noted. DEPLOY: /tidb/ is WordPress-served and
@@ -151,9 +152,14 @@ const whenToChoose = [
       'Deploy TiDB on premises or in air-gapped environments.',
       'Plan infrastructure spending around your own hardware investments and capacity requirements.',
     ],
-    // The live column's "Learn More" linked back to this same page, so it is
-    // left out here rather than shipping a link to the page the reader is on.
-    cta: null,
+    // As on the live page, the whole card links; this one points at this page.
+    href: PATH,
+    border: 'border-brand-blue-medium',
+    illustration: {
+      src: 'https://static.pingcap.com/files/2024/09/10210550/self-icon-2.svg',
+      width: 76,
+      height: 108,
+    },
   },
   {
     lead: 'Choose TiDB Cloud when you want to:',
@@ -163,25 +169,31 @@ const whenToChoose = [
       'Scale compute automatically as application demand grows.',
       'Monitor database health and manage backups in the TiDB Cloud console.',
     ],
-    cta: { text: 'Learn More', href: 'https://www.pingcap.com/tidb/cloud/' },
+    href: 'https://www.pingcap.com/tidb/cloud/',
+    border: 'border-brand-violet-medium',
+    illustration: {
+      src: 'https://static.pingcap.com/files/2024/09/10210554/serverless-icon-1.svg',
+      width: 76,
+      height: 117,
+    },
   },
 ]
 
 const resources = [
   {
-    icon: <BookOpen strokeWidth={1.5} className={iconClass} />,
+    icon: 'https://static.pingcap.com/files/2024/09/26011004/Documentation.svg',
     title: 'Documentation',
     description: 'Access detailed and comprehensive documentation covering all aspects of TiDB.',
     cta: { text: 'Read', href: 'https://docs.pingcap.com/tidb/stable' },
   },
   {
-    icon: <Code strokeWidth={1.5} className={iconClass} />,
+    icon: 'https://static.pingcap.com/files/2024/09/26011024/Architecture.svg',
     title: 'Developer Hub',
     description: 'Explore tutorials, demos, podcasts and developer courses.',
     cta: { text: 'Explore', href: '/developers/' },
   },
   {
-    icon: <Users strokeWidth={1.5} className={iconClass} />,
+    icon: 'https://static.pingcap.com/files/2024/09/26011132/Customer-Stories.svg',
     title: 'Customer Stories',
     description: 'Read how companies support their most important workloads.',
     cta: { text: 'See TiDB in Action', href: 'https://www.pingcap.com/customers/' },
@@ -375,58 +387,88 @@ export default function TiDBSelfManagedPage() {
         </SectionWrapper>
 
         <SectionWrapper style={{ background: 'gradient-dark-top', spacing: 'section' }}>
-          <SectionHeader
-            title="Choosing the Right Distributed SQL Database for Your Workloads"
-            subtitle="Choosing the right platform matters—especially when evaluating the best distributed SQL databases for mission-critical workloads. Below is a quick framework to understand how TiDB Self-Managed compares to other distributed systems and when each deployment model makes sense."
-            className="mb-12"
-          />
-          <h3 className="text-h3-sm font-bold md:text-h3-lg">Key Evaluation Criteria</h3>
-          <p className="mb-10 mt-3 text-body-md text-carbon-400">
-            When comparing distributed SQL databases, teams typically evaluate four core pillars:
-          </p>
-          <IconGrid items={pillars} columns={4} iconSize={50} />
+          <div className="mx-auto max-w-[1050px] text-center">
+            <h2 className="text-h2-mb font-bold md:text-h2-md">
+              Choosing the Right Distributed SQL Database for Your Workloads
+            </h2>
+            <p className="mx-auto mt-8 max-w-[840px] text-body-xl font-light text-secondary md:text-body-2xl">
+              Choosing the right platform matters—especially when evaluating the best distributed
+              SQL databases for mission-critical workloads. Below is a quick framework to understand
+              how TiDB Self-Managed compares to other distributed systems and when each deployment
+              model makes sense.
+            </p>
+            <h3 className="mt-16 text-h2-mb font-bold md:mt-20 md:text-h2-sm">
+              Key Evaluation Criteria
+            </h3>
+            <p className="mx-auto mb-12 mt-8 max-w-[840px] text-body-xl font-light text-secondary md:text-body-2xl">
+              When comparing distributed SQL databases, teams typically evaluate four core pillars:
+            </p>
+          </div>
+          <IconGrid items={pillars} columns={4} iconSize={80} />
         </SectionWrapper>
 
-        <SectionWrapper style={{ spacing: 'section' }}>
-          <SectionHeader
-            title="When to Choose TiDB Self-Managed vs. TiDB Cloud"
-            className="mb-12"
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {whenToChoose.map((col) => (
-              <div
-                key={col.lead}
-                className="flex h-full flex-col border border-carbon-800 p-6 lg:p-8"
+        <SectionWrapper style={{ background: 'gradient-dark-bottom', spacing: 'section' }}>
+          <h2 className="mb-12 text-center text-h2-mb font-bold md:text-h2-sm">
+            When to Choose TiDB Self-Managed vs. TiDB Cloud
+          </h2>
+          <div className="grid gap-16 pb-12 md:grid-cols-2 md:gap-16">
+            {whenToChoose.map((card) => (
+              <a
+                key={card.lead}
+                href={card.href}
+                className={cn(
+                  'relative flex h-full flex-col border p-6 transition-transform duration-200 ease-in-out hover:-translate-y-2',
+                  card.border
+                )}
               >
-                <p className="text-body-lg font-bold">{col.lead}</p>
-                <ul className="mt-6 flex-1 space-y-4">
-                  {col.points.map((point) => (
-                    <li key={point} className="flex gap-3 text-body-md text-carbon-300">
-                      <Check
-                        strokeWidth={1.5}
-                        className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal-light"
-                        aria-hidden
-                      />
-                      <span>{point}</span>
-                    </li>
+                <h3 className="text-h3-lg font-bold text-text-inverse">{card.lead}</h3>
+                <ul className="mt-8 flex-1 list-disc space-y-0 pl-4 text-body-md font-light leading-[26px] text-secondary">
+                  {card.points.map((point) => (
+                    <li key={point}>{point}</li>
                   ))}
                 </ul>
-                {col.cta && (
-                  <div className="mt-8">
-                    <SecondaryButton href={col.cta.href}>{col.cta.text}</SecondaryButton>
-                  </div>
-                )}
-              </div>
+                <SecondaryButton as="span" className="mt-8 self-start">
+                  Learn More
+                </SecondaryButton>
+                <Image
+                  src={card.illustration.src}
+                  alt=""
+                  width={card.illustration.width}
+                  height={card.illustration.height}
+                  className="pointer-events-none absolute -bottom-[50px] right-1"
+                />
+              </a>
             ))}
           </div>
         </SectionWrapper>
 
-        <SectionWrapper style={{ background: 'gradient-dark-bottom', spacing: 'section' }}>
-          <FeatureGridSection
-            title="Resources to Fuel Your TiDB Journey"
-            features={resources}
-            columns={3}
-          />
+        <SectionWrapper style={{ spacing: 'section' }}>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,387px)_1fr] lg:gap-4">
+            <h2 className="text-h2-mb font-bold lg:text-[48px] lg:leading-[52px]">
+              Resources to Fuel Your TiDB Journey
+            </h2>
+            <div className="grid border border-carbon-100/90 md:grid-cols-3">
+              {resources.map((r, i) => (
+                <a
+                  key={r.title}
+                  href={r.cta.href}
+                  className={cn(
+                    'group flex min-h-[359px] flex-col p-6',
+                    i > 0 && 'border-t border-carbon-100/90 md:border-l md:border-t-0'
+                  )}
+                >
+                  <Image src={r.icon} alt="" width={56} height={56} className="h-14 w-14" />
+                  <h3 className="mt-[60px] text-body-2xl font-medium">{r.title}</h3>
+                  <p className="mt-4 flex-1 text-body-md font-light text-secondary">
+                    {r.description}
+                  </p>
+                  <SecondaryButton as="span" className="mt-6 self-end">
+                    {r.cta.text}
+                  </SecondaryButton>
+                </a>
+              ))}
+            </div>
+          </div>
         </SectionWrapper>
 
         <SectionWrapper id="faq" style={{ spacing: 'section' }}>

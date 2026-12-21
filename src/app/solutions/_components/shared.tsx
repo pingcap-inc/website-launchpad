@@ -219,6 +219,7 @@ const gridCols = {
 const ICON_SIZE_CLASS = {
   40: 'h-10 w-10',
   50: 'h-[50px] w-[50px]',
+  80: 'h-20 w-20',
   96: 'h-24 w-24',
   120: 'h-[120px] w-[120px]',
   150: 'h-[150px] w-[150px]',
