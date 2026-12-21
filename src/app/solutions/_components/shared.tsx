@@ -598,7 +598,8 @@ export const VIEW_INTERACTIVE_DEMOS = {
     'Combine transactional, operational, and AI data in one system',
     'Gain real-time insights and built-in resilience',
   ],
-  cta: { text: 'View Now', href: '/demo/' },
+  // Full URL: /demo/ is a WordPress page, so a relative link 404s on previews.
+  cta: { text: 'View Now', href: 'https://www.pingcap.com/demo/' },
   image: {
     src: 'https://static.pingcap.com/files/2025/11/04220532/Mask-group.svg',
     width: 465,

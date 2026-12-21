@@ -184,7 +184,7 @@ const resources = [
     icon: <Users strokeWidth={1.5} className={iconClass} />,
     title: 'Customer Stories',
     description: 'Read how companies support their most important workloads.',
-    cta: { text: 'See TiDB in Action', href: '/customers/' },
+    cta: { text: 'See TiDB in Action', href: 'https://www.pingcap.com/customers/' },
   },
 ]
 
@@ -309,8 +309,8 @@ export default function TiDBSelfManagedPage() {
             eyebrow="TiDB Self-Managed"
             headline="Full Control. Proven Scale. Built for You."
             subheadline="Deploy and manage TiDB on your own infrastructure with complete flexibility. Enjoy the power of open source, distributed SQL database while retaining full control over your environment."
-            primaryCta={{ text: 'View Demo', href: '/demo/' }}
-            secondaryCta={{ text: 'Contact Sales', href: '/contact-us/' }}
+            primaryCta={{ text: 'View Demo', href: 'https://www.pingcap.com/demo/' }}
+            secondaryCta={{ text: 'Contact Sales', href: 'https://www.pingcap.com/contact-us/' }}
             heroImage={{
               image: {
                 url: 'https://static.pingcap.com/files/2026/10/13003320/TiDB-Self-Managed-right-side-visual-10s.mp4',
