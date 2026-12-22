@@ -25,6 +25,8 @@ export interface FormSectionProps {
   region?: string
   /** Left column content. Switches to the centered-header, two-card layout. */
   demo?: FormSectionDemo
+  /** Word in the badge between the two columns, used with `demo`. Default: "or". */
+  dividerText?: string
   /** Heading above the form, used with `demo`. */
   formTitle?: string
   /** Text under `formTitle`, used with `demo`. */
@@ -41,6 +43,7 @@ export function FormSection({
   formId,
   region,
   demo,
+  dividerText = 'or',
   formTitle,
   formSubtitle,
   headerAlign = 'center',
@@ -86,7 +89,7 @@ export function FormSection({
           >
             <span className="absolute inset-x-0 top-1/2 h-px bg-carbon-700 lg:inset-x-auto lg:inset-y-0 lg:left-1/2 lg:top-0 lg:h-full lg:w-px" />
             <span className="relative flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-body-md text-black">
-              or
+              {dividerText}
             </span>
           </div>
           <div className="flex flex-col gap-4 lg:pl-16">
