@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "TiDB Cloud Filesystem: The Workspace Your Agents Share",
+    "description": "TiDB Cloud Filesystem is a durable shared workspace for coding agents — one filesystem held by several runtimes at once. Now in public preview."
+  },
+  "breadcrumbs": {
+    "home": "Home"
+  },
+  "hero": {
+    "panel": {
+      "hint": "For an existing filesystem. First time? <quickstart>Follow the quickstart</quickstart>.",
+      "available": "AVAILABLE NOW",
+      "comingSoon": "SDK — COMING SOON",
+      "once": "# once — install the CLI, then teach your agent to use it",
+      "perSandbox": "# per sandbox — mount, resume, hand off"
+    },
+    "badge": "Public Preview",
+    "headline": "The Workspace Your Agents Share",
+    "subheadline": "One filesystem, held by several runtimes at once, that knows what an agent leaves behind — dirty tree, new objects, test output, artifacts.",
+    "primaryCta": "Quickstart",
+    "secondaryCta": "Talk to us",
+    "cliLink": "Read the TiDB Cloud CLI overview",
+    "copy": {
+      "copied": "Copied",
+      "label": "Copy command:"
+    }
+  },
+  "different": {
+    "intro": "All three exist for one reason: a <cloud>distributed database</cloud> sits under this filesystem, so it can promise things a disk can't.",
+    "git": {
+      "body": "Save your agent's Git working state before the sandbox ends: push your commits, or pack the Git metadata with <code>pack-file-system</code>. The next sandbox restores the branch and working files from the saved workspace — not a fresh clone. Untracked files come back only if you list them.",
+      "label": "Git-Aware Workspace",
+      "title": "A Resumed Workspace Still Has Its Git State",
+      "savedLabel": "WHAT IS SAVED, IN ORDER",
+      "bands": {
+        "clean": "the committed baseline",
+        "dirty": "uncommitted modifications",
+        "pack": "objects the agent created"
+      }
+    },
+    "split": {
+      "body": "Mount with <code>--mount-profile coding-agent</code> and <code>node_modules</code>, <code>dist</code> and caches stay local, because they can be rebuilt anywhere. What can't be rebuilt — test results, failure logs, patches — is what persists.",
+      "label": "Rebuildable vs. Persistent",
+      "title": "Keep What Your Agent Needs. Drop the Noise",
+      "splitLabel": "THE SPLIT, FILE BY FILE",
+      "persisted": "PERSISTED",
+      "localOnly": "LOCAL-ONLY",
+      "note": "Chosen when you mount. With this profile, Git metadata stays local too.",
+      "persistedFiles": ["source", "lock file", "patches", "test results", "failure logs"]
+    },
+    "eyebrow": "What Makes It Different",
+    "title": "Three Things TiDB Cloud Filesystem Does That Your Sandbox Disk Can't",
+    "files": {
+      "label": "Any File, Any Format",
+      "title": "One Place for Everything the Agent Touches",
+      "body": "An agent's working set is never just code — it's source, uploads, datasets, test output, artifacts. One durable workspace holds all of it, instead of a repo plus a bucket plus a log shipper.",
+      "setLabel": "THE WORKING SET, IN ONE PLACE",
+      "note": "The same path from CLI, IDE, agent and CI — one namespace."
+    }
+  },
+  "fit": {
+    "storageIntro": "Several kinds of storage persist real work.<br></br>Which one is right depends on what has to survive, and what it has to cross.",
+    "eyebrow": "Where It Fits",
+    "title": "Start with the Boundary Your State Has to Cross",
+    "lead": "You're in the right place if —",
+    "needLabel": "WHAT YOU NEED TO KEEP",
+    "useLabel": "USE",
+    "answer": "One active working directory crossing runtime, session, agent or reviewer boundaries",
+    "rows": {
+      "block": {
+        "need": "A durable disk attached to one workload",
+        "use": "Block storage"
+      },
+      "nfs": {
+        "need": "A shared POSIX filesystem for compute clients in one cloud",
+        "use": "Network file storage"
+      },
+      "object": {
+        "need": "Objects, artifacts, datasets, backups or archives",
+        "use": "Object storage"
+      },
+      "lake": {
+        "need": "Analytics over large tables, or an AI data workflow",
+        "use": "TiDB Cloud Lake"
+      },
+      "git": {
+        "need": "Committed source history, branches and merges",
+        "use": "Git hosting"
+      },
+      "memory": {
+        "need": "What an agent remembers across conversations",
+        "use": "Agent memory"
+      },
+      "platform": {
+        "need": "Snapshots and forks of work inside one sandbox platform",
+        "use": "Platform-native persistence"
+      }
+    },
+    "scenarios": {
+      "time": {
+        "label": "TIME",
+        "description": "A sandbox or ephemeral job ends before the task is done.",
+        "diagramLabel": "A sandbox ends while the task is still running"
+      },
+      "setup": {
+        "label": "SETUP",
+        "description": "Each run clones and prepares the same repository again.",
+        "diagramLabel": "Every run clones and prepares the same repository again"
+      },
+      "concurrency": {
+        "label": "CONCURRENCY",
+        "description": "Several agents need the same repository or document set at once.",
+        "diagramLabel": "Three agents working on one repository at the same time"
+      },
+      "portability": {
+        "label": "PORTABILITY",
+        "description": "Work moves between E2B, Modal, Daytona, CI or a local tool.",
+        "diagramLabel": "One workspace followed across four different runtimes"
+      }
+    },
+    "diagram": {
+      "sandbox": "SANDBOX",
+      "ends": "ENDS",
+      "stillRunning": "TASK STILL RUNNING",
+      "repo": "REPO",
+      "oneWorkspace": "ONE WORKSPACE",
+      "sameWorkspace": "THE SAME WORKSPACE, FOLLOWED ACROSS",
+      "run": "RUN",
+      "agent": "AGENT",
+      "local": "LOCAL"
+    }
+  },
+  "proof": {
+    "eyebrow": "Proof at Scale",
+    "title": "Agent Workspace Continuity, Running in Production",
+    "statLabel": "file systems in production behind Kimi Work (Moonshot AI)",
+    "body": "TiDB Cloud Filesystem holds the agent workspaces behind Kimi Work, Moonshot AI's desktop AI agent for knowledge workers — which is why the runtimes that execute those agents stay disposable.",
+    "storyCta": "Read the Kimi Work story"
+  },
+  "how": {
+    "eyebrow": "How It Works",
+    "title": "Execution Is Disposable. State Is Not",
+    "intro": "Two planes, one namespace. Runtimes come and go above; the workspace below is addressed as a service and outlives all of them.",
+    "loopTitle": "One Coding Agent Task, Eight Steps — Each Leaves State the Next One Needs",
+    "loopIntro": "A coding agent doesn't touch a filesystem once. It touches it at every step, and the loop ends where a sandbox volume can't follow.",
+    "diagram": {
+      "sandboxA": "SANDBOX A",
+      "sandboxB": "SANDBOX B",
+      "ciReviewer": "CI JOB / REVIEWER",
+      "execution": "EXECUTION — EPHEMERAL",
+      "state": "STATE — DURABLE",
+      "clones": "clones, edits, builds",
+      "continues": "continues the task",
+      "reads": "reads without mounting",
+      "token": "same filesystem token",
+      "workspace": "TiDB Cloud Filesystem — one workspace",
+      "contents": "source tree · git state · uncommitted work · test output · artifacts",
+      "ends": "ends",
+      "label": "Three ephemeral runtimes above mount one durable workspace below"
+    },
+    "steps": {
+      "enter": {
+        "title": "Enter the Repository",
+        "line": "Tree and metadata arrive first; content loads on access.",
+        "mech": "metadata-first · lazy hydration"
+      },
+      "search": {
+        "title": "Search",
+        "line": "Find files by name or content. Configure an embedding provider to search by meaning.",
+        "mech": "fs search-file-content · fs find-files"
+      },
+      "read": {
+        "title": "Read Context",
+        "line": "Handler, config, test and failing log arrive as one batch.",
+        "mech": "inline small files · batch read"
+      },
+      "edit": {
+        "title": "Edit Files",
+        "line": "Writes land locally first; a journal keeps them recoverable.",
+        "mech": "local-first write · journal · async writeback"
+      },
+      "build": {
+        "title": "Build and Test",
+        "line": "Rebuildables stay local. Results, logs and patches persist.",
+        "mech": "build profile · local-only overlay"
+      },
+      "git": {
+        "title": "Save Git State",
+        "line": "Baseline, dirty overlay and new objects — modelled separately.",
+        "mech": "ti fs-git · clean tree · dirty overlay · object pack"
+      },
+      "checkpoint": {
+        "title": "Checkpoint",
+        "line": "Save a layer checkpoint before an experiment. Fork from it to continue from the saved state.",
+        "mech": "fs create-layer · create-layer-checkpoint · fork-layer · rollback-layer"
+      },
+      "handoff": {
+        "title": "Hand Off",
+        "line": "The next runtime opens the same workspace. Same token, no mount required.",
+        "mech": "filesystem token · one namespace · fs read-file, mountless"
+      }
+    },
+    "stepLabel": "Step"
+  },
+  "lab": {
+    "eyebrow": "Hands-On Lab",
+    "title": "Try It in a Real Sandbox",
+    "body": "A guided, 120-minute lab using a virtual machine.",
+    "cta": "Start the TiDB Cloud Filesystem lab"
+  },
+  "faq": {
+    "eyebrow": "Straight Answers",
+    "title": "What TiDB Cloud Filesystem Is, and What It Isn't Yet",
+    "items": {
+      "what-is-it": {
+        "q": "What Is TiDB Cloud Filesystem?",
+        "a": "A durable working directory for coding agents. A runtime uses normal file operations, while the workspace stays available beyond that runtime's lifecycle — so the next session, sandbox, agent or reviewer opens the same workspace instead of rebuilding it. <intro>See the TiDB Cloud Filesystem documentation</intro> for the full picture."
+      },
+      "sandbox-persistence": {
+        "q": "My Sandbox Already Has Persistence — Do I Need TiDB Cloud Filesystem Too?",
+        "a": "Native snapshots, pause/resume or volumes cover a workflow that stays inside one platform. A separate workspace layer matters once the active directory has to cross a boundary that platform doesn't cover — another runtime, another agent, a human reviewer, a CI job."
+      },
+      "consistency": {
+        "q": "What Does a Second Runtime See While One Is Writing?",
+        "a": "<mountWrites>FUSE mounts buffer writes locally</mountWrites> before sending them to the service, so another runtime may not see a change until the writer drains or unmounts. Before you hand a workspace over, run <code>ti fs drain-file-system</code> (the mount stays up) or unmount normally, which drains automatically, then confirm with <code>ti fs read-file</code>. Avoid concurrent writes to the same file: changes are not merged. See <sharing>Share a File System Across Machines</sharing>."
+      },
+      "regions": {
+        "q": "Which Regions Can I Create a Filesystem In?",
+        "a": "Region is a required flag when you create a filesystem. <regions>See the list of available regions</regions> for the current set."
+      },
+      "laptop-mount": {
+        "q": "Can I Mount TiDB Cloud Filesystem on My Laptop?",
+        "a": "Supported, but not what we recommend for evaluation. Run it from a cloud VM in the same region as the filesystem. If you only need to read a file from your own machine, <code>ti fs read-file</code> doesn't require a mount at all."
+      },
+      "posix-support": {
+        "q": "Does TiDB Cloud Filesystem Support POSIX?",
+        "a": "Yes. When mounted, TiDB Cloud Filesystem is POSIX-compatible, so agents can use ordinary paths, shell commands, filesystem APIs, and development tools. It is designed for AI coding agent workloads."
+      },
+      "sdk": {
+        "q": "Is There a TiDB Cloud Filesystem SDK?",
+        "a": "Not yet. The CLI is the full surface during the public preview. TypeScript and Python SDKs are coming soon."
+      },
+      "semantic-search": {
+        "q": "Does TiDB Cloud Filesystem Support Semantic or Vector Search over My Files?",
+        "a": "Yes, once you configure it. Point the filesystem at an embedding provider and your text — along with descriptions extracted from images, audio and video — is represented as vectors you can search semantically. Without that configuration, <code>fs search-file-content</code> matches literal text (the pattern is a text query, not a regex or glob) and <code>fs find-files</code> matches on name, tag, size and time. See <aiProviders>Configure AI providers</aiProviders> for the setup."
+      },
+      "checkpoint": {
+        "q": "Does the TiDB Cloud Filesystem Preview Include Checkpoint and Rollback?",
+        "a": "Yes. Layers give you an isolated change set over a base path, which you can checkpoint, fork, diff, roll back or commit — <code>create-layer-checkpoint</code> and <code>rollback-layer</code> are documented commands. Drain a mounted layer before you checkpoint it. Rollback discards a layer's uncommitted changes; it does not return to a checkpoint, so to continue from one, fork a new layer. One caveat carried over from the docs: complex histories involving repeated changes to layer-created files, or inherited metadata, might have limitations during public preview. See <layers>Layers and checkpoints</layers>."
+      },
+      "sla": {
+        "q": "Is There an SLA for TiDB Cloud Filesystem?",
+        "a": "No. Keep evaluation data recoverable elsewhere, and report anything that doesn't behave as expected."
+      },
+      "retention": {
+        "q": "What Happens to My Workspace After the TiDB Cloud Filesystem Preview Ends?",
+        "a": "We haven't settled the retention and deletion policy for after the preview yet. Until we do, keep an independently recoverable copy of anything you can't afford to lose."
+      },
+      "cost": {
+        "q": "What Does TiDB Cloud Filesystem Cost?",
+        "a": "Pay as you go for reads, writes, storage and egress, with a monthly free-tier allowance per organization. Public preview pricing is being updated and may change at general availability. Full rates, free-tier details and no-card limits are on the <pricing>pricing details page</pricing>."
+      }
+    }
+  },
+  "closing": {
+    "eyebrow": "Get Started",
+    "title": "Nothing to Rebuild. Everything to Build On",
+    "subtitle": "Write from one runtime. Sync your changes. Let it end. Reopen the workspace from another and check that the second run continues from the first. That's the whole test.",
+    "primaryCta": "Run the sandbox handoff example",
+    "secondaryCta": "Open the E2B demo repo"
+  }
+}

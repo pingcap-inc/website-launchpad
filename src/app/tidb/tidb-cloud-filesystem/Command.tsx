@@ -6,12 +6,14 @@ import { cn } from '@/lib/utils'
 interface CommandProps {
   /** Plain-text command written to the clipboard */
   cmd: string
+  /** Text for the copy button's accessible name */
+  copyText: { copied: string; label: string }
   /** Syntax-highlighted command markup */
   children: React.ReactNode
 }
 
 /** One command in the hero code panel, with a hover-revealed copy button. */
-export function Command({ cmd, children }: CommandProps) {
+export function Command({ cmd, copyText, children }: CommandProps) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout>>()
 
@@ -33,7 +35,7 @@ export function Command({ cmd, children }: CommandProps) {
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? 'Copied' : `Copy command: ${cmd}`}
+        aria-label={copied ? copyText.copied : `${copyText.label} ${cmd}`}
         className={cn(
           'absolute right-2 top-0.5 rounded border bg-black/40 p-0.5',
           'text-carbon-400',
