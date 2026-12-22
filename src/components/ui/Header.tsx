@@ -189,7 +189,12 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
             className="contain h-full flex items-center justify-between"
             aria-label={navText(locale, 'Main navigation')}
           >
-            <a href={navHref(locale, '/')} className="shrink-0">
+            {/* A full URL on translated pages: /ko/ is a WordPress page, so a
+                relative link 404s on Vercel previews. */}
+            <a
+              href={locale === 'en' ? '/' : navHref(locale, 'https://www.pingcap.com/')}
+              className="shrink-0"
+            >
               <Image
                 src="https://static.pingcap.com/files/2026/02/12215103/logo-TiDB.svg"
                 alt="TiDB"
