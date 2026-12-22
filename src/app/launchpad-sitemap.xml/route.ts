@@ -57,6 +57,7 @@ const routes: Array<{
   { url: '/compare/best-distributed-sql-databases/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/best-vector-database/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/cockroachdb-vs-tidb/', priority: 0.7, changeFrequency: 'monthly' },
+  { url: '/compare/mcp-agent-tools-database/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mysql-vs-tidb/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mongodb-vs-mysql/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mysql-compatible-database/', priority: 0.7, changeFrequency: 'monthly' },
