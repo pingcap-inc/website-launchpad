@@ -39,6 +39,8 @@ const routes: Array<{
   { url: '/what-is-tidb/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/integrations/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-lake/', priority: 0.8, changeFrequency: 'weekly' },
+  { url: '/tidb/cloud/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/ko/tidb/cloud/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/ko/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-filesystem-pricing-details/', priority: 0.8, changeFrequency: 'weekly' },

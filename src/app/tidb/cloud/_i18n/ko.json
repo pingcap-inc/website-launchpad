@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "TiDB Cloud: 완전 관리형 분산 SQL 데이터베이스",
+    "description": "TiDB Cloud는 자동 확장, 벡터 검색, 고가용성을 갖춘 완전 관리형 분산 SQL 데이터베이스입니다. Starter부터 BYOC까지 요금제를 비교하고 무료로 시작해 보세요.",
+    "ogImageAlt": "TiDB Cloud 개요"
+  },
+  "schemaFeatures": [
+    "Starter, Essential, Premium, Dedicated 요금제",
+    "BYOC(Bring Your Own Cloud) 배포 옵션, AWS에서 정식 출시(GA)",
+    "내구성 높은 오브젝트 스토리지 기반의 자동 확장 컴퓨팅",
+    "MySQL 및 PostgreSQL 호환",
+    "전문 검색 및 벡터 검색",
+    "AWS, Google Cloud, Azure, Alibaba Cloud의 30개 이상 리전에서 이용 가능"
+  ],
+  "breadcrumbs": {
+    "home": "홈",
+    "tidb": "TiDB",
+    "cloud": "TiDB Cloud"
+  },
+  "hero": {
+    "eyebrow": "TiDB Cloud",
+    "headline": "TiDB를 대규모로 운영하는 가장 쉬운 방법",
+    "subheadline": "TiDB Cloud는 자동 확장과 내구성 높은 오브젝트 스토리지를 갖추고, 최신 AI를 비롯한 다양한 워크로드를 기본 지원하는 완전 관리형 클라우드 네이티브 데이터베이스입니다. 서버리스의 간편함에 엔터프라이즈급 확장성과 안정성을 더했습니다.",
+    "primaryCta": "무료로 시작하기",
+    "secondaryCta": "영업팀 문의",
+    "imageAlt": "내구성 높은 오브젝트 스토리지 위에서 TiDB Cloud 컴퓨팅이 확장되는 과정을 보여주는 애니메이션 다이어그램"
+  },
+  "stories": {
+    "title": "혁신을 이끄는 기업들이 TiDB를 선택합니다",
+    "cta": "자세히 보기",
+    "items": {
+      "dify": {
+        "title": "AI 백엔드 통합",
+        "description": "인프라 비용 80% 절감, 운영 부담 90% 감소."
+      },
+      "catalyst": {
+        "title": "SaaS 플랫폼 재설계",
+        "description": "뛰어난 쿼리 응답 속도, 최대 60배 성능 향상."
+      },
+      "sbps": {
+        "title": "무중단 확장",
+        "description": "성장하는 결제 시스템에 끊김 없는 성능과 안정성을 제공합니다."
+      }
+    }
+  },
+  "plans": {
+    "eyebrow": "TiDB Cloud",
+    "title": "운영 방식을 선택하세요",
+    "subtitle": "TiDB Cloud 요금제와 자체 클라우드 환경을 위한 BYOC 배포 옵션을 비교해 보세요.",
+    "poweredBy": "TiDB X 기반",
+    "primaryCta": "요금제 보기",
+    "secondaryCta": "기능 비교",
+    "items": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "무료로 바로 개발을 시작하세요",
+        "description": "MySQL 호환 애플리케이션을 구축하는 개발자를 위한 요금제입니다. 유휴 시 0으로 축소되는 온디맨드 컴퓨팅과 무료 사용량을 제공합니다. PostgreSQL 호환 인스턴스도 퍼블릭 프리뷰로 사용해 보세요.",
+        "primaryCta": "무료로 시작하기",
+        "secondaryCta": "자세히 알아보기"
+      },
+      "essential": {
+        "name": "Essential",
+        "badge": "프리뷰",
+        "tagline": "프로비저닝된 용량으로 확장하세요",
+        "description": "프로비저닝된 컴퓨팅 용량을 직접 제어해야 하는, 성장 중인 애플리케이션을 위한 요금제입니다. 컴퓨팅 한도를 설정하면 TiDB Cloud가 수요에 따라 자동으로 확장하므로 용량을 수동으로 조정할 필요가 줄어듭니다.",
+        "primaryCta": "가입하기"
+      },
+      "premium": {
+        "name": "Premium",
+        "badge": "프리뷰",
+        "tagline": "격리된 환경에서 핵심 워크로드를 확장하세요",
+        "description": "탄력적인 컴퓨팅과 고급 보안이 필요한 비즈니스 크리티컬 애플리케이션을 위한 요금제입니다. 프라이빗 연결과 고객 관리형 암호화 키를 갖춘 격리된 리소스에서 컴퓨팅을 온디맨드로 확장하세요.",
+        "primaryCta": "가입하기"
+      },
+      "dedicated": {
+        "name": "Dedicated",
+        "tagline": "클라우드와 클러스터 규모를 선택하세요",
+        "description": "AWS, Google Cloud 또는 Azure에서 완전 관리형 전용 클러스터가 필요한 애플리케이션을 위한 요금제입니다. 워크로드에 맞게 노드 크기와 개수를 선택하고 컴퓨팅과 스토리지를 독립적으로 확장하세요.",
+        "primaryCta": "가입하기",
+        "secondaryCta": "자세히 알아보기"
+      },
+      "byoc": {
+        "name": "Bring Your Own Cloud",
+        "badge": "AWS 정식 출시",
+        "tagline": "데이터를 자체 클라우드에 보관하세요",
+        "description": "데이터를 자체 클라우드 환경에 두면서 관리형 데이터베이스를 사용하려는 조직을 위한 옵션입니다. TiDB Cloud의 BYOC 배포 옵션을 사용하면 데이터를 직접 관리하고 애플리케이션의 데이터 액세스 방식을 제어할 수 있습니다.",
+        "primaryCta": "영업팀 문의",
+        "secondaryCta": "요금제 보기"
+      }
+    }
+  },
+  "capabilities": {
+    "eyebrow": "주요 기능",
+    "title": "클라우드에서 TiDB의 잠재력을 최대한 활용하세요",
+    "subtitle": "TiDB Cloud는 데이터 집약적인 최신 애플리케이션의 요구 사항을 충족하도록 설계된 강력한 기능을 제공합니다.",
+    "items": {
+      "productivity": {
+        "title": "빠른 생산성",
+        "description": "소프트웨어를 설치, 구성, 관리할 필요 없이 탄력적으로 확장되고 안정적인 MySQL 및 PostgreSQL 호환 데이터베이스를 몇 분 만에 생성하고 연결하세요.",
+        "imageAlt": "빠른 생산성을 나타내는 일러스트"
+      },
+      "operations": {
+        "title": "안정적인 운영",
+        "description": "기본 제공되는 모니터링 및 백업 기능을 데이터베이스 운영에 활용하세요.",
+        "imageAlt": "안정적인 운영을 나타내는 일러스트"
+      },
+      "security": {
+        "title": "강력한 보안",
+        "description": "암호화와 액세스 제어로 데이터를 보호하고, 필요에 따라 격리된 리소스와 프라이빗 연결 옵션을 선택하세요.",
+        "imageAlt": "강력한 보안을 나타내는 일러스트"
+      },
+      "multiCloud": {
+        "title": "멀티 클라우드 가용성",
+        "description": "Amazon Web Services, Google Cloud, Azure, Alibaba Cloud의 30개 이상 리전을 통해 전 세계 어디에나 데이터베이스 클러스터를 배포하세요.",
+        "imageAlt": "멀티 클라우드 가용성을 나타내는 지도"
+      }
+    }
+  },
+  "benefits": {
+    "eyebrow": "장점",
+    "title": "효율성과 성능을 극대화하는 고급 기능",
+    "subtitle": "TiDB Cloud는 분산 SQL의 장점을 관리형 서비스로 제공하여 프로토타입부터 프로덕션까지 모든 단계를 지원합니다.",
+    "cta": "무료로 시작하기",
+    "items": {
+      "startFast": {
+        "title": "인프라 없이 빠르게 시작",
+        "description": "TiDB Starter로 즉시 시작하세요. 기본 제공되는 스토리지와 요청 용량으로 자유롭게 구축하고 테스트할 수 있습니다."
+      },
+      "scale": {
+        "title": "수요에 따른 자동 확장",
+        "description": "온디맨드 서버리스부터 프로비저닝된 용량까지, TiDB Cloud는 수동 샤딩이나 튜닝 없이 워크로드에 맞춰 조정됩니다."
+      },
+      "insights": {
+        "title": "실시간 인사이트와 AI 지원",
+        "description": "저지연 분석, 전문 검색, 네이티브 벡터 기능으로 최신 애플리케이션을 구동하세요."
+      },
+      "resilience": {
+        "title": "엔터프라이즈급 복원력",
+        "description": "고가용성, 자동 장애 조치, 백업 보존 기능을 엔트리 요금제 사용자에게도 기본으로 제공합니다."
+      },
+      "secure": {
+        "title": "기본으로 적용되는 보안",
+        "description": "모든 배포에 업계 최고 수준의 보안 프로토콜을 기반으로 한 전송 중 및 저장 데이터 암호화가 포함됩니다."
+      },
+      "handsOff": {
+        "title": "손이 가지 않는 운영",
+        "description": "자동 업그레이드, 상태 모니터링, 성능 튜닝이 기본으로 포함된 완전 관리형 배포를 제공합니다."
+      }
+    }
+  },
+  "resources": {
+    "title": "TiDB 활용에 도움이 되는 리소스",
+    "items": {
+      "docs": {
+        "title": "문서",
+        "description": "TiDB의 모든 측면을 다루는 상세하고 포괄적인 문서를 확인하세요.",
+        "cta": "문서 읽기"
+      },
+      "labs": {
+        "title": "실습 랩",
+        "description": "직접 실습하며 TiDB만의 고유한 기능을 익혀보세요.",
+        "cta": "살펴보기"
+      },
+      "customers": {
+        "title": "고객 사례",
+        "description": "기업들이 가장 중요한 워크로드를 어떻게 운영하는지 알아보세요.",
+        "cta": "TiDB 활용 사례 보기"
+      }
+    }
+  },
+  "closing": {
+    "title": "무료로 시작하고, 성장한 만큼 지불하세요",
+    "cta": "무료로 시작하기"
+  }
+}
