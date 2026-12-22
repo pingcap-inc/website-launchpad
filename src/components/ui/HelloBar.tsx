@@ -1,4 +1,4 @@
-import { navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
+import { navText, type NavLocale } from '@/lib/site-nav-i18n'
 import { ArrowUpRightIcon } from './PrimaryButton'
 
 /**
@@ -6,13 +6,17 @@ import { ArrowUpRightIcon } from './PrimaryButton'
  * (the `green` variant: #1AA8A8 background, black text, 16px/24px, 6px block
  * padding). The banner is edited in WordPress, so when it changes there, update
  * the copy and links here to match — nothing syncs it automatically.
+ *
+ * Links go to the English pages in every locale; only the text is translated.
+ * They are full URLs because /tidb-cloud-starter/ is a WordPress page, so a
+ * relative link 404s on Vercel previews and fails the broken-link check.
  */
 const HELLO_BAR = {
   intro: 'New in Public Preview – ',
   separator: ' and ',
   links: [
-    { label: 'PostgreSQL Support', href: '/tidb-cloud-starter/' },
-    { label: 'TiDB Cloud Filesystem', href: '/tidb/tidb-cloud-filesystem/' },
+    { label: 'PostgreSQL Support', href: 'https://www.pingcap.com/tidb-cloud-starter/' },
+    { label: 'TiDB Cloud Filesystem', href: 'https://www.pingcap.com/tidb/tidb-cloud-filesystem/' },
   ],
 }
 
@@ -41,7 +45,7 @@ function HelloBarLink({ href, label }: { href: string; label: string }) {
 export function HelloBar({ locale = 'en' }: { locale?: NavLocale } = {}) {
   const [first, second] = HELLO_BAR.links.map((link) => ({
     label: navText(locale, link.label),
-    href: navHref(locale, link.href),
+    href: link.href,
   }))
 
   return (
