@@ -30,6 +30,16 @@ export interface LatamCopy {
     subheadline: string
     primaryCta: string
     secondaryCta: string
+    /** Map / customer video rotation beside the headline. */
+    carousel: {
+      label: string
+      videoTitle: string
+      playVideo: string
+      showMap: string
+      showVideo: string
+      pause: string
+      resume: string
+    }
   }
   logos: {
     trustedBy: string
@@ -84,6 +94,15 @@ export const translations: Record<Locale, LatamCopy> = {
         'Build scalable, AI-ready applications on TiDB, a MySQL-compatible distributed database, designed for always-on transactions, real-time intelligence, and cloud-native growth.',
       primaryCta: 'Get started with TiDB Cloud',
       secondaryCta: 'Talk to our solutions team',
+      carousel: {
+        label: 'TiDB in Latin America',
+        videoTitle: 'How Bling broke past its architecture bottleneck with TiDB',
+        playVideo: 'Play video',
+        showMap: 'Show map',
+        showVideo: 'Show video',
+        pause: 'Pause rotation',
+        resume: 'Resume rotation',
+      },
     },
     logos: {
       trustedBy: 'Trusted by teams building the future',
@@ -269,6 +288,15 @@ export const translations: Record<Locale, LatamCopy> = {
         'Crea aplicaciones escalables y listas para IA sobre TiDB, una base de datos distribuida compatible con MySQL, diseñada para transacciones siempre activas, inteligencia en tiempo real y crecimiento nativo en la nube.',
       primaryCta: 'Comienza con TiDB Cloud',
       secondaryCta: 'Habla con nuestro equipo de soluciones',
+      carousel: {
+        label: 'TiDB en América Latina',
+        videoTitle: 'Cómo Bling superó su cuello de botella de arquitectura con TiDB',
+        playVideo: 'Reproducir video',
+        showMap: 'Mostrar mapa',
+        showVideo: 'Mostrar video',
+        pause: 'Pausar rotación',
+        resume: 'Reanudar rotación',
+      },
     },
     logos: {
       trustedBy: 'La confianza de equipos que construyen el futuro',
@@ -455,6 +483,15 @@ export const translations: Record<Locale, LatamCopy> = {
         'Crie aplicações escaláveis e prontas para IA no TiDB, um banco de dados distribuído compatível com MySQL, projetado para transações sempre ativas, inteligência em tempo real e crescimento nativo em nuvem.',
       primaryCta: 'Comece com o TiDB Cloud',
       secondaryCta: 'Fale com nossa equipe de soluções',
+      carousel: {
+        label: 'TiDB na América Latina',
+        videoTitle: 'Como a Bling superou seu gargalo de arquitetura com o TiDB',
+        playVideo: 'Reproduzir vídeo',
+        showMap: 'Mostrar mapa',
+        showVideo: 'Mostrar vídeo',
+        pause: 'Pausar rotação',
+        resume: 'Retomar rotação',
+      },
     },
     logos: {
       trustedBy: 'Empresas que constroem o futuro confiam no TiDB',
