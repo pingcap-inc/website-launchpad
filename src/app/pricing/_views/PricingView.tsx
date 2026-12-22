@@ -135,7 +135,6 @@ function cloudDeployment(t: PricingCopy['cloud']['byoc']) {
   return {
     id: 'byoc',
     label: t.label,
-    statusBadge: t.statusBadge,
     title: t.title,
     description: t.description,
     detailsTitle: t.detailsTitle,
