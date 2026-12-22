@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import type { FilesystemCopy } from './_i18n'
 
 // Connector lines in draw order — the three drops from the runtimes, the shared
 // bus, then the drop into the workspace. Drawn top-to-bottom on first reveal so
@@ -13,7 +14,7 @@ const CONNECTORS = [
   { x1: 450, y1: 104, x2: 450, y2: 136 },
 ]
 
-export function DataPlaneDiagram() {
+export function DataPlaneDiagram({ copy: t }: { copy: FilesystemCopy['how']['diagram'] }) {
   const ref = useRef<SVGSVGElement>(null)
   const [visible, setVisible] = useState(false)
   const [reduced, setReduced] = useState(false)
@@ -56,10 +57,10 @@ export function DataPlaneDiagram() {
       xmlns="http://www.w3.org/2000/svg"
       className="mb-16 block h-auto w-full"
       role="img"
-      aria-label="Three ephemeral runtimes above mount one durable workspace below"
+      aria-label={t.label}
     >
       <text x="0" y="12" fontSize="10" letterSpacing="0.6" className="font-mono fill-carbon-700">
-        EXECUTION — EPHEMERAL
+        {t.execution}
       </text>
       <rect
         x="0"
@@ -71,10 +72,10 @@ export function DataPlaneDiagram() {
         className="fill-white/[0.04] stroke-carbon-800"
       />
       <text x="18" y="50" fontSize="10" className="font-mono fill-carbon-400">
-        SANDBOX A
+        {t.sandboxA}
       </text>
       <text x="18" y="69" fontSize="12" className="font-sans font-medium fill-white">
-        clones, edits, builds
+        {t.clones}
       </text>
       <text
         x="262"
@@ -83,7 +84,7 @@ export function DataPlaneDiagram() {
         fontSize="9.5"
         className="font-mono fill-brand-red-primary"
       >
-        ends
+        {t.ends}
       </text>
       <rect
         x="310"
@@ -95,10 +96,10 @@ export function DataPlaneDiagram() {
         className="fill-white/[0.04] stroke-carbon-800"
       />
       <text x="328" y="50" fontSize="10" className="font-mono fill-carbon-400">
-        SANDBOX B
+        {t.sandboxB}
       </text>
       <text x="328" y="69" fontSize="12" className="font-sans font-medium fill-white">
-        continues the task
+        {t.continues}
       </text>
       <text
         x="572"
@@ -107,7 +108,7 @@ export function DataPlaneDiagram() {
         fontSize="9.5"
         className="font-mono fill-brand-red-primary"
       >
-        ends
+        {t.ends}
       </text>
       <rect
         x="620"
@@ -119,10 +120,10 @@ export function DataPlaneDiagram() {
         className="fill-white/[0.04] stroke-carbon-800"
       />
       <text x="638" y="50" fontSize="10" className="font-mono fill-carbon-400">
-        CI JOB / REVIEWER
+        {t.ciReviewer}
       </text>
       <text x="638" y="69" fontSize="12" className="font-sans font-medium fill-white">
-        reads without mounting
+        {t.reads}
       </text>
       {CONNECTORS.map((line, index) => (
         <line
@@ -137,11 +138,11 @@ export function DataPlaneDiagram() {
         />
       ))}
       <text x="0" y="128" fontSize="10" letterSpacing="0.6" className="font-mono fill-carbon-700">
-        STATE — DURABLE
+        {t.state}
       </text>
       <g style={bandStyle}>
         <text x="462" y="122" fontSize="9" className="font-mono fill-carbon-700">
-          same filesystem token
+          {t.token}
         </text>
         <rect
           x="0"
@@ -159,7 +160,7 @@ export function DataPlaneDiagram() {
           fontSize="15"
           className="font-sans font-bold fill-white"
         >
-          TiDB Cloud Filesystem — one workspace
+          {t.workspace}
         </text>
         <text
           x="450"
@@ -168,7 +169,7 @@ export function DataPlaneDiagram() {
           fontSize="10"
           className="font-mono fill-carbon-400"
         >
-          source tree · git state · uncommitted work · test output · artifacts
+          {t.contents}
         </text>
       </g>
     </svg>
