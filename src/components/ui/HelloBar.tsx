@@ -1,4 +1,4 @@
-import { navText, type NavLocale } from '@/lib/site-nav-i18n'
+import { navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import { ArrowUpRightIcon } from './PrimaryButton'
 
 /**
@@ -7,9 +7,9 @@ import { ArrowUpRightIcon } from './PrimaryButton'
  * padding). The banner is edited in WordPress, so when it changes there, update
  * the copy and links here to match — nothing syncs it automatically.
  *
- * Links go to the English pages in every locale; only the text is translated.
- * They are full URLs because /tidb-cloud-starter/ is a WordPress page, so a
- * relative link 404s on Vercel previews and fails the broken-link check.
+ * Links are full URLs because /tidb-cloud-starter/ is a WordPress page, so a
+ * relative link 404s on Vercel previews and fails the broken-link check. On
+ * Korean pages `navHref` turns them into their /ko/ copies.
  */
 const HELLO_BAR = {
   intro: 'New in Public Preview – ',
@@ -45,7 +45,7 @@ function HelloBarLink({ href, label }: { href: string; label: string }) {
 export function HelloBar({ locale = 'en' }: { locale?: NavLocale } = {}) {
   const [first, second] = HELLO_BAR.links.map((link) => ({
     label: navText(locale, link.label),
-    href: link.href,
+    href: navHref(locale, link.href),
   }))
 
   return (
