@@ -611,25 +611,53 @@ export const VIEW_INTERACTIVE_DEMOS = {
 /** The meeting form most live solution pages post to. */
 const DEMO_FORM_ID = '066e9d00-f659-43b2-8fa5-71fb88dfab59'
 
+export interface SeeTidbInActionCopy {
+  title: string
+  subtitle: string
+  demos: { title: string; body: string; bullets: string[]; cta: string }
+  dividerText: string
+  formTitle: string
+  formSubtitle: string
+}
+
+const SEE_TIDB_IN_ACTION: SeeTidbInActionCopy = {
+  title: 'See TiDB in Action',
+  subtitle: 'Get to know TiDB in the way that fits you best',
+  demos: { ...VIEW_INTERACTIVE_DEMOS, cta: VIEW_INTERACTIVE_DEMOS.cta.text },
+  dividerText: 'or',
+  formTitle: 'Book a 30-Minute Meeting',
+  formSubtitle: 'Please enter your information in the form and we’ll contact you shortly.',
+}
+
 export function SeeTidbInAction({
   formId = DEMO_FORM_ID,
   headerAlign = 'center',
+  copy = SEE_TIDB_IN_ACTION,
+  demoHref = VIEW_INTERACTIVE_DEMOS.cta.href,
 }: {
   /** HubSpot form ID; must match the live page (costs uses its own form). */
   formId?: string
   headerAlign?: 'center' | 'left'
+  /** Text for a page in another language. Default: English. */
+  copy?: SeeTidbInActionCopy
+  demoHref?: string
 } = {}) {
   return (
     <SectionWrapper id="demo">
       <FormSection
-        title="See TiDB in Action"
-        subtitle="Get to know TiDB in the way that fits you best"
+        title={copy.title}
+        subtitle={copy.subtitle}
         portalId="4466002"
         formId={formId}
         headerAlign={headerAlign}
-        demo={VIEW_INTERACTIVE_DEMOS}
-        formTitle="Book a 30-Minute Meeting"
-        formSubtitle="Please enter your information in the form and we’ll contact you shortly."
+        demo={{
+          ...VIEW_INTERACTIVE_DEMOS,
+          ...copy.demos,
+          cta: { text: copy.demos.cta, href: demoHref },
+        }}
+        dividerText={copy.dividerText}
+        formTitle={copy.formTitle}
+        formSubtitle={copy.formSubtitle}
       />
     </SectionWrapper>
   )

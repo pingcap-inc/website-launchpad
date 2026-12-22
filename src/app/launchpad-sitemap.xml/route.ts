@@ -40,6 +40,7 @@ const routes: Array<{
   { url: '/integrations/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-lake/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/ko/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-filesystem-pricing-details/', priority: 0.8, changeFrequency: 'weekly' },
   // AI pages
@@ -186,7 +187,9 @@ function shallowBoundaries(): Set<string> {
  * stops trusting a sitemap's lastmod once it sees inaccurate values.
  */
 function lastModified(url: string, shallow: Set<string>): string | undefined {
-  const files = pageFiles(url)
+  // A Korean route only renders the English page's view and copy, so its content
+  // changes with that page's folder.
+  const files = [...pageFiles(url), ...(url.startsWith('/ko/') ? pageFiles(url.slice(3)) : [])]
   if (files.length === 0) return undefined
   try {
     const [sha, date] = execFileSync(
