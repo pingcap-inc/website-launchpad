@@ -38,9 +38,9 @@ const routes: Array<{
   { url: '/glossary/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/what-is-tidb/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/integrations/', priority: 0.8, changeFrequency: 'weekly' },
-  { url: '/tidb-cloud-lake/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/ko/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/tidb-cloud-lake/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-filesystem-pricing-details/', priority: 0.8, changeFrequency: 'weekly' },
   // AI pages
