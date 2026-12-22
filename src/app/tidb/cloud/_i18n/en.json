@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "TiDB Cloud: Fully Managed Distributed SQL Database",
+    "description": "TiDB Cloud is a fully managed, distributed SQL database with autoscaling, vector search and high availability. Compare plans and start for free.",
+    "ogImageAlt": "TiDB Cloud overview"
+  },
+  "schemaFeatures": [
+    "Starter, Essential, Premium and Dedicated plans",
+    "Bring Your Own Cloud (BYOC) deployment, generally available on AWS",
+    "Autoscaling compute with storage on durable object storage",
+    "MySQL- and PostgreSQL-compatible",
+    "Full-text and vector search",
+    "Available in over 30 regions on AWS, Google Cloud, Azure and Alibaba Cloud"
+  ],
+  "breadcrumbs": {
+    "home": "Home",
+    "tidb": "TiDB",
+    "cloud": "TiDB Cloud"
+  },
+  "hero": {
+    "eyebrow": "TiDB Cloud",
+    "headline": "The Easiest Way to Run TiDB at Scale",
+    "subheadline": "TiDB Cloud delivers a fully managed, cloud-native database with autoscaling, durable object storage, and built-in support for modern AI and other workloads. It combines serverless simplicity with enterprise-grade scale and reliability.",
+    "primaryCta": "Start for Free",
+    "secondaryCta": "Contact Sales",
+    "imageAlt": "Animated diagram of TiDB Cloud compute scaling over durable object storage"
+  },
+  "stories": {
+    "title": "Trailblazing Organizations Depend on TiDB",
+    "cta": "Read More",
+    "items": {
+      "dify": {
+        "title": "Unified AI Backend",
+        "description": "80% reduction in infrastructure costs, 90% decrease in operational overhead."
+      },
+      "catalyst": {
+        "title": "Rearchitect SaaS Platform",
+        "description": "Outstanding query response time, up to 60x performance boost."
+      },
+      "sbps": {
+        "title": "Zero-Downtime Scaling",
+        "description": "Ensuring seamless performance and reliability for the growing payment systems."
+      }
+    }
+  },
+  "plans": {
+    "eyebrow": "TiDB Cloud",
+    "title": "Choose How You Run",
+    "subtitle": "Compare TiDB Cloud plans and the BYOC deployment option for your cloud environment.",
+    "poweredBy": "Powered by TiDB X",
+    "primaryCta": "View Pricing",
+    "secondaryCta": "Compare Features",
+    "items": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "Start Building Instantly for Free",
+        "description": "For developers building MySQL-compatible applications with on-demand compute that scales to zero when idle and a free usage quota. Explore PostgreSQL-compatible instances in public preview.",
+        "primaryCta": "Start For Free",
+        "secondaryCta": "Learn More"
+      },
+      "essential": {
+        "name": "Essential",
+        "badge": "Preview",
+        "tagline": "Scale with Provisioned Capacity",
+        "description": "For growing applications that need control over provisioned compute capacity. Set your compute limit and let TiDB Cloud scale automatically with demand, reducing the need for manual capacity adjustments.",
+        "primaryCta": "Sign Up"
+      },
+      "premium": {
+        "name": "Premium",
+        "badge": "Preview",
+        "tagline": "Scale Critical Workloads with Isolation",
+        "description": "For business-critical applications that need elastic compute and advanced security. Scale compute on demand on isolated resources with private connectivity and customer-managed encryption keys.",
+        "primaryCta": "Sign Up"
+      },
+      "dedicated": {
+        "name": "Dedicated",
+        "tagline": "Choose Your Cloud and Cluster Size",
+        "description": "For applications that need fully managed, dedicated clusters on AWS, Google Cloud, or Azure. Choose node sizes and counts to match your workload, and scale compute and storage independently.",
+        "primaryCta": "Sign Up",
+        "secondaryCta": "Learn More"
+      },
+      "byoc": {
+        "name": "Bring Your Own Cloud",
+        "badge": "GA on AWS",
+        "tagline": "Keep Your Data in Your Cloud",
+        "description": "For organizations that need a managed database with data in their own cloud environment. With TiDB Cloud’s BYOC deployment option, you manage your data and control how applications access it.",
+        "primaryCta": "Contact Sales",
+        "secondaryCta": "View Pricing"
+      }
+    }
+  },
+  "capabilities": {
+    "eyebrow": "Key Capabilities",
+    "title": "Unlock the Full Potential of TiDB in the Cloud",
+    "subtitle": "TiDB Cloud offers a powerful set of capabilities designed to meet the demands of modern, data-intensive applications.",
+    "items": {
+      "productivity": {
+        "title": "Rapid Productivity",
+        "description": "Create and connect to an elastically scalable, reliable, MySQL and PostgreSQL-compatible database in minutes with no software to install, configure, or manage.",
+        "imageAlt": "Rapid productivity illustration"
+      },
+      "operations": {
+        "title": "Reliable Operations",
+        "description": "Use built-in monitoring and backup capabilities to support your database operations.",
+        "imageAlt": "Reliable operations illustration"
+      },
+      "security": {
+        "title": "Robust Security",
+        "description": "Protect your data with encryption and access controls, with options for isolated resources and private connectivity.",
+        "imageAlt": "Robust security illustration"
+      },
+      "multiCloud": {
+        "title": "Multi-Cloud Availability",
+        "description": "Deploy database clusters anywhere in the world with availability in over 30 regions on Amazon Web Services, Google Cloud, Azure, and Alibaba Cloud.",
+        "imageAlt": "Multi-cloud availability map"
+      }
+    }
+  },
+  "benefits": {
+    "eyebrow": "Benefits",
+    "title": "Advanced Features That Maximize Efficiency and Performance",
+    "subtitle": "TiDB Cloud brings you the best of distributed SQL—delivered as a managed service that fits every phase of your journey, from prototype to production.",
+    "cta": "Start for Free",
+    "items": {
+      "startFast": {
+        "title": "Start Fast with No Infrastructure",
+        "description": "Launch instantly with TiDB Starter. Build and test freely with built-in storage and request capacity."
+      },
+      "scale": {
+        "title": "Scale on Demand, Automatically",
+        "description": "From on-demand serverless to provisioned capacity, TiDB Cloud adjusts to your workload with no manual sharding or tuning."
+      },
+      "insights": {
+        "title": "Real-Time Insights and AI Readiness",
+        "description": "Power modern apps with low-latency analytics, full-text search, and native vector capabilities."
+      },
+      "resilience": {
+        "title": "Enterprise-Grade Resilience",
+        "description": "Built-in availability, automated failover, and backup retention—even for entry-tier users."
+      },
+      "secure": {
+        "title": "Secure by Default",
+        "description": "All deployments include encryption in transit and at rest, backed by industry-leading security protocols."
+      },
+      "handsOff": {
+        "title": "Hands-Off Operations",
+        "description": "Fully managed deployments with automated upgrades, health monitoring, and performance tuning built in."
+      }
+    }
+  },
+  "resources": {
+    "title": "Resources to Fuel Your TiDB Journey",
+    "items": {
+      "docs": {
+        "title": "Documentation",
+        "description": "Access detailed and comprehensive documentation covering all aspects of TiDB.",
+        "cta": "Read"
+      },
+      "labs": {
+        "title": "Hands-On Labs",
+        "description": "Dive in and master TiDB’s unique capabilities through hands-on practices.",
+        "cta": "Explore"
+      },
+      "customers": {
+        "title": "Customer Stories",
+        "description": "Read how companies support their most important workloads.",
+        "cta": "See TiDB in Action"
+      }
+    }
+  },
+  "closing": {
+    "title": "Start for Free. Pay as You Grow.",
+    "cta": "Start for Free"
+  }
+}
