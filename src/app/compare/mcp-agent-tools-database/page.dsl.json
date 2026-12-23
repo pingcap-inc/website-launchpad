@@ -2,7 +2,7 @@
   "pageName": "Best Database for MCP and Agent Tools",
   "meta": {
     "title": "MCP Database Selection Guide: SQLite to TiDB | TiDB",
-    "description": "Compare eight databases for Model Context Protocol servers. Learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload and concurrent",
+    "description": "Compare eight databases for Model Context Protocol servers and learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload.",
     "canonical": "/compare/mcp-agent-tools-database/",
     "unlisted": false,
     "createdBy": "a.hire@pingcap.com",

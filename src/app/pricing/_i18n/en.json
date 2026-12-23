@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "title": "TiDB Pricing | TiDB Cloud and TiDB Cloud Lake",
+    "description": "Compare TiDB Cloud plans and TiDB Cloud Lake editions. Explore free usage, starting compute prices, and BYOC deployment to find the right fit for your workload."
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "pricing": "Pricing"
+  },
+  "a11y": {
+    "sectionNav": "Pricing sections",
+    "releaseStatus": "Release status:"
+  },
+  "hero": {
+    "headline": "Pricing"
+  },
+  "cloud": {
+    "intro": "Find the right fit for your workload.",
+    "nav": {
+      "cloud": "TiDB Cloud",
+      "lake": "TiDB Cloud Lake"
+    },
+    "title": "TiDB Cloud",
+    "subtitle": "Build and scale your applications with a fully managed distributed SQL database.",
+    "currency": "All prices in USD.",
+    "deploymentLink": "Need to Keep Data in Your Cloud Account? Explore BYOC",
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "heading": "Start Building for Free",
+        "description": "For developers who want on-demand compute that scales to zero when idle, with spend limits to control costs.",
+        "priceLabel": "Start with",
+        "price": "$0",
+        "unit": "/month",
+        "priceNote": "Pay for usage beyond the free allowance.",
+        "primaryCta": "Start for Free",
+        "secondaryCta": "View Pricing Details",
+        "detailsLabel": "Free Monthly Allowance¹",
+        "features": ["25 GiB row storage", "25 GiB columnar storage", "250M Request Units"],
+        "detailNote": "Per organization, across up to five eligible instances.",
+        "overage": {
+          "summary": "Rates Beyond the Free Allowance",
+          "rates": [
+            { "label": "Request Units", "value": "From $0.10", "unit": "/million RUs" },
+            { "label": "Row storage", "value": "From $0.20", "unit": "/GiB-month" },
+            { "label": "Columnar storage", "value": "From $0.05", "unit": "/GiB-month" }
+          ],
+          "note": "Rates vary by cloud provider and region. See pricing details for all applicable charges."
+        }
+      },
+      "essential": {
+        "name": "Essential",
+        "statusBadge": "Public Preview",
+        "heading": "Scale with Capacity Control",
+        "description": "For growing applications that need provisioned compute capacity, with limits you set to match workload demand.",
+        "priceLabel": "Compute from",
+        "price": "$400",
+        "unit": "/month",
+        "priceNote": "Minimum capacity charges apply. Storage and other services are extra.²",
+        "primaryCta": "Get Started",
+        "secondaryCta": "View Pricing Details",
+        "detailsLabel": "Key Capabilities",
+        "features": [
+          "Autoscaling within your compute limit",
+          "Point-in-time recovery",
+          "Encryption in transit and at rest"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "statusBadge": "Public Preview",
+        "heading": "Scale Automatically as Demand Changes",
+        "description": "For business-critical applications that need automatic compute scaling, isolated resources, and advanced security as workload demand changes.",
+        "priceLabel": "Compute from",
+        "price": "$1,800",
+        "unit": "/month",
+        "priceNote": "Minimum capacity charges apply. Storage and other services are extra.²",
+        "primaryCta": "Get Started",
+        "secondaryCta": "View Pricing Details",
+        "detailsLabel": "Key Capabilities",
+        "features": [
+          "Isolated compute, storage, and network",
+          "Private connectivity and customer-managed keys",
+          "99.99% availability with multi-zone protection"
+        ]
+      },
+      "dedicated": {
+        "name": "Dedicated",
+        "heading": "Choose Your Cloud and Cluster Size",
+        "description": "For applications that need configurable clusters on AWS, Google Cloud, or Azure. Choose node sizes and counts to match your workload.",
+        "priceLabel": "Cluster from",
+        "price": "$1,376",
+        "unit": "/month",
+        "priceNote": "Rates vary by cloud provider, region, and cluster configuration.³",
+        "primaryCta": "Get Started",
+        "secondaryCta": "View Pricing Details",
+        "detailsLabel": "Key Capabilities",
+        "features": [
+          "Configurable node sizes and counts",
+          "Independent compute and storage scaling",
+          "Private endpoints and automated backups"
+        ]
+      }
+    },
+    "notes": {
+      "starterAllowance": {
+        "label": "1. Starter Allowance",
+        "text": "For MySQL-compatible instances, each of up to five eligible instances includes 5 GiB row storage, 5 GiB columnar storage, and 50M Request Units per month. The allowance applies separately to each instance."
+      },
+      "computePricing": {
+        "label": "2. Essential and Premium Pricing",
+        "text": "Starting compute prices use minimum capacity at the lowest published regional rate. Storage, backup, data transfer, and other services are billed separately. Charges vary by region, configuration, and usage."
+      },
+      "dedicatedPricing": {
+        "label": "3. Dedicated Pricing",
+        "text": "Displayed starting price uses an AWS configuration with 4 vCPUs per node. Pricing varies by cloud provider, region, configuration, and additional services."
+      }
+    },
+    "byoc": {
+      "label": "BYOC Deployment Option",
+      "title": "Keep Data in Your Cloud",
+      "description": "Run TiDB as a managed service in your cloud account. You manage your data and application access; TiDB Cloud handles database operations.",
+      "detailsTitle": "Pricing for Your Deployment",
+      "features": [
+        "TiDB Cloud service and support fees",
+        "Infrastructure billed by your cloud provider"
+      ],
+      "primaryCta": "Contact Sales",
+      "secondaryCta": "Learn More"
+    }
+  },
+  "lake": {
+    "title": "TiDB Cloud Lake",
+    "subtitle": "Run analytics and search in a managed warehouse, with compute that scales independently of storage.",
+    "currency": "All prices in USD.",
+    "plans": {
+      "personal": {
+        "name": "Personal",
+        "statusBadge": "Public Preview",
+        "description": "For developers getting started with analytics and search.",
+        "priceLabel": "Warehouse compute from",
+        "price": "$1.60",
+        "unit": "/hour",
+        "priceNote": "Storage and cloud services billed separately.",
+        "primaryCta": "Get Started",
+        "secondaryCta": "View Pricing Details",
+        "features": ["On-demand warehouse compute", "Up to 1 day of data history"],
+        "rates": [
+          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Cloud services", "value": "$1", "unit": "/10,000 API requests" }
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "statusBadge": "Public Preview",
+        "description": "For teams that need private connectivity and longer data retention.",
+        "priceLabel": "Warehouse compute from",
+        "price": "$2.40",
+        "unit": "/hour",
+        "priceNote": "Storage and cloud services billed separately.",
+        "primaryCta": "Get Started",
+        "secondaryCta": "View Pricing Details",
+        "features": ["Private connectivity with PrivateLink", "Up to 90 days of data history"],
+        "rates": [
+          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Cloud services", "value": "$2", "unit": "/10,000 API requests" }
+        ]
+      },
+      "dedicated": {
+        "name": "Dedicated",
+        "statusBadge": "Public Preview",
+        "description": "For workloads that need an isolated environment and custom resources.",
+        "priceLabel": "Warehouse compute",
+        "price": "Contact Sales",
+        "priceNote": "Storage and cloud services billed separately.",
+        "primaryCta": "Contact Sales",
+        "secondaryCta": "View Pricing Details",
+        "features": [
+          "Isolated environment with custom resources",
+          "Scheduled upgrades to fit your operations"
+        ],
+        "rates": [
+          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Cloud services", "value": "Contact Sales" }
+        ]
+      }
+    },
+    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue.",
+    "integration": "Data integration services incur additional charges.",
+    "billingLink": "See How Billing Works",
+    "openSource": "Looking for open source?",
+    "openSourceLink": "Download TiDB Community"
+  },
+  "compliance": {
+    "title": "Security and Compliance",
+    "subtitle": "Review security controls, privacy practices, and compliance documentation in the Trust Hub.",
+    "cta": "Explore the Trust Hub"
+  },
+  "help": {
+    "title": "Need Help Choosing?",
+    "subtitle": "Talk through your workload, deployment needs, and expected usage to find the right fit.",
+    "imageAlt": "Decorative purple cubes",
+    "cta": "Contact Sales"
+  },
+  "resources": {
+    "docs": {
+      "title": "TiDB Cloud Documentation",
+      "description": "Explore setup guides, product capabilities, and billing details.",
+      "cta": "Read the Docs"
+    },
+    "lakeQuickStart": {
+      "title": "TiDB Cloud Lake Quick Start",
+      "description": "Create a warehouse and run your first query.",
+      "cta": "Follow the Guide"
+    },
+    "faq": {
+      "title": "TiDB FAQs",
+      "description": "Find answers about TiDB features, compatibility, and operations.",
+      "cta": "Browse FAQs"
+    }
+  }
+}

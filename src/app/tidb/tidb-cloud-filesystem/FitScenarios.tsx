@@ -1,14 +1,22 @@
+import type { FilesystemCopy } from './_i18n'
+
 // The four boundary scenarios that put a reader "in the right place" — each a
 // small static diagram in a shared 220×104 frame. Red marks the state that has
 // to survive; dashed carbon marks the runtime that doesn't.
 
-function TimeDiagram() {
+type FitCopy = Pick<FilesystemCopy['fit'], 'scenarios' | 'diagram'>
+
+interface DiagramProps {
+  t: FitCopy
+}
+
+function TimeDiagram({ t }: DiagramProps) {
   return (
     <svg
       viewBox="0 0 220 104"
       className="block h-auto w-full"
       role="img"
-      aria-label="A sandbox ends while the task is still running"
+      aria-label={t.scenarios.time.diagramLabel}
     >
       <rect
         x="6"
@@ -21,11 +29,11 @@ function TimeDiagram() {
         className="stroke-carbon-800"
       />
       <text x="16" y="34" fontSize="8.5" className="font-mono fill-carbon-700">
-        SANDBOX
+        {t.diagram.sandbox}
       </text>
       <line x1="124" y1="10" x2="124" y2="72" className="stroke-carbon-800" />
       <text x="130" y="26" fontSize="8.5" className="font-mono fill-carbon-700">
-        ENDS
+        {t.diagram.ends}
       </text>
       <line
         x1="18"
@@ -56,19 +64,19 @@ function TimeDiagram() {
         className="stroke-brand-red-primary"
       />
       <text x="18" y="88" fontSize="8.5" className="font-mono fill-carbon-700">
-        TASK STILL RUNNING
+        {t.diagram.stillRunning}
       </text>
     </svg>
   )
 }
 
-function SetupDiagram() {
+function SetupDiagram({ t }: DiagramProps) {
   return (
     <svg
       viewBox="0 0 220 104"
       className="block h-auto w-full"
       role="img"
-      aria-label="Every run clones and prepares the same repository again"
+      aria-label={t.scenarios.setup.diagramLabel}
     >
       <rect
         x="6"
@@ -79,7 +87,7 @@ function SetupDiagram() {
         className="fill-brand-red-primary/[0.12] stroke-brand-red-primary"
       />
       <text x="29" y="56" textAnchor="middle" fontSize="8.5" className="font-mono fill-white">
-        REPO
+        {t.diagram.repo}
       </text>
       <rect
         x="150"
@@ -91,9 +99,13 @@ function SetupDiagram() {
         strokeDasharray="3,3"
         className="stroke-carbon-800"
       />
-      <text x="182" y="20" textAnchor="middle" fontSize="8" className="font-mono fill-carbon-700">
-        RUN 1
-      </text>
+      <text
+        x="182"
+        y="20"
+        textAnchor="middle"
+        fontSize="8"
+        className="font-mono fill-carbon-700"
+      >{`${t.diagram.run} 1`}</text>
       <path
         d="M54 52 C 100 52, 104 16, 146 16"
         fill="none"
@@ -117,9 +129,13 @@ function SetupDiagram() {
         strokeDasharray="3,3"
         className="stroke-carbon-800"
       />
-      <text x="182" y="56" textAnchor="middle" fontSize="8" className="font-mono fill-carbon-700">
-        RUN 2
-      </text>
+      <text
+        x="182"
+        y="56"
+        textAnchor="middle"
+        fontSize="8"
+        className="font-mono fill-carbon-700"
+      >{`${t.diagram.run} 2`}</text>
       <path
         d="M54 52 C 100 52, 104 52, 146 52"
         fill="none"
@@ -143,9 +159,13 @@ function SetupDiagram() {
         strokeDasharray="3,3"
         className="stroke-carbon-800"
       />
-      <text x="182" y="92" textAnchor="middle" fontSize="8" className="font-mono fill-carbon-700">
-        RUN 3
-      </text>
+      <text
+        x="182"
+        y="92"
+        textAnchor="middle"
+        fontSize="8"
+        className="font-mono fill-carbon-700"
+      >{`${t.diagram.run} 3`}</text>
       <path
         d="M54 52 C 100 52, 104 88, 146 88"
         fill="none"
@@ -163,18 +183,18 @@ function SetupDiagram() {
   )
 }
 
-function ConcurrencyDiagram() {
+function ConcurrencyDiagram({ t }: DiagramProps) {
   return (
     <svg
       viewBox="0 0 220 104"
       className="block h-auto w-full"
       role="img"
-      aria-label="Three agents working on one repository at the same time"
+      aria-label={t.scenarios.concurrency.diagramLabel}
     >
       {[
-        { x: 14, label: 'AGENT 1' },
-        { x: 82, label: 'AGENT 2' },
-        { x: 150, label: 'AGENT 3' },
+        { x: 14, label: `${t.diagram.agent} 1` },
+        { x: 82, label: `${t.diagram.agent} 2` },
+        { x: 150, label: `${t.diagram.agent} 3` },
       ].map(({ x, label }) => (
         <g key={label}>
           <rect
@@ -222,25 +242,25 @@ function ConcurrencyDiagram() {
         className="fill-brand-red-primary/[0.12] stroke-brand-red-primary"
       />
       <text x="110" y="82" textAnchor="middle" fontSize="8.5" className="font-mono fill-white">
-        ONE WORKSPACE
+        {t.diagram.oneWorkspace}
       </text>
     </svg>
   )
 }
 
-function PortabilityDiagram() {
+function PortabilityDiagram({ t }: DiagramProps) {
   return (
     <svg
       viewBox="0 0 220 104"
       className="block h-auto w-full"
       role="img"
-      aria-label="One workspace followed across four different runtimes"
+      aria-label={t.scenarios.portability.diagramLabel}
     >
       {[
         { x: 6, label: 'E2B' },
         { x: 60, label: 'MODAL' },
         { x: 114, label: 'CI' },
-        { x: 168, label: 'LOCAL' },
+        { x: 168, label: t.diagram.local },
       ].map(({ x, label }) => (
         <g key={label}>
           <rect
@@ -275,53 +295,55 @@ function PortabilityDiagram() {
         className="stroke-brand-red-primary"
       />
       <text x="14" y="86" fontSize="8.5" className="font-mono fill-carbon-700">
-        THE SAME WORKSPACE, FOLLOWED ACROSS
+        {t.diagram.sameWorkspace}
       </text>
     </svg>
   )
 }
 
-const scenarios = [
+const scenarios: {
+  number: string
+  key: keyof FitCopy['scenarios']
+  Diagram: (props: DiagramProps) => React.JSX.Element
+}[] = [
   {
     number: '01',
-    label: 'TIME',
-    description: 'A sandbox or ephemeral job ends before the task is done.',
+    key: 'time',
     Diagram: TimeDiagram,
   },
   {
     number: '02',
-    label: 'SETUP',
-    description: 'Each run clones and prepares the same repository again.',
+    key: 'setup',
     Diagram: SetupDiagram,
   },
   {
     number: '03',
-    label: 'CONCURRENCY',
-    description: 'Several agents need the same repository or document set at once.',
+    key: 'concurrency',
     Diagram: ConcurrencyDiagram,
   },
   {
     number: '04',
-    label: 'PORTABILITY',
-    description: 'Work moves between E2B, Modal, Daytona, CI or a local tool.',
+    key: 'portability',
     Diagram: PortabilityDiagram,
   },
 ]
 
-export function FitScenarios() {
+export function FitScenarios({ copy: t }: { copy: FitCopy }) {
   return (
     <div className="grid grid-cols-1 gap-x-10 gap-y-9 md:grid-cols-2 lg:grid-cols-4">
-      {scenarios.map(({ number, label, description, Diagram }) => (
+      {scenarios.map(({ number, key, Diagram }) => (
         <div
-          key={label}
+          key={key}
           className="grid content-start gap-[18px] border-t border-border-primary pt-5"
         >
           <div className="flex items-center gap-2.5">
             <span className="font-mono text-[10px] text-brand-red-primary">{number}</span>
-            <span className="font-mono text-[10px] tracking-[0.05em] text-carbon-700">{label}</span>
+            <span className="font-mono text-[10px] tracking-[0.05em] text-carbon-700">
+              {t.scenarios[key].label}
+            </span>
           </div>
-          <Diagram />
-          <p className="text-body-md leading-[1.45] text-white">{description}</p>
+          <Diagram t={t} />
+          <p className="text-body-md leading-[1.45] text-white">{t.scenarios[key].description}</p>
         </div>
       ))}
     </div>

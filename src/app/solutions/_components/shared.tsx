@@ -219,6 +219,7 @@ const gridCols = {
 const ICON_SIZE_CLASS = {
   40: 'h-10 w-10',
   50: 'h-[50px] w-[50px]',
+  80: 'h-20 w-20',
   96: 'h-24 w-24',
   120: 'h-[120px] w-[120px]',
   150: 'h-[150px] w-[150px]',
@@ -598,7 +599,8 @@ export const VIEW_INTERACTIVE_DEMOS = {
     'Combine transactional, operational, and AI data in one system',
     'Gain real-time insights and built-in resilience',
   ],
-  cta: { text: 'View Now', href: '/demo/' },
+  // Full URL: /demo/ is a WordPress page, so a relative link 404s on previews.
+  cta: { text: 'View Now', href: 'https://www.pingcap.com/demo/' },
   image: {
     src: 'https://static.pingcap.com/files/2025/11/04220532/Mask-group.svg',
     width: 465,
@@ -609,25 +611,53 @@ export const VIEW_INTERACTIVE_DEMOS = {
 /** The meeting form most live solution pages post to. */
 const DEMO_FORM_ID = '066e9d00-f659-43b2-8fa5-71fb88dfab59'
 
+export interface SeeTidbInActionCopy {
+  title: string
+  subtitle: string
+  demos: { title: string; body: string; bullets: string[]; cta: string }
+  dividerText: string
+  formTitle: string
+  formSubtitle: string
+}
+
+const SEE_TIDB_IN_ACTION: SeeTidbInActionCopy = {
+  title: 'See TiDB in Action',
+  subtitle: 'Get to know TiDB in the way that fits you best',
+  demos: { ...VIEW_INTERACTIVE_DEMOS, cta: VIEW_INTERACTIVE_DEMOS.cta.text },
+  dividerText: 'or',
+  formTitle: 'Book a 30-Minute Meeting',
+  formSubtitle: 'Please enter your information in the form and we’ll contact you shortly.',
+}
+
 export function SeeTidbInAction({
   formId = DEMO_FORM_ID,
   headerAlign = 'center',
+  copy = SEE_TIDB_IN_ACTION,
+  demoHref = VIEW_INTERACTIVE_DEMOS.cta.href,
 }: {
   /** HubSpot form ID; must match the live page (costs uses its own form). */
   formId?: string
   headerAlign?: 'center' | 'left'
+  /** Text for a page in another language. Default: English. */
+  copy?: SeeTidbInActionCopy
+  demoHref?: string
 } = {}) {
   return (
     <SectionWrapper id="demo">
       <FormSection
-        title="See TiDB in Action"
-        subtitle="Get to know TiDB in the way that fits you best"
+        title={copy.title}
+        subtitle={copy.subtitle}
         portalId="4466002"
         formId={formId}
         headerAlign={headerAlign}
-        demo={VIEW_INTERACTIVE_DEMOS}
-        formTitle="Book a 30-Minute Meeting"
-        formSubtitle="Please enter your information in the form and we’ll contact you shortly."
+        demo={{
+          ...VIEW_INTERACTIVE_DEMOS,
+          ...copy.demos,
+          cta: { text: copy.demos.cta, href: demoHref },
+        }}
+        dividerText={copy.dividerText}
+        formTitle={copy.formTitle}
+        formSubtitle={copy.formSubtitle}
       />
     </SectionWrapper>
   )

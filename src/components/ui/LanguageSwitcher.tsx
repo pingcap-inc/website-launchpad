@@ -1,15 +1,22 @@
 import { ChevronDown, Globe } from 'lucide-react'
-import { DEFAULT_LANGUAGE, SITE_LANGUAGES, findLanguage } from '@/lib/languages'
+import {
+  DEFAULT_LANGUAGE,
+  SITE_LANGUAGES,
+  findLanguage,
+  type SiteLanguageCode,
+} from '@/lib/languages'
 import { externalLinkProps } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 /**
  * Footer language selector. Same languages as the header selector, with the
  * current one named on the button and set in bold in the list. The /latam page
- * hides it, so here the current language is always the default.
+ * hides it; a page in another language (the Korean pricing page) passes it.
  */
-export function LanguageSwitcher() {
-  const current = findLanguage(DEFAULT_LANGUAGE)
+export function LanguageSwitcher({
+  current: code = DEFAULT_LANGUAGE,
+}: { current?: SiteLanguageCode } = {}) {
+  const current = findLanguage(code)
 
   return (
     <div className="relative mt-16 group">

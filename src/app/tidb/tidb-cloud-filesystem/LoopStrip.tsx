@@ -19,12 +19,11 @@ import {
   Search,
   type LucideIcon,
 } from 'lucide-react'
+import type { FilesystemCopy } from './_i18n'
 
 interface LoopStep {
   n: string
-  title: string
-  line: string
-  mech: string
+  key: keyof FilesystemCopy['how']['steps']
   icon: LucideIcon
   final?: boolean
 }
@@ -32,58 +31,42 @@ interface LoopStep {
 const STEPS: LoopStep[] = [
   {
     n: '01',
-    title: 'Enter the Repository',
-    line: 'Tree and metadata arrive first; content loads on access.',
-    mech: 'metadata-first · lazy hydration',
+    key: 'enter',
     icon: FolderTree,
   },
   {
     n: '02',
-    title: 'Search',
-    line: 'Find files by name or content. Configure an embedding provider to search by meaning.',
-    mech: 'fs search-file-content · fs find-files',
+    key: 'search',
     icon: Search,
   },
   {
     n: '03',
-    title: 'Read Context',
-    line: 'Handler, config, test and failing log arrive as one batch.',
-    mech: 'inline small files · batch read',
+    key: 'read',
     icon: Files,
   },
   {
     n: '04',
-    title: 'Edit Files',
-    line: 'Writes land locally first; a journal keeps them recoverable.',
-    mech: 'local-first write · journal · async writeback',
+    key: 'edit',
     icon: Pencil,
   },
   {
     n: '05',
-    title: 'Build and Test',
-    line: 'Rebuildables stay local. Results, logs and patches persist.',
-    mech: 'build profile · local-only overlay',
+    key: 'build',
     icon: FlaskConical,
   },
   {
     n: '06',
-    title: 'Save Git State',
-    line: 'Baseline, dirty overlay and new objects — modelled separately.',
-    mech: 'ti fs-git · clean tree · dirty overlay · object pack',
+    key: 'git',
     icon: GitBranch,
   },
   {
     n: '07',
-    title: 'Checkpoint',
-    line: 'Save a layer checkpoint before an experiment. Fork from it to continue from the saved state.',
-    mech: 'fs create-layer · create-layer-checkpoint · fork-layer · rollback-layer',
+    key: 'checkpoint',
     icon: Layers,
   },
   {
     n: '08',
-    title: 'Hand Off',
-    line: 'The next runtime opens the same workspace. Same token, no mount required.',
-    mech: 'filesystem token · one namespace · fs read-file, mountless',
+    key: 'handoff',
     icon: ArrowRightLeft,
     final: true,
   },
@@ -91,7 +74,16 @@ const STEPS: LoopStep[] = [
 
 const INTERVAL_MS = 4000
 
-export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean }) {
+export function LoopStrip({
+  copy,
+  stepLabel,
+  showMechanisms = true,
+}: {
+  copy: FilesystemCopy['how']['steps']
+  /** Word before the step number in the buttons' accessible names. */
+  stepLabel: string
+  showMechanisms?: boolean
+}) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [inView, setInView] = useState(false)
@@ -144,7 +136,7 @@ export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean 
                 type="button"
                 onClick={() => select(index)}
                 aria-expanded={isActive}
-                aria-label={`Step ${step.n}: ${step.title}`}
+                aria-label={`${stepLabel} ${step.n}: ${copy[step.key].title}`}
                 className={`relative h-[300px] overflow-hidden rounded-xl border text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-red-primary ${
                   isActive
                     ? 'border-brand-red-primary bg-brand-red-primary/[0.06]'
@@ -174,7 +166,7 @@ export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean 
                 >
                   <span className="font-mono text-xs text-carbon-700">{step.n}</span>
                   <span className="font-mono text-[11px] tracking-[0.05em] text-carbon-600 [writing-mode:vertical-rl]">
-                    {step.title}
+                    {copy[step.key].title}
                   </span>
                 </div>
                 {/* Expanded card — fixed content width so text doesn't reflow mid-transition */}
@@ -194,7 +186,7 @@ export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean 
                     <Icon strokeWidth={1.5} className="h-6 w-6 text-carbon-400" />
                   </div>
                   <div className="w-[400px] max-w-full">
-                    <h4 className="mb-3 text-h3-lg font-bold text-white">{step.title}</h4>
+                    <h4 className="mb-3 text-h3-lg font-bold text-white">{copy[step.key].title}</h4>
                     <p
                       className={
                         showMechanisms
@@ -202,11 +194,11 @@ export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean 
                           : 'text-body-lg text-carbon-400'
                       }
                     >
-                      {step.line}
+                      {copy[step.key].line}
                     </p>
                     {showMechanisms && (
                       <p className="font-mono text-[10px] tracking-[0.04em] text-carbon-700">
-                        {step.mech}
+                        {copy[step.key].mech}
                       </p>
                     )}
                   </div>
@@ -234,11 +226,11 @@ export function LoopStrip({ showMechanisms = true }: { showMechanisms?: boolean 
               {step.n}
             </span>
             <div>
-              <p className="text-body-md font-medium text-white">{step.title}</p>
-              <p className="text-body-sm text-carbon-400">{step.line}</p>
+              <p className="text-body-md font-medium text-white">{copy[step.key].title}</p>
+              <p className="text-body-sm text-carbon-400">{copy[step.key].line}</p>
               {showMechanisms && (
                 <p className="mt-1 font-mono text-[10px] tracking-[0.04em] text-carbon-700">
-                  {step.mech}
+                  {copy[step.key].mech}
                 </p>
               )}
             </div>

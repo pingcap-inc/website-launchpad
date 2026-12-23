@@ -7,13 +7,13 @@ import type { PageDSL } from '@/lib/dsl-schema'
 export const metadata: Metadata = {
   title: 'MCP Database Selection Guide: SQLite to TiDB | TiDB',
   description:
-    'Compare eight databases for Model Context Protocol servers. Learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload and concurrent',
+    'Compare eight databases for Model Context Protocol servers and learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload.',
   robots: { index: true, follow: true },
   alternates: { canonical: 'https://www.pingcap.com/compare/mcp-agent-tools-database/' },
   openGraph: {
     title: 'MCP Database Selection Guide: SQLite to TiDB | TiDB',
     description:
-      'Compare eight databases for Model Context Protocol servers. Learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload and concurrent',
+      'Compare eight databases for Model Context Protocol servers and learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload.',
     url: 'https://www.pingcap.com/compare/mcp-agent-tools-database/',
     siteName: 'TiDB',
     images: [
@@ -36,7 +36,7 @@ const schema = buildPageSchema({
   path: '/compare/mcp-agent-tools-database/',
   title: 'MCP Database Selection Guide: SQLite to TiDB | TiDB',
   description:
-    'Compare eight databases for Model Context Protocol servers. Learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload and concurrent',
+    'Compare eight databases for Model Context Protocol servers and learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload.',
   breadcrumbs: [
     { name: 'Home', path: '/' },
     { name: 'Best Database for MCP and Agent Tools', path: '/compare/mcp-agent-tools-database/' },
@@ -48,7 +48,7 @@ const dsl: PageDSL = {
   meta: {
     title: 'MCP Database Selection Guide: SQLite to TiDB | TiDB',
     description:
-      'Compare eight databases for Model Context Protocol servers. Learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload and concurrent',
+      'Compare eight databases for Model Context Protocol servers and learn when SQLite, PostgreSQL, TiDB, or CockroachDB fits your AI agent workload.',
     canonical: '/compare/mcp-agent-tools-database/',
     unlisted: false,
     createdBy: 'a.hire@pingcap.com',

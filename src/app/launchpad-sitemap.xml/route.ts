@@ -38,8 +38,13 @@ const routes: Array<{
   { url: '/glossary/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/what-is-tidb/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/integrations/', priority: 0.8, changeFrequency: 'weekly' },
+  { url: '/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/ko/tidb/self-managed/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/tidb-cloud-lake/', priority: 0.8, changeFrequency: 'weekly' },
+  { url: '/tidb/cloud/', priority: 0.8, changeFrequency: 'monthly' },
+  { url: '/ko/tidb/cloud/', priority: 0.8, changeFrequency: 'monthly' },
   { url: '/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
+  { url: '/ko/tidb/tidb-cloud-filesystem/', priority: 0.8, changeFrequency: 'weekly' },
   { url: '/tidb-cloud-filesystem-pricing-details/', priority: 0.8, changeFrequency: 'weekly' },
   // AI pages
   { url: '/ai/', priority: 0.8, changeFrequency: 'weekly' },
@@ -57,6 +62,7 @@ const routes: Array<{
   { url: '/compare/best-distributed-sql-databases/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/best-vector-database/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/cockroachdb-vs-tidb/', priority: 0.7, changeFrequency: 'monthly' },
+  { url: '/compare/mcp-agent-tools-database/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mysql-vs-tidb/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mongodb-vs-mysql/', priority: 0.7, changeFrequency: 'monthly' },
   { url: '/compare/mysql-compatible-database/', priority: 0.7, changeFrequency: 'monthly' },
@@ -185,7 +191,9 @@ function shallowBoundaries(): Set<string> {
  * stops trusting a sitemap's lastmod once it sees inaccurate values.
  */
 function lastModified(url: string, shallow: Set<string>): string | undefined {
-  const files = pageFiles(url)
+  // A Korean route only renders the English page's view and copy, so its content
+  // changes with that page's folder.
+  const files = [...pageFiles(url), ...(url.startsWith('/ko/') ? pageFiles(url.slice(3)) : [])]
   if (files.length === 0) return undefined
   try {
     const [sha, date] = execFileSync(

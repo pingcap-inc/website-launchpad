@@ -17,14 +17,11 @@
 
 // ─── GTM Config ───────────────────────────────────────────────────────────────
 //
-// Two GTM containers are loaded on www.pingcap.com:
-//   NEXT_PUBLIC_GTM_ID_PINGCAP       — pingcap.com container (www.pingcap.com, tidbcloud.com)
-//   NEXT_PUBLIC_GTM_ID_ALL_WEBSITES  — all_websites container (www.pingcap.com, tidbcloud.com, docs.pingcap.com)
+// Only the All_websites container is loaded, same as the WordPress pages.
+// Do not add the obsolete pingcap.com container (GTM-52K4D8X) back: both contain
+// the G-9FRXHHPYVY Google tag, so loading both sends every page_view twice.
 
-const GTM_IDS = [
-  process.env.NEXT_PUBLIC_GTM_ID_PINGCAP,
-  process.env.NEXT_PUBLIC_GTM_ID_ALL_WEBSITES,
-].filter(Boolean) as string[]
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID_ALL_WEBSITES
 
 const SHOULD_LOAD_GTM = process.env.VERCEL_ENV === 'production'
 
@@ -32,41 +29,32 @@ const SHOULD_LOAD_GTM = process.env.VERCEL_ENV === 'production'
 // Add to src/app/layout.tsx inside <head> and after <body> opening tag
 
 export function GTMScript() {
-  if (!SHOULD_LOAD_GTM || GTM_IDS.length === 0) return null
+  if (!SHOULD_LOAD_GTM || !GTM_ID) return null
   return (
-    <>
-      {GTM_IDS.map((id) => (
-        <script
-          key={id}
-          dangerouslySetInnerHTML={{
-            __html: `
+    <script
+      dangerouslySetInnerHTML={{
+        __html: `
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
               new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
               j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${id}');
+              })(window,document,'script','dataLayer','${GTM_ID}');
             `,
-          }}
-        />
-      ))}
-    </>
+      }}
+    />
   )
 }
 
 export function GTMNoScript() {
-  if (!SHOULD_LOAD_GTM || GTM_IDS.length === 0) return null
+  if (!SHOULD_LOAD_GTM || !GTM_ID) return null
   return (
-    <>
-      {GTM_IDS.map((id) => (
-        <noscript key={id}>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${id}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-      ))}
-    </>
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+        height="0"
+        width="0"
+        style={{ display: 'none', visibility: 'hidden' }}
+      />
+    </noscript>
   )
 }
