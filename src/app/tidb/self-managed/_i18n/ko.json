@@ -147,7 +147,7 @@
       },
       "byoc": {
         "q": "데이터를 자체 클라우드에 보관하면서 TiDB Cloud를 사용할 수 있나요?",
-        "a": "네. TiDB Cloud의 BYOC 배포 옵션을 사용하면 데이터가 고객의 클라우드 환경에 그대로 유지됩니다. 데이터와 애플리케이션 액세스는 고객이 관리하고, 데이터베이스 운영은 TiDB Cloud가 담당합니다. 팀이 TiDB를 직접 운영해야 한다면 Self-Managed를 선택하세요. TiDB Cloud BYOC는 AWS에서 정식 출시(GA)되었습니다. <link>TiDB Cloud BYOC 알아보기</link>"
+        "a": "네. TiDB Cloud의 BYOC 배포 옵션을 사용하면 데이터가 고객의 클라우드 환경에 그대로 유지됩니다. 데이터와 애플리케이션 액세스는 고객이 관리하고, 데이터베이스 운영은 TiDB Cloud가 담당합니다. 팀이 TiDB를 직접 운영해야 한다면 Self-Managed를 선택하세요. BYOC는 현재 퍼블릭 프리뷰로 제공됩니다. <link>TiDB Cloud BYOC 알아보기</link>"
       },
       "scaling": {
         "q": "TiDB는 수평 확장을 지원하나요?",
