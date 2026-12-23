@@ -6,7 +6,7 @@
   },
   "schemaFeatures": [
     "Starter, Essential, Premium and Dedicated plans",
-    "Bring Your Own Cloud (BYOC) deployment, generally available on AWS",
+    "Bring Your Own Cloud (BYOC) deployment, in preview",
     "Autoscaling compute with storage on durable object storage",
     "MySQL- and PostgreSQL-compatible",
     "Full-text and vector search",
@@ -81,7 +81,7 @@
       },
       "byoc": {
         "name": "Bring Your Own Cloud",
-        "badge": "GA on AWS",
+        "badge": "Preview",
         "tagline": "Keep Your Data in Your Cloud",
         "description": "For organizations that need a managed database with data in their own cloud environment. With TiDB Cloud’s BYOC deployment option, you manage your data and control how applications access it.",
         "primaryCta": "Contact Sales",

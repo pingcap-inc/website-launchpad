@@ -131,8 +131,7 @@ function cloudPlans(t: CloudCopy['plans']['items']): Plan[] {
     {
       id: 'byoc',
       name: byoc.name,
-      // Was "Preview" on the WordPress page; BYOC is now generally available on AWS.
-      badge: { text: byoc.badge, tone: 'ga' },
+      badge: { text: byoc.badge, tone: 'preview' },
       tagline: byoc.tagline,
       description: byoc.description,
       primary: { text: byoc.primaryCta, href: CONTACT },

@@ -118,6 +118,7 @@
     },
     "byoc": {
       "label": "BYOC Deployment Option",
+      "statusBadge": "Public Preview",
       "title": "Keep Data in Your Cloud",
       "description": "Run TiDB as a managed service in your cloud account. You manage your data and application access; TiDB Cloud handles database operations.",
       "detailsTitle": "Pricing for Your Deployment",

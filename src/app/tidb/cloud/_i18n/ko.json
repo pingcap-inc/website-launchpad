@@ -6,7 +6,7 @@
   },
   "schemaFeatures": [
     "Starter, Essential, Premium, Dedicated 요금제",
-    "BYOC(Bring Your Own Cloud) 배포 옵션, AWS에서 정식 출시(GA)",
+    "BYOC(Bring Your Own Cloud) 배포 옵션(프리뷰)",
     "내구성 높은 오브젝트 스토리지 기반의 자동 확장 컴퓨팅",
     "MySQL 및 PostgreSQL 호환",
     "전문 검색 및 벡터 검색",
@@ -81,7 +81,7 @@
       },
       "byoc": {
         "name": "Bring Your Own Cloud",
-        "badge": "AWS 정식 출시",
+        "badge": "프리뷰",
         "tagline": "데이터를 자체 클라우드에 보관하세요",
         "description": "데이터를 자체 클라우드 환경에 두면서 관리형 데이터베이스를 사용하려는 조직을 위한 옵션입니다. TiDB Cloud의 BYOC 배포 옵션을 사용하면 데이터를 직접 관리하고 애플리케이션의 데이터 액세스 방식을 제어할 수 있습니다.",
         "primaryCta": "영업팀 문의",
