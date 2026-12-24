@@ -1,9 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { ChevronRight, Globe, type LucideIcon } from 'lucide-react'
+import { ChevronRight, Globe } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { externalLinkProps, isExternalHref } from '@/lib/links'
 import { DEFAULT_LANGUAGE, SITE_LANGUAGES, type LanguageControl } from '@/lib/languages'
 import { localizeNav, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import {
@@ -41,85 +40,18 @@ import {
   SlidersTIcon,
 } from './header-icons'
 import { ArrowUpRightIcon, PrimaryButton } from './PrimaryButton'
+import {
+  useHeaderSite,
+  useSiteLinkProps,
+  type DropdownItem,
+  type DropdownSection,
+  type MenuCta,
+  type NavDropdown,
+  type ProductMenu,
+} from './header-site'
 
-interface DropdownItem {
-  label: string
-  href: string
-  icon?: LucideIcon | React.FC<IconProps> | string
-  description?: string
-  /** Custom badge label shown next to the item label, e.g. 'New'. */
-  badges?: string
-}
-
-interface DropdownSection {
-  title?: string
-  titleHref?: string
-  description?: string
-  items: DropdownItem[]
-}
-
-interface MenuCta {
-  label: string
-  href: string
-}
-
-/** One bordered product panel in the Product mega-menu's top row. */
-interface ProductPanel {
-  title: string
-  subtitle: string
-  description: string
-  cta: MenuCta
-  badge?: string
-  /** Spans two grid columns, gets the red accent rule and the deployment cards. */
-  wide?: boolean
-  cardsLabel?: string
-  cards?: DropdownItem[]
-}
-
-/** Full-width row under the panels, e.g. the Pricing banner. */
-interface ProductBanner {
-  icon: LucideIcon | React.FC<IconProps>
-  title: string
-  description: string
-  cta: MenuCta
-}
-
-/**
- * Desktop-only layout for the Product menu (panels + links column + banner).
- * Mobile keeps rendering the plain `sections` list below.
- */
-interface ProductMenu {
-  panels: ProductPanel[]
-  links: DropdownSection
-  banner: ProductBanner
-}
-
-interface NavDropdown {
-  label: string
-  translateX?: string
-  panelWidth?: string
-  featured?: {
-    description: string
-    cta: MenuCta
-  }
-  /** When set, both desktop and mobile render the panel layout instead of `sections`. */
-  product?: ProductMenu
-  sections?: DropdownSection[]
-}
-
-interface NavLink {
-  label: string
-  href: string
-  external?: boolean
-}
-
-type NavItem = NavDropdown | NavLink
-
-function isDropdown(item: NavItem): item is NavDropdown {
-  return !('href' in item)
-}
-
-const dropdowns: NavDropdown[] = [
+/** The www.pingcap.com menus. Another site passes its own via `HeaderSite.dropdowns`. */
+const WWW_DROPDOWNS: NavDropdown[] = [
   {
     label: 'AI',
     translateX: '-translate-x-[12%]',
@@ -366,14 +298,36 @@ const dropdowns: NavDropdown[] = [
   },
 ]
 
-const dropdownMap = new Map(dropdowns.map((item) => [item.label, item]))
+/** A section that is only a linked title and a description (e.g. Trust Hub). */
+function isFeatureSection(section: DropdownSection): boolean {
+  return !!section.titleHref && section.items.length === 0
+}
 
-const mobileNavItems: NavItem[] = [
-  ...dropdowns,
-  { label: 'Docs', href: 'https://docs.pingcap.com/', external: true },
-]
+/**
+ * Desktop columns: each section gets its own column, except that consecutive
+ * feature sections stack in one column (pingcap.co.jp's 会社概要 menu puts
+ * 規約類 and Trust Hub one above the other).
+ */
+function groupColumns(sections: DropdownSection[]): DropdownSection[][] {
+  const columns: DropdownSection[][] = []
+  for (const section of sections) {
+    const last = columns[columns.length - 1]
+    if (last && isFeatureSection(section) && isFeatureSection(last[last.length - 1])) {
+      last.push(section)
+    } else {
+      columns.push([section])
+    }
+  }
+  return columns
+}
+
+function useDropdown(label: string): NavDropdown | undefined {
+  const site = useHeaderSite()
+  return (site.dropdowns ?? WWW_DROPDOWNS).find((item) => item.label === label)
+}
 
 function MegaMenu({ item }: { item: NavDropdown }) {
+  const lp = useSiteLinkProps()
   const sections = item.sections ?? []
   const sectionCount = sections.length
   const hasFeatured = !!item.featured
@@ -410,7 +364,7 @@ function MegaMenu({ item }: { item: NavDropdown }) {
               <a
                 href={item.featured.cta.href}
                 className="group/cta inline-flex items-center gap-2 text-body-md text-text-inverse font-medium"
-                {...externalLinkProps(item.featured.cta.href)}
+                {...lp(item.featured.cta.href)}
               >
                 {item.featured.cta.label}
                 <span aria-hidden="true" className="inline-flex items-center">
@@ -422,55 +376,59 @@ function MegaMenu({ item }: { item: NavDropdown }) {
           )}
 
           <div className="flex space-x-12">
-            {sections.map((section, i) => (
+            {groupColumns(sections).map((column, i) => (
               <div
-                key={section.title ?? i}
+                key={column[0].title ?? i}
                 className={cn(
-                  'space-y-4',
+                  'space-y-8',
                   i !== 0 && 'pl-12 border-l border-carbon-800',
-                  section.titleHref && 'min-w-[388px]'
+                  column[0].titleHref && 'min-w-[388px]'
                 )}
               >
-                {section.title &&
-                  (section.titleHref ? (
-                    <a
-                      href={section.titleHref}
-                      className="group/col inline-flex items-center gap-2 text-base text-text-inverse font-medium"
-                      {...externalLinkProps(section.titleHref)}
-                    >
-                      {section.title}
-                      <span aria-hidden="true" className="inline-flex items-center">
-                        <span className="block h-px bg-current w-3 transition-[width] duration-200 group-hover/col:w-5" />
-                        <span className="inline-block w-2 h-2 border-r border-t border-current rotate-45 -ml-2" />
-                      </span>
-                    </a>
-                  ) : (
-                    <p className="text-base text-text-inverse font-medium whitespace-nowrap">
-                      {section.title}
-                    </p>
-                  ))}
-                {section.description && section.items.length === 0 && (
-                  <p className="text-base text-carbon-400 leading-relaxed font-light">
-                    {section.description}
-                  </p>
-                )}
-                {section.items.map((sub) => (
-                  <a
-                    key={sub.label}
-                    href={sub.href}
-                    className="flex items-center gap-3 text-carbon-400 hover:text-carbon-800 group/item font-medium"
-                    {...externalLinkProps(sub.href)}
-                  >
-                    {sub.icon && <sub.icon size={18} className="shrink-0" />}
-                    <span>
-                      <span className="block text-body-md whitespace-nowrap">{sub.label}</span>
-                      {sub.description && (
-                        <span className="block text-[11px] text-text-inverse/40 mt-0.5 leading-snug whitespace-normal">
-                          {sub.description}
+                {column.map((section, j) => (
+                  <div key={section.title ?? j} className="space-y-4">
+                    {section.title &&
+                      (section.titleHref ? (
+                        <a
+                          href={section.titleHref}
+                          className="group/col inline-flex items-center gap-2 text-base text-text-inverse font-medium"
+                          {...lp(section.titleHref)}
+                        >
+                          {section.title}
+                          <span aria-hidden="true" className="inline-flex items-center">
+                            <span className="block h-px bg-current w-3 transition-[width] duration-200 group-hover/col:w-5" />
+                            <span className="inline-block w-2 h-2 border-r border-t border-current rotate-45 -ml-2" />
+                          </span>
+                        </a>
+                      ) : (
+                        <p className="text-base text-text-inverse font-medium whitespace-nowrap">
+                          {section.title}
+                        </p>
+                      ))}
+                    {section.description && section.items.length === 0 && (
+                      <p className="text-base text-carbon-400 leading-relaxed font-light">
+                        {section.description}
+                      </p>
+                    )}
+                    {section.items.map((sub) => (
+                      <a
+                        key={sub.label}
+                        href={sub.href}
+                        className="flex items-center gap-3 text-carbon-400 hover:text-carbon-800 group/item font-medium"
+                        {...lp(sub.href)}
+                      >
+                        {sub.icon && <sub.icon size={18} className="shrink-0" />}
+                        <span>
+                          <span className="block text-body-md whitespace-nowrap">{sub.label}</span>
+                          {sub.description && (
+                            <span className="block text-[11px] text-text-inverse/40 mt-0.5 leading-snug whitespace-normal">
+                              {sub.description}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                  </a>
+                      </a>
+                    ))}
+                  </div>
                 ))}
               </div>
             ))}
@@ -490,6 +448,7 @@ function MobileAccordionItem({
   isOpen: boolean
   onToggle: () => void
 }) {
+  const lp = useSiteLinkProps()
   return (
     <li className="py-1">
       <button
@@ -529,7 +488,7 @@ function MobileAccordionItem({
                 <a
                   href={item.featured.cta.href}
                   className="inline-flex items-center gap-1 text-base font-medium text-text-inverse"
-                  {...externalLinkProps(item.featured.cta.href)}
+                  {...lp(item.featured.cta.href)}
                 >
                   {item.featured.cta.label} →
                 </a>
@@ -543,7 +502,7 @@ function MobileAccordionItem({
                     <a
                       href={section.titleHref}
                       className="block text-base font-medium text-text-inverse"
-                      {...externalLinkProps(section.titleHref)}
+                      {...lp(section.titleHref)}
                     >
                       {section.title} →
                     </a>
@@ -562,7 +521,7 @@ function MobileAccordionItem({
                         key={sub.label}
                         href={sub.href}
                         className="flex items-center gap-2 text-base text-carbon-400 font-medium"
-                        {...externalLinkProps(sub.href)}
+                        {...lp(sub.href)}
                       >
                         {sub.icon && typeof sub.icon !== 'string' && (
                           <sub.icon size={14} className="shrink-0" />
@@ -589,6 +548,7 @@ function MobileAccordionItem({
 // The "AI" menu uses a dedicated single-column layout (large icon + title +
 // description per row), distinct from the generic columns MegaMenu.
 function AiMegaMenu({ item }: { item: NavDropdown }) {
+  const lp = useSiteLinkProps()
   const translateX = '-translate-x-1/2'
   const section = item.sections?.[0]
   if (!section) return null
@@ -607,7 +567,7 @@ function AiMegaMenu({ item }: { item: NavDropdown }) {
               key={sub.label}
               href={sub.href}
               className="group/item flex items-start gap-3 py-3"
-              {...externalLinkProps(sub.href)}
+              {...lp(sub.href)}
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center">
                 {typeof sub.icon === 'string' && (
@@ -640,6 +600,7 @@ function AiMegaMenu({ item }: { item: NavDropdown }) {
 // Shared CTA treatments for the Product menu: a bordered button (panel + banner)
 // and the inline text link used inside the narrow panels.
 function ProductCtaButton({ cta, className }: { cta: MenuCta; className?: string }) {
+  const lp = useSiteLinkProps()
   return (
     <a
       href={cta.href}
@@ -651,7 +612,7 @@ function ProductCtaButton({ cta, className }: { cta: MenuCta; className?: string
         'transition-colors duration-200 hover:border-white hover:bg-white/[0.16]',
         className
       )}
-      {...externalLinkProps(cta.href)}
+      {...lp(cta.href)}
     >
       {cta.label}
       <ArrowUpRightIcon className="shrink-0" />
@@ -660,11 +621,12 @@ function ProductCtaButton({ cta, className }: { cta: MenuCta; className?: string
 }
 
 function ProductCtaLink({ cta }: { cta: MenuCta }) {
+  const lp = useSiteLinkProps()
   return (
     <a
       href={cta.href}
       className="group/cta mt-auto inline-flex items-center gap-2 text-body-md font-medium text-text-inverse"
-      {...externalLinkProps(cta.href)}
+      {...lp(cta.href)}
     >
       {cta.label}
       <span aria-hidden="true" className="inline-flex items-center">
@@ -676,11 +638,12 @@ function ProductCtaLink({ cta }: { cta: MenuCta }) {
 }
 
 function ProductPanelCard({ card }: { card: DropdownItem }) {
+  const lp = useSiteLinkProps()
   return (
     <a
       href={card.href}
       className="flex flex-col gap-1.5 border border-carbon-800/70 p-4 transition-colors duration-200 hover:border-white/50 hover:bg-white/[0.16]"
-      {...externalLinkProps(card.href)}
+      {...lp(card.href)}
     >
       <span className="flex items-center gap-2.5 text-body-md font-medium leading-snug text-text-inverse">
         {card.icon && typeof card.icon !== 'string' && <card.icon size={18} className="shrink-0" />}
@@ -704,6 +667,7 @@ function ProductPanelCard({ card }: { card: DropdownItem }) {
  * (1024+) is the four-column row, and 1280+ restores the full spacing.
  */
 function ProductPanels({ product }: { product: ProductMenu }) {
+  const lp = useSiteLinkProps()
   return (
     <div className="flex flex-col gap-4 px-0 pb-6 pt-0 lg:p-5">
       <div className="contents sm:grid sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -782,7 +746,7 @@ function ProductPanels({ product }: { product: ProductMenu }) {
               key={link.label}
               href={link.href}
               className="flex items-center text-body-md font-light leading-snug text-text-secondary transition-colors duration-200 hover:text-text-inverse"
-              {...externalLinkProps(link.href)}
+              {...lp(link.href)}
             >
               {link.icon && typeof link.icon !== 'string' && (
                 <link.icon size={18} className="mr-3 shrink-0" />
@@ -834,10 +798,10 @@ function ProductMegaMenu({ item }: { item: NavDropdown }) {
 }
 
 export function HeaderMegaMenu({ label, locale = 'en' }: { label: string; locale?: NavLocale }) {
-  // Looked up by the English label; only what is shown is translated.
-  const english = dropdownMap.get(label)
-  if (!english) return null
-  const item = localizeNav(locale, english)
+  // Looked up by the untranslated label; only what is shown is translated.
+  const dropdown = useDropdown(label)
+  if (!dropdown) return null
+  const item = localizeNav(locale, dropdown)
   if (label === 'AI') return <AiMegaMenu item={item} />
   if (item.product) return <ProductMegaMenu item={item} />
   return <MegaMenu item={item} />
@@ -854,9 +818,12 @@ export function HeaderMobileMenu({
   onToggleAccordion: (label: string) => void
   language?: LanguageControl
 }) {
+  const site = useHeaderSite()
+  const lp = useSiteLinkProps()
   const currentLanguage = language?.current ?? DEFAULT_LANGUAGE
   const locale: NavLocale = currentLanguage === 'ko' ? 'ko' : 'en'
-  const navItems = localizeNav(locale, mobileNavItems)
+  const navItems = localizeNav(locale, site.navItems)
+  const dropdowns = localizeNav(locale, site.dropdowns ?? WWW_DROPDOWNS)
 
   return (
     <div
@@ -868,83 +835,91 @@ export function HeaderMobileMenu({
       <div className="bg-bg-primary h-[calc(100vh-62px)] overflow-y-auto">
         <div className="max-w-container mx-auto px-4 md:px-8">
           <ul className="py-2 divide-y divide-carbon-800">
-            {navItems.map((item) =>
-              isDropdown(item) ? (
+            {navItems.map((nav) => {
+              const item =
+                nav.kind === 'dropdown' ? dropdowns.find((d) => d.label === nav.label) : undefined
+              return item ? (
                 <MobileAccordionItem
                   key={item.label}
                   item={item}
                   isOpen={openAccordion === item.label}
                   onToggle={() => onToggleAccordion(item.label)}
                 />
-              ) : (
-                <li key={item.label} className="py-1">
+              ) : nav.kind === 'link' ? (
+                <li key={nav.label} className="py-1">
                   <a
-                    href={item.href}
-                    {...(item.external || isExternalHref(item.href)
+                    href={nav.href}
+                    {...(nav.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
+                      : lp(nav.href))}
                     className="flex items-center py-3 text-base font-medium text-text-inverse"
                   >
-                    {item.label}
+                    {nav.label}
                   </a>
                 </li>
-              )
-            )}
+              ) : null
+            })}
             <li className="py-1">
               <a
-                href="https://tidbcloud.com/signin"
+                href={site.signIn.href}
                 className="flex items-center py-3 text-base font-medium text-text-inverse"
-                {...externalLinkProps('https://tidbcloud.com/signin')}
+                {...lp(site.signIn.href)}
               >
-                {navText(locale, 'Sign In')}
+                {navText(locale, site.signIn.label)}
               </a>
             </li>
           </ul>
-          {/* Same languages as the desktop selector. The links wrap beside the
+          {site.showLanguageSwitcher && (
+            <>
+              {/* Same languages as the desktop selector. The links wrap beside the
             globe rather than under it, and are padded to a comfortable tap
             height. */}
-          <nav
-            aria-label={navText(locale, 'Language')}
-            className="flex items-start gap-3 border-t border-carbon-800 pt-3 pb-4"
-          >
-            {/* Lined up with the first row of languages, not the whole block. */}
-            <Globe
-              size={20}
-              strokeWidth={1.25}
-              className="mt-[10px] shrink-0 text-text-inverse"
-              aria-hidden="true"
-            />
-            <div className="flex flex-wrap gap-x-5">
-              {SITE_LANGUAGES.map((item) => {
-                const isCurrent = item.code === currentLanguage
-                return (
-                  <a
-                    key={item.code}
-                    href={item.href}
-                    lang={item.code}
-                    hrefLang={item.code}
-                    aria-current={isCurrent ? 'true' : undefined}
-                    {...externalLinkProps(item.href)}
-                    onClick={(event) => {
-                      if (language?.onSelect?.(item.code)) event.preventDefault()
-                    }}
-                    className={cn(
-                      'py-2 text-base transition-colors duration-150',
-                      isCurrent ? 'font-semibold text-text-inverse' : 'font-normal text-carbon-400'
-                    )}
-                  >
-                    {item.label}
-                  </a>
-                )
-              })}
-            </div>
-          </nav>
+              <nav
+                aria-label={navText(locale, 'Language')}
+                className="flex items-start gap-3 border-t border-carbon-800 pt-3 pb-4"
+              >
+                {/* Lined up with the first row of languages, not the whole block. */}
+                <Globe
+                  size={20}
+                  strokeWidth={1.25}
+                  className="mt-[10px] shrink-0 text-text-inverse"
+                  aria-hidden="true"
+                />
+                <div className="flex flex-wrap gap-x-5">
+                  {SITE_LANGUAGES.map((item) => {
+                    const isCurrent = item.code === currentLanguage
+                    return (
+                      <a
+                        key={item.code}
+                        href={item.href}
+                        lang={item.code}
+                        hrefLang={item.code}
+                        aria-current={isCurrent ? 'true' : undefined}
+                        {...lp(item.href)}
+                        onClick={(event) => {
+                          if (language?.onSelect?.(item.code)) event.preventDefault()
+                        }}
+                        className={cn(
+                          'py-2 text-base transition-colors duration-150',
+                          isCurrent
+                            ? 'font-semibold text-text-inverse'
+                            : 'font-normal text-carbon-400'
+                        )}
+                      >
+                        {item.label}
+                      </a>
+                    )
+                  })}
+                </div>
+              </nav>
+            </>
+          )}
           <div className="py-4 flex justify-center">
             <PrimaryButton
-              href="https://tidbcloud.com/free-trial/"
+              href={site.startFree.href}
               className="w-full max-w-[230px] justify-center"
             >
-              {navText(locale, 'Start for Free')}
+              {navText(locale, site.startFree.label)}
             </PrimaryButton>
           </div>
         </div>

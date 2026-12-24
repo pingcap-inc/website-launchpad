@@ -1,0 +1,64 @@
+{
+  "subnav": {
+    "ariaLabel": "Developer Hub navigation",
+    "items": [
+      {
+        "page": "",
+        "label": "Home"
+      },
+      {
+        "page": "get-started",
+        "label": "Get Started"
+      },
+      {
+        "page": "build-data-apps",
+        "label": "Build Data Applications"
+      },
+      {
+        "page": "build-ai-apps",
+        "label": "Build AI Applications"
+      },
+      {
+        "page": "migration-center",
+        "label": "Migration Center"
+      },
+      {
+        "page": "learn",
+        "label": "Learn"
+      }
+    ]
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "hub": "Developer Hub"
+  },
+  "resourceCard": {
+    "defaultTag": "Hands-on Lab"
+  },
+  "frameworkSelector": {
+    "connectWith": "Connect to TiDB with",
+    "labTag": "Hands-on Lab",
+    "labs": [
+      {
+        "title": "Introduction to TiDB Cloud Starter",
+        "href": "https://labs.tidb.io/labs/demo_203"
+      },
+      {
+        "title": "Working with TiDB Cloud Using JDBC",
+        "href": "https://labs.tidb.io/labs/demo_701"
+      },
+      {
+        "title": "Working with TiDB Cloud Using mysql-connector-python",
+        "href": "https://labs.tidb.io/labs/demo_405"
+      }
+    ],
+    "frameworkHrefs": {
+      "jdbc": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-jdbc/",
+      "hibernate": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-hibernate/",
+      "MyBatis": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-mybatis/",
+      "Spring-Boot": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-spring-boot/",
+      "go": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-golang-sql-driver/",
+      "python": "https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-python-mysql-connector/#connect-to-tidb-with-mysql-connectorpython"
+    }
+  }
+}

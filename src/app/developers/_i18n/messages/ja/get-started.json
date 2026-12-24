@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "TiDB をはじめよう | TiDB Developer Hub",
+    "description": "TiDB を使い始めるために必要なすべてがここに。基礎とアーキテクチャを理解し、最初のクラスターを起動しましょう。",
+    "schemaDescription": "TiDB を使い始めるために必要なすべて。",
+    "breadcrumb": "はじめに"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "TiDB をはじめよう",
+    "subheadline": "TiDB は初めてですか？まずは無料のクラスターを起動し、作りたいものに合わせてパスを選びましょう。",
+    "imageAlt": "はじめにバナー"
+  },
+  "why": {
+    "title": "開発者が TiDB を選ぶ理由",
+    "items": [
+      {
+        "title": "シームレスなスケーラビリティ",
+        "description": "手動シャーディングなしで、読み取りと書き込みを水平にスケールできます。"
+      },
+      {
+        "title": "MySQL 互換",
+        "description": "使い慣れた SQL、ドライバー、ツールをそのまま使いながら、分散データベースのスケールを得られます。"
+      },
+      {
+        "title": "AI とベクトルに対応",
+        "description": "組み込みのベクトル検索で、RAG や AI エージェントを支えます。"
+      },
+      {
+        "title": "強い一貫性と高可用性",
+        "description": "Raft をベースに構築され、高い耐障害性と予測可能な動作を実現します。"
+      },
+      {
+        "title": "シンプルなアーキテクチャ",
+        "description": "分断されたスタックを、トランザクション・分析・AI ワークロードを扱う単一のシステムに置き換えます。"
+      },
+      {
+        "title": "開発者に優しいエコシステム",
+        "description": "既存の ORM、BI ツール、AI フレームワークとそのまま連携できます。"
+      }
+    ]
+  },
+  "quickStarts": {
+    "title": "注目の\nクイックスタート",
+    "items": [
+      {
+        "tag": "ドキュメント",
+        "title": "TiDB Cloud Starter クラスターを作成する",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-build-cluster-in-cloud/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "Go-MySQL-Driver で TiDB に接続する",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-sample-application-golang-sql-driver/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "Python（Django）で TiDB に接続する",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-sample-application-python-django/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "Node.js（mysql2）で TiDB に接続する",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-sample-application-nodejs-mysql2/"
+      }
+    ]
+  },
+  "basics": {
+    "title": "基礎を理解する",
+    "items": [
+      {
+        "tag": "ブログ（英語）",
+        "title": "TiDB と他のデータベースとの比較",
+        "href": "https://www.pingcap.com/article/choosing-the-best-open-source-database-tidb-vs-mysql-postgresql-mongodb/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "TiDB の内部の仕組み",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/tidb-architecture"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "トランザクション＋分析ワークロード（HTAP）",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/explore-htap/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "ベクトル検索",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/vector-search-overview"
+      },
+      {
+        "tag": "インフォグラフィック（英語）",
+        "title": "MySQL の限界を迎えたチームのサイン",
+        "href": "https://static.pingcap.com/files/2025/03/18161435/Infographic-6-Signs-Youve-Outgrown-Traditional-MySQL.pdf"
+      }
+    ]
+  },
+  "nextSteps": {
+    "title": "次のステップを選ぶ",
+    "items": [
+      {
+        "title": "データアプリケーションを構築する",
+        "description": "スキーマを設計し、アプリを接続して、スケーラブルなトランザクション処理と分析クエリを実行します。",
+        "cta": { "text": "データアプリケーションの構築", "href": "/developers/build-data-apps/" }
+      },
+      {
+        "title": "AI アプリケーションを構築する",
+        "description": "埋め込みを保存し、ベクトル検索を実行して、RAG やエージェント型 AI システムを構築します。",
+        "cta": { "text": "AI アプリケーションの構築", "href": "/developers/build-ai-apps/" }
+      },
+      {
+        "title": "TiDB へ移行する",
+        "description": "互換性を評価し、移行を計画して、データを安全に移します。",
+        "cta": { "text": "移行センター", "href": "/developers/migration-center/" }
+      },
+      {
+        "title": "TiDB Cloud を無料で試す",
+        "description": "マネージドな TiDB クラスターを数分で起動できます。",
+        "cta": { "text": "無料トライアルを開始", "href": "https://pingcap.co.jp/tidb/cloud/" }
+      }
+    ]
+  }
+}

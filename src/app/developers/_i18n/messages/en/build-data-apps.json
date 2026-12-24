@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "Build Data Applications with TiDB | TiDB Developer Hub",
+    "description": "Hands-on examples, frameworks, and best practices for building real-world data applications with TiDB.",
+    "breadcrumb": "Build Data Applications"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Build Data-Intensive Apps with No Scale Limits",
+    "subheadline": "Connection guides by language and ORM, schema patterns, and demo apps you can run locally or fork on GitHub.",
+    "imageAlt": "Build Data Applications Banner"
+  },
+  "howTo": {
+    "title": "How-To\nGuides",
+    "items": [
+      {
+        "title": "How do I migrate from MySQL to TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-data-migration"
+      },
+      {
+        "title": "How do I design a schema for TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-schema-design-overview"
+      },
+      {
+        "title": "How do I connect TiDB to my existing app?",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-overview"
+      },
+      {
+        "title": "How do I choose a driver or ORM?",
+        "href": "https://docs.pingcap.com/tidb/stable/dev-guide-choose-driver-or-orm"
+      },
+      {
+        "title": "How do I run analytics on live transactional data?",
+        "href": "https://docs.pingcap.com/tidb/stable/quick-start-with-htap"
+      },
+      {
+        "title": "How do I apply index best practices in TiDB?",
+        "href": "https://docs.pingcap.com/tidb/stable/dev-guide-index-best-practice"
+      }
+    ]
+  },
+  "demos": {
+    "title": "Start with a Working Example",
+    "tag": "Demo",
+    "items": [
+      {
+        "title": "E-commerce",
+        "href": "https://github.com/Mini256/tidb-snowflake-e-commerce-demo"
+      },
+      {
+        "title": "Insights into Automotive Sales",
+        "href": "https://car-sales-insight.vercel.app/"
+      }
+    ]
+  },
+  "localOrCloud": {
+    "title": "Try It Locally or in the Cloud",
+    "items": [
+      {
+        "tag": "Blog",
+        "title": "Kickstart Your Distributed SQL Journey (TiUP Playground)",
+        "href": "https://www.pingcap.com/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Quick Start with TiDB",
+        "href": "https://docs.pingcap.com/tidb/stable/quick-start-with-tidb"
+      }
+    ],
+    "trial": {
+      "tag": "Free Trial",
+      "title": "TiDB Cloud Free Trial",
+      "description": "Spin up a fully managed TiDB cluster in minutes. No credit card required.",
+      "cta": "Start for Free ↗",
+      "href": "https://tidbcloud.com/free-trial/"
+    }
+  },
+  "frameworks": {
+    "title": "Connect Your Application Framework"
+  },
+  "goDeeper": {
+    "title": "Go Deeper",
+    "columns": [
+      {
+        "title": "Schema Design",
+        "items": [
+          {
+            "tag": "Docs",
+            "title": "Schema Design Overview",
+            "href": "https://docs.pingcap.com/tidb/stable/dev-guide-schema-design-overview"
+          },
+          {
+            "tag": "Blog",
+            "title": "Schema Management",
+            "href": "https://www.pingcap.com/article/mastering-schema-management-in-tidb-for-scalable-databases/"
+          },
+          {
+            "tag": "Docs",
+            "title": "Create and Manage Database",
+            "href": "https://docs.pingcap.com/tidb/stable/dev-guide-create-database/"
+          },
+          {
+            "tag": "Docs",
+            "title": "Create and Manage Table",
+            "href": "https://docs.pingcap.com/tidb/stable/dev-guide-create-table"
+          }
+        ]
+      },
+      {
+        "title": "SQL Reference",
+        "items": [
+          {
+            "tag": "Docs",
+            "title": "Explore SQL with TiDB (Entry-Level Reference)",
+            "href": "https://docs.pingcap.com/tidb/stable/basic-sql-operations/"
+          },
+          {
+            "tag": "Docs",
+            "title": "Full SQL Reference (Language, Statements, Functions)",
+            "href": "https://docs.pingcap.com/tidbcloud/sql-statement-overview/"
+          }
+        ]
+      },
+      {
+        "title": "Indexing Best Practices",
+        "items": [
+          {
+            "tag": "Docs",
+            "title": "Index Best Practices Guide",
+            "href": "https://docs.pingcap.com/tidb/stable/dev-guide-index-best-practice/"
+          },
+          {
+            "tag": "Docs",
+            "title": "Secondary Index Creation (Supporting)",
+            "href": "https://docs.pingcap.com/tidb/stable/dev-guide-create-secondary-indexes/"
+          }
+        ]
+      }
+    ]
+  }
+}

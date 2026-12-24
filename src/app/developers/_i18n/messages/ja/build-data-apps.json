@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "TiDB でデータアプリケーションを構築 | TiDB Developer Hub",
+    "description": "TiDB で実践的なデータアプリケーションを構築するためのハンズオン例、フレームワーク、ベストプラクティスを紹介します。",
+    "breadcrumb": "データアプリケーションの構築"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "スケールの限界なくデータ集約型アプリを構築",
+    "subheadline": "言語・ORM 別の接続ガイド、スキーマ設計のパターン、ローカルで実行したり GitHub でフォークしたりできるデモアプリをまとめています。",
+    "imageAlt": "データアプリケーション構築のバナー"
+  },
+  "howTo": {
+    "title": "ハウツー\nガイド",
+    "items": [
+      {
+        "title": "MySQL から TiDB へ移行するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration"
+      },
+      {
+        "title": "TiDB のスキーマを設計するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-schema-design-overview"
+      },
+      {
+        "title": "既存のアプリを TiDB に接続するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-overview"
+      },
+      {
+        "title": "ドライバーや ORM はどう選べばよいですか？",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-choose-driver-or-orm"
+      },
+      {
+        "title": "稼働中のトランザクションデータで分析を実行するには？",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/quick-start-with-htap"
+      },
+      {
+        "title": "TiDB でインデックスのベストプラクティスを適用するには？",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-index-best-practice"
+      }
+    ]
+  },
+  "demos": {
+    "title": "動作するサンプルから始める",
+    "tag": "デモ",
+    "items": [
+      {
+        "title": "E コマース",
+        "href": "https://github.com/Mini256/tidb-snowflake-e-commerce-demo"
+      },
+      {
+        "title": "自動車販売データの分析",
+        "href": "https://car-sales-insight.vercel.app/"
+      }
+    ]
+  },
+  "localOrCloud": {
+    "title": "ローカルでもクラウドでも試せる",
+    "items": [
+      {
+        "tag": "ブログ（英語）",
+        "title": "分散 SQL をはじめよう（TiUP Playground）",
+        "href": "https://www.pingcap.com/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "TiDB クイックスタート",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/quick-start-with-tidb"
+      }
+    ],
+    "trial": {
+      "tag": "無料トライアル",
+      "title": "TiDB Cloud 無料トライアル",
+      "description": "フルマネージドの TiDB クラスターを数分で起動できます。クレジットカードは不要です。",
+      "cta": "無料で始める ↗",
+      "href": "https://tidbcloud.com/free-trial/"
+    }
+  },
+  "frameworks": {
+    "title": "アプリケーションフレームワークを接続"
+  },
+  "goDeeper": {
+    "title": "さらに詳しく",
+    "columns": [
+      {
+        "title": "スキーマ設計",
+        "items": [
+          {
+            "tag": "ドキュメント",
+            "title": "スキーマ設計の概要",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-schema-design-overview"
+          },
+          {
+            "tag": "記事（英語）",
+            "title": "スキーマ管理",
+            "href": "https://www.pingcap.com/article/mastering-schema-management-in-tidb-for-scalable-databases/"
+          },
+          {
+            "tag": "ドキュメント",
+            "title": "データベースの作成と管理",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-create-database/"
+          },
+          {
+            "tag": "ドキュメント",
+            "title": "テーブルの作成と管理",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-create-table"
+          }
+        ]
+      },
+      {
+        "title": "SQL リファレンス",
+        "items": [
+          {
+            "tag": "ドキュメント",
+            "title": "TiDB で SQL を試す（入門リファレンス）",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/basic-sql-operations/"
+          },
+          {
+            "tag": "ドキュメント",
+            "title": "SQL リファレンス全体（言語・ステートメント・関数）",
+            "href": "https://docs.pingcap.com/ja/tidbcloud/sql-statement-overview/"
+          }
+        ]
+      },
+      {
+        "title": "インデックスのベストプラクティス",
+        "items": [
+          {
+            "tag": "ドキュメント",
+            "title": "インデックスのベストプラクティスガイド",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-index-best-practice/"
+          },
+          {
+            "tag": "ドキュメント",
+            "title": "セカンダリインデックスの作成（補足）",
+            "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-create-secondary-indexes/"
+          }
+        ]
+      }
+    ]
+  }
+}

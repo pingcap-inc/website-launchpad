@@ -68,6 +68,13 @@ export interface BuildPageSchemaOptions {
    * unaffected.
    */
   aboutId?: string
+  /**
+   * Origin the page (and its breadcrumbs) is served from. Defaults to
+   * www.pingcap.com; the Japanese Developer Hub passes https://pingcap.co.jp.
+   */
+  siteUrl?: string
+  /** BCP 47 language of the page, e.g. 'ja'. Omitted from the payload when unset. */
+  inLanguage?: string
 }
 
 // ─── Main builder ─────────────────────────────────────────────────────────────
@@ -83,8 +90,10 @@ export function buildPageSchema({
   dateModified,
   image,
   aboutId,
+  siteUrl = SITE_URL,
+  inLanguage,
 }: BuildPageSchemaOptions): Record<string, unknown> {
-  const pageUrl = `${SITE_URL}${path}`
+  const pageUrl = `${siteUrl}${path}`
   const pageId = `${pageUrl}#webpage`
   const breadcrumbId = `${pageUrl}#breadcrumb`
 
@@ -126,6 +135,7 @@ export function buildPageSchema({
       description,
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': aboutId ?? ORG_ID },
+      ...(inLanguage && { inLanguage }),
       ...(image && { image: { '@type': 'ImageObject', url: image } }),
       ...(datePublished && { datePublished }),
       ...(dateModified && { dateModified }),
@@ -145,7 +155,7 @@ export function buildPageSchema({
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: `${SITE_URL}${crumb.path}`,
+        item: `${siteUrl}${crumb.path}`,
       })),
     })
   }
