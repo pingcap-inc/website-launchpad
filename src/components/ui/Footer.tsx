@@ -64,7 +64,7 @@ const footerNav = [
 
 // ─── Social icons (exact SVG sprites from pingcap.com, viewBox 0 0 25 25) ──────
 
-const socialLinks: { label: string; href: string; svgContent: string }[] = [
+export const socialLinks: { label: string; href: string; svgContent: string }[] = [
   {
     label: 'GitHub',
     href: 'https://github.com/pingcap',

@@ -302,10 +302,6 @@
       }
     ]
   },
-  "english": {
-    "label": "English",
-    "ariaLabel": "English version of this page"
-  },
   "footer": {
     "columns": [
       {
@@ -347,6 +343,10 @@
           {
             "label": "TiSpark",
             "href": "https://github.com/pingcap/tispark"
+          },
+          {
+            "label": "OSS Insight",
+            "href": "https://ossinsight.io/"
           }
         ]
       },
@@ -424,12 +424,62 @@
     "copyright": "© 2026 PingCAP株式会社 - All rights reserved.",
     "bottomLinks": [
       {
-        "label": "プライバシーポリシー",
+        "label": "Privacy Policy",
         "href": "https://pingcap.co.jp/privacy-policy/"
       },
       {
         "label": "Legal",
         "href": "https://pingcap.co.jp/legal/"
+      }
+    ],
+    "newsletter": {
+      "title": "TiDBの最新情報",
+      "formId": "2857677f-c4bf-4907-9e87-3f40c09b9bb2",
+      "loadError": "フォームを読み込めませんでした。ページを再読み込みしてください。",
+      "consent": {
+        "before": "PingCAPの",
+        "link": {
+          "label": "プライバシーポリシー",
+          "href": "https://pingcap.co.jp/privacy-policy/"
+        },
+        "after": "に同意し、製品、サービス、イベント等に関する連絡を受け取ることを希望します。"
+      }
+    },
+    "social": [
+      {
+        "icon": "GitHub",
+        "label": "GitHub",
+        "href": "https://github.com/pingcap"
+      },
+      {
+        "icon": "Twitter",
+        "label": "X",
+        "href": "https://x.com/pingcap_japan"
+      },
+      {
+        "icon": "LinkedIn",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/pingcap-japan/"
+      },
+      {
+        "icon": "Facebook",
+        "label": "Facebook",
+        "href": "https://www.facebook.com/PingCAPJapan"
+      },
+      {
+        "icon": "Slack",
+        "label": "Slack",
+        "href": "https://slack.tidb.io/invite?team=tidb-community&channel=everyone&ref=pingcap"
+      },
+      {
+        "icon": "Discord",
+        "label": "Discord",
+        "href": "https://discord.gg/MtZzCBfDet"
+      },
+      {
+        "icon": "YouTube",
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@pingcapjapan"
       }
     ]
   }

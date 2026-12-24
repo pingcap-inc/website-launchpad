@@ -3,6 +3,7 @@ import {
   DEFAULT_LANGUAGE,
   SITE_LANGUAGES,
   findLanguage,
+  type SiteLanguage,
   type SiteLanguageCode,
 } from '@/lib/languages'
 import { externalLinkProps } from '@/lib/links'
@@ -15,7 +16,12 @@ import { cn } from '@/lib/utils'
  */
 export function LanguageSwitcher({
   current: code = DEFAULT_LANGUAGE,
-}: { current?: SiteLanguageCode } = {}) {
+  languages = SITE_LANGUAGES,
+}: {
+  current?: SiteLanguageCode
+  /** Languages in the list. Default: all of the site's languages. */
+  languages?: SiteLanguage[]
+} = {}) {
   const current = findLanguage(code)
 
   return (
@@ -36,7 +42,7 @@ export function LanguageSwitcher({
 
       <div className="absolute top-full left-0 pt-2 min-w-[120px] z-10 opacity-0 invisible translate-y-1 pointer-events-none transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto">
         <div className="bg-[#0a0a0a] border border-carbon-800">
-          {SITE_LANGUAGES.map((item) => {
+          {languages.map((item) => {
             const isCurrent = item.code === current.code
             return (
               <a
