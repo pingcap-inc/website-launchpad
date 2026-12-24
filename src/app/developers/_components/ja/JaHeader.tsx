@@ -58,6 +58,12 @@ const dropdowns: NavDropdown[] = header.dropdowns.map((dropdown) => {
   }
 })
 
+// Line heights on pingcap.co.jp, which are looser than this site's scale.
+const PRODUCT_LEADING = [
+  '[&_.product-panel-title]:leading-[1.2] [&_.leading-snug]:leading-[1.4]',
+  '[&_.leading-relaxed]:leading-[1.6] [&_.leading-normal]:leading-[1.5]',
+].join(' ')
+
 /**
  * The pingcap.co.jp header, rendered by the site's shared `<Header>` with that
  * site's menu (order, groups, labels, icons and links mirror pingcap.co.jp).
@@ -71,12 +77,35 @@ export const JA_HEADER_SITE: HeaderSite = {
   // pingcap.co.jp has no announcement bar and no language selector in its header.
   showHelloBar: false,
   showLanguageSwitcher: false,
+  // Nor a Sign In row in its mobile menu.
+  showMobileSignIn: false,
   signIn: header.signIn,
   startFree: header.startFree,
   labels: header.labels,
-  // Japanese labels are wider than the English ones; step the size down so the
-  // row still fits at 1024px.
-  navClassName: 'max-[1149px]:text-[15px]',
+  lang: 'ja',
+  // pingcap.co.jp leaves font smoothing at the browser default, so its menu text
+  // looks slightly bolder on macOS than this site's `antialiased` text.
+  headerClassName: 'subpixel-antialiased',
+  // Sizes, spacing and the dark grey dropdowns below match pingcap.co.jp, which
+  // sets its menu slightly differently from www.pingcap.com.
+  // The negative margin cancels the first and last items' own padding.
+  navClassName: 'text-[15px] leading-6 font-normal lg:-mx-3',
+  signInClassName: 'pl-0 pr-2 text-[15px] font-normal',
+  startFreeClassName: 'px-3.5 [&_span]:text-[15px]',
+  dropdownClassName: [
+    '[background-image:linear-gradient(rgb(255_255_255/0.055),rgb(255_255_255/0.055))]',
+    PRODUCT_LEADING,
+  ].join(' '),
+  columnsClassName: [
+    'min-w-0 [&_.text-body-md]:leading-6 [&_p.font-medium]:font-normal',
+    '[&_.header-link-column]:min-w-[360px] [&_.header-link-column]:w-[360px]',
+    '[&_.header-link-column_p.font-light]:text-[15px] [&_.header-link-column_p.font-light]:leading-[26px]',
+  ].join(' '),
+  // Taller rows, all the same text size.
+  mobileClassName: [
+    PRODUCT_LEADING,
+    '[&>li]:py-[11px] [&>li>a]:text-lg [&_a.font-medium.text-carbon-400]:font-light',
+  ].join(' '),
 }
 
 export function JaHeader() {

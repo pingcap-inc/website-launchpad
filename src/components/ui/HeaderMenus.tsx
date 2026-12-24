@@ -327,6 +327,7 @@ function useDropdown(label: string): NavDropdown | undefined {
 }
 
 function MegaMenu({ item }: { item: NavDropdown }) {
+  const { dropdownClassName, columnsClassName } = useHeaderSite()
   const lp = useSiteLinkProps()
   const sections = item.sections ?? []
   const sectionCount = sections.length
@@ -346,7 +347,12 @@ function MegaMenu({ item }: { item: NavDropdown }) {
   return (
     <div className={cn('absolute top-full left-1/2 pt-3 block z-50', translateX)}>
       <div
-        className={`bg-bg-primary border border-carbon-800 shadow-card p-5 overflow-hidden ${panelMinWidth}`}
+        className={cn(
+          'bg-bg-primary border border-carbon-800 shadow-card p-5 overflow-hidden',
+          panelMinWidth,
+          dropdownClassName,
+          columnsClassName
+        )}
       >
         <div className={hasFeatured ? 'grid grid-cols-[408px_1fr]' : ''}>
           {item.featured && (
@@ -382,7 +388,7 @@ function MegaMenu({ item }: { item: NavDropdown }) {
                 className={cn(
                   'space-y-8',
                   i !== 0 && 'pl-12 border-l border-carbon-800',
-                  column[0].titleHref && 'min-w-[388px]'
+                  column[0].titleHref && 'header-link-column min-w-[388px]'
                 )}
               >
                 {column.map((section, j) => (
@@ -449,6 +455,11 @@ function MobileAccordionItem({
   onToggle: () => void
 }) {
   const lp = useSiteLinkProps()
+  const sections = item.sections ?? []
+  const mobileSections = [
+    ...sections.filter((section) => !section.mobileLast),
+    ...sections.filter((section) => section.mobileLast),
+  ]
   return (
     <li className="py-1">
       <button
@@ -495,7 +506,7 @@ function MobileAccordionItem({
               </div>
             )}
 
-            {(item.sections ?? []).map((section, i) => (
+            {mobileSections.map((section, i) => (
               <div key={section.title ?? i} className="py-4 space-y-3">
                 {section.title &&
                   (section.titleHref ? (
@@ -688,7 +699,7 @@ function ProductPanels({ product }: { product: ProductMenu }) {
             <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-2 lg:flex-col lg:items-start lg:gap-2">
               <span
                 className={cn(
-                  'font-medium leading-tight text-text-inverse',
+                  'product-panel-title font-medium leading-tight text-text-inverse',
                   panel.wide ? 'text-[32px] xl:text-[40px]' : 'text-[24px]'
                 )}
               >
@@ -786,11 +797,17 @@ function ProductPanels({ product }: { product: ProductMenu }) {
  * leaves the same 12px gap — and hover bridge — as the other dropdowns.
  */
 function ProductMegaMenu({ item }: { item: NavDropdown }) {
+  const { dropdownClassName } = useHeaderSite()
   if (!item.product) return null
 
   return (
     <div className="absolute left-1/2 top-full z-50 -mt-5 -translate-x-1/2 pt-3">
-      <div className="w-[var(--container-max-width)] max-w-[calc(100vw-var(--container-margin)*2)] border border-carbon-800 bg-bg-primary shadow-card">
+      <div
+        className={cn(
+          'w-[var(--container-max-width)] max-w-[calc(100vw-var(--container-margin)*2)] border border-carbon-800 bg-bg-primary shadow-card',
+          dropdownClassName
+        )}
+      >
         <ProductPanels product={item.product} />
       </div>
     </div>
@@ -834,7 +851,7 @@ export function HeaderMobileMenu({
     >
       <div className="bg-bg-primary h-[calc(100vh-62px)] overflow-y-auto">
         <div className="max-w-container mx-auto px-4 md:px-8">
-          <ul className="py-2 divide-y divide-carbon-800">
+          <ul className={cn('py-2 divide-y divide-carbon-800', site.mobileClassName)}>
             {navItems.map((nav) => {
               const item =
                 nav.kind === 'dropdown' ? dropdowns.find((d) => d.label === nav.label) : undefined
@@ -859,15 +876,17 @@ export function HeaderMobileMenu({
                 </li>
               ) : null
             })}
-            <li className="py-1">
-              <a
-                href={site.signIn.href}
-                className="flex items-center py-3 text-base font-medium text-text-inverse"
-                {...lp(site.signIn.href)}
-              >
-                {navText(locale, site.signIn.label)}
-              </a>
-            </li>
+            {site.showMobileSignIn && (
+              <li className="py-1">
+                <a
+                  href={site.signIn.href}
+                  className="flex items-center py-3 text-base font-medium text-text-inverse"
+                  {...lp(site.signIn.href)}
+                >
+                  {navText(locale, site.signIn.label)}
+                </a>
+              </li>
+            )}
           </ul>
           {site.showLanguageSwitcher && (
             <>

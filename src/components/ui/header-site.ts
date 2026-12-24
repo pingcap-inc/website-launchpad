@@ -28,6 +28,8 @@ export interface DropdownSection {
   title?: string
   titleHref?: string
   description?: string
+  /** Shown after the other sections in the mobile menu, whatever its desktop position. */
+  mobileLast?: boolean
   items: DropdownItem[]
 }
 
@@ -110,11 +112,26 @@ export interface HeaderSite {
   internalHost: string
   showHelloBar: boolean
   showLanguageSwitcher: boolean
+  /** Sign In row at the end of the mobile menu. */
+  showMobileSignIn: boolean
   signIn: MenuCta
   startFree: MenuCta
   labels: { mainNav: string; openMenu: string; closeMenu: string }
   /** Extra classes for the desktop nav row, e.g. a smaller size where labels run long. */
   navClassName?: string
+  /** BCP 47 language of the menu, set on the <header>, e.g. 'ja'. */
+  lang?: string
+  /** Extra classes for the <header> itself. */
+  headerClassName?: string
+  /** Extra classes for the desktop Sign In link and Start for Free button. */
+  signInClassName?: string
+  startFreeClassName?: string
+  /** Extra classes for every desktop dropdown box. */
+  dropdownClassName?: string
+  /** Extra classes for the column dropdowns (not the full-width Product menu). */
+  columnsClassName?: string
+  /** Extra classes for the mobile menu. */
+  mobileClassName?: string
 }
 
 export const WWW_HEADER_SITE: HeaderSite = {
@@ -131,6 +148,7 @@ export const WWW_HEADER_SITE: HeaderSite = {
   internalHost: 'www.pingcap.com',
   showHelloBar: true,
   showLanguageSwitcher: true,
+  showMobileSignIn: true,
   signIn: { label: 'Sign In', href: 'https://tidbcloud.com/signin' },
   startFree: { label: 'Start for Free', href: 'https://tidbcloud.com/free-trial/' },
   labels: { mainNav: 'Main navigation', openMenu: 'Open menu', closeMenu: 'Close menu' },

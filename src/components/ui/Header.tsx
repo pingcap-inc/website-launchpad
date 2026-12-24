@@ -183,11 +183,12 @@ export function Header({
       {site.showHelloBar && <HelloBar locale={locale} />}
       <header
         ref={headerRef}
+        lang={site.lang}
         // Sticky rather than fixed so the hello bar above it can scroll away,
         // as it does on the main site. The negative bottom margin cancels the
         // nav row's own height in the flow, so pages keep compensating for it
         // with their existing pt-[62px] lg:pt-20.
-        className="sticky top-0 z-50 -mb-[62px] bg-bg-primary lg:-mb-20"
+        className={cn('sticky top-0 z-50 -mb-[62px] bg-bg-primary lg:-mb-20', site.headerClassName)}
       >
         <div className="h-[62px] lg:h-20">
           <nav
@@ -209,10 +210,10 @@ export function Header({
 
             <div className="hidden lg:flex items-center gap-4 max-[1099px]:gap-3 shrink-0">
               {site.showLanguageSwitcher && <HeaderLanguageSwitcher language={language} />}
-              <GhostButton href={site.signIn.href}>
+              <GhostButton href={site.signIn.href} className={site.signInClassName}>
                 {navText(locale, site.signIn.label)}
               </GhostButton>
-              <PrimaryButton href={site.startFree.href}>
+              <PrimaryButton href={site.startFree.href} className={site.startFreeClassName}>
                 {navText(locale, site.startFree.label)}
               </PrimaryButton>
             </div>

@@ -1,6 +1,6 @@
 {
   "header": {
-    "_comment": "Mirrors the pingcap.co.jp header menu (order, groups, labels, icons, links). Keep in step with that site. icon = a name from header-icons (see jaHeaderSite.ts).",
+    "_comment": "Mirrors the pingcap.co.jp header menu (order, groups, labels, icons, links). Keep in step with that site. icon = a name from header-icons (see ja/JaHeader.tsx). mobileLast = shown after the other groups in the mobile menu, as on that site.",
     "logoHref": "https://pingcap.co.jp",
     "labels": {
       "mainNav": "メインナビゲーション",
@@ -137,7 +137,8 @@
                 "href": "https://pingcap.co.jp/ai/",
                 "icon": "AiTIcon"
               }
-            ]
+            ],
+            "mobileLast": true
           },
           {
             "title": "業界",
@@ -257,7 +258,8 @@
                 "href": "https://pingcap.co.jp/contact-us/",
                 "icon": "AtIcon"
               }
-            ]
+            ],
+            "mobileLast": true
           },
           {
             "title": "規約類",
