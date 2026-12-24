@@ -147,7 +147,7 @@
       },
       "byoc": {
         "q": "Can I Use TiDB Cloud While Keeping Data in My Own Cloud?",
-        "a": "Yes. With the BYOC deployment option on TiDB Cloud, your data stays in your cloud environment. You manage your data and control application access, while TiDB Cloud handles database operations. Choose Self-Managed when your team needs to operate TiDB itself. TiDB Cloud BYOC is generally available on AWS. <link>Explore BYOC on TiDB Cloud</link>"
+        "a": "Yes. With the BYOC deployment option on TiDB Cloud, your data stays in your cloud environment. You manage your data and control application access, while TiDB Cloud handles database operations. Choose Self-Managed when your team needs to operate TiDB itself. BYOC is in Public Preview. <link>Explore BYOC on TiDB Cloud</link>"
       },
       "scaling": {
         "q": "Does TiDB Support Horizontal Scaling?",
