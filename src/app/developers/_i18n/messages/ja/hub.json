@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "title": "Developer Hub：TiDBでリアルタイムアプリケーションを構築 | TiDB",
+    "description": "スケーラブルなリアルタイムアプリケーションをTiDBで構築するために必要な情報をまとめています。クイックスタート、チュートリアル、コース、コミュニティリソースなど、開発者向けのコンテンツをご用意しています。",
+    "schemaTitle": "Developer Hub",
+    "schemaDescription": "スケーラブルなリアルタイムアプリケーションをTiDBで構築するために必要な情報をまとめています。"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "TiDBでの開発に必要なすべてがここに",
+    "subheadline": "実践的なサンプル、接続ガイド、移行方法、学習コースをご用意しています。目的に合わせてセクションをお選びください。",
+    "primaryCta": {
+      "text": "無料で始める",
+      "href": "https://tidbcloud.com/free-trial/"
+    },
+    "secondaryCta": {
+      "text": "ドキュメントで詳しく見る",
+      "href": "https://docs.pingcap.com/ja/"
+    },
+    "imageAlt": "Developer Hub バナー"
+  },
+  "paths": {
+    "subtitle": "目的から選ぶ",
+    "cards": [
+      {
+        "title": "はじめる",
+        "description": "TiDBは初めてですか？TiDBの概要と仕組みを学び、さっそく最初のクラスターを起動しましょう。",
+        "cta": {
+          "text": "詳しく見る",
+          "href": "/developers/get-started/"
+        }
+      },
+      {
+        "title": "データアプリケーションを構築",
+        "description": "サービスの接続やデータモデリングを行い、トランザクション処理と分析処理を1つのシステムで実行できます。",
+        "cta": {
+          "text": "詳しく見る",
+          "href": "/developers/build-data-apps/"
+        }
+      },
+      {
+        "title": "AIアプリケーションを構築",
+        "description": "ベクトル検索とリアルタイムデータを活用して、RAG、セマンティック検索、エージェント型AIのアプリケーションを構築できます。",
+        "cta": {
+          "text": "詳しく見る",
+          "href": "/developers/build-ai-apps/"
+        }
+      },
+      {
+        "title": "移行センター",
+        "description": "互換性を評価し、安全に計画を立てたうえで、MySQLやその他のデータベースからTiDBへ移行できます。",
+        "cta": {
+          "text": "詳しく見る",
+          "href": "/developers/migration-center/"
+        }
+      }
+    ]
+  },
+  "howTo": {
+    "title": "ハウツー\u200bガイド",
+    "items": [
+      {
+        "title": "MySQLからTiDBへ移行するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration/"
+      },
+      {
+        "title": "TiDBでRAGパイプラインを構築するには？",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-python/"
+      },
+      {
+        "title": "稼働中のトランザクションデータで分析を行うには？",
+        "href": "https://docs.pingcap.com/ja/tidb/stable/quick-start-with-htap/"
+      },
+      {
+        "title": "既存のアプリケーションをTiDBに接続するには？",
+        "href": "https://docs.pingcap.com/ja/developer/"
+      },
+      {
+        "title": "TiDBでベクトル埋め込みを保存・検索するには？",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-sql/"
+      }
+    ]
+  },
+  "tutorials": {
+    "title": "おすすめのチュートリアル",
+    "items": [
+      {
+        "tag": "ブログ",
+        "title": "分散SQLをはじめよう",
+        "href": "https://pingcap.co.jp/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
+      },
+      {
+        "tag": "ブログ",
+        "title": "フルスタックアプリを構築するAIエージェントの作り方",
+        "href": "https://pingcap.co.jp/blog/ai-agent-that-builds-full-stack-apps/"
+      },
+      {
+        "tag": "ブログ",
+        "title": "オンラインDDLを使ってローカル環境でTiDBをスケールする方法",
+        "href": "https://pingcap.co.jp/blog/scaling-tidb-locally-online-ddl-tutorial/"
+      }
+    ]
+  },
+  "courses": {
+    "title": "開発者向けコース",
+    "items": [
+      {
+        "tag": "初級",
+        "title": "TiDB Certified Practitioner ラーニングパス",
+        "description": "自分のペースで進められるコースとハンズオンラボで、アーキテクチャ、HTAP機能、ゼロダウンタイムなどTiDBの基礎を学べます。最後に無料の認定試験を受験できます。",
+        "href": "https://pingcap.co.jp/education/#beginner_path"
+      },
+      {
+        "tag": "AI",
+        "title": "生成AIラーニングパス",
+        "description": "TiDB Cloudを統合ストレージレイヤーとして活用し、AIアプリケーションを構築します。Amazon BedrockやOpenAIを使ったハンズオンラボで、検索拡張生成（RAG）とText-to-SQLを習得できます。",
+        "href": "https://pingcap.co.jp/education/#ai_path"
+      },
+      {
+        "tag": "アーキテクト",
+        "title": "アーキテクト・DBA向け TiDB移行ラーニングパス",
+        "description": "TiDBのアーキテクチャ、分散トランザクション、HTAPの内部構造、ゼロダウンタイム運用を学べるセルフペースのコースです。ハンズオンラボと無料の認定試験が含まれています。",
+        "href": "https://pingcap.co.jp/education/#migration_path"
+      }
+    ],
+    "viewMore": {
+      "text": "もっと見る",
+      "href": "https://pingcap.co.jp/education/"
+    }
+  },
+  "community": {
+    "title": "TiDBコミュニティに参加しよう",
+    "items": [
+      {
+        "name": "Discord",
+        "cta": "Discordに参加",
+        "href": "https://discord.com/invite/MtZzCBfDet"
+      },
+      {
+        "name": "slack",
+        "cta": "Slackに参加",
+        "href": "https://slack.tidb.io/"
+      },
+      {
+        "name": "Reddit",
+        "cta": "Redditに参加",
+        "href": "https://www.reddit.com/r/TiDB/"
+      },
+      {
+        "name": "GitHub",
+        "cta": "GitHubを見る",
+        "href": "https://github.com/pingcap"
+      }
+    ]
+  }
+}

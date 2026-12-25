@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "Build AI Applications with TiDB | TiDB Developer Hub",
+    "description": "Build AI-powered applications with real-time data and vector search on TiDB.",
+    "breadcrumb": "Build AI Applications"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Build Complete AI Apps Fast with One Database to Serve Agent Context, Branching and Search",
+    "subheadline": "Vector search, RAG patterns, and LLM integrations — with working code for LangChain, LlamaIndex, and raw SQL.",
+    "imageAlt": "Build AI Applications Banner"
+  },
+  "howTo": {
+    "title": "How-To\nGuides",
+    "items": [
+      {
+        "title": "How do I build a RAG pipeline with TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-python"
+      },
+      {
+        "title": "How do I store and query vector embeddings?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-sql"
+      },
+      {
+        "title": "How do I integrate TiDB with LangChain?",
+        "href": "https://docs.pingcap.com/tidb/stable/vector-search-integrate-with-langchain"
+      },
+      {
+        "title": "How do I integrate TiDB with LlamaIndex?",
+        "href": "https://docs.pingcap.com/tidb/stable/vector-search-integrate-with-llamaindex"
+      },
+      {
+        "title": "How do I run hybrid search in TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-hybrid-search"
+      },
+      {
+        "title": "How do I improve vector search performance?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-improve-performance"
+      }
+    ]
+  },
+  "useCases": {
+    "title": "Explore Real AI Use Cases",
+    "subtitle": "See how teams build end-to-end AI systems on TiDB, from data ingestion to intelligent user experiences.",
+    "tag": "Blog",
+    "items": [
+      {
+        "title": "AI-Powered Financial Insights",
+        "description": "Building an AI-powered crypto ETF insight app with GPTs and TiDB Cloud Data Service.",
+        "href": "https://www.pingcap.com/blog/building-ai-powered-crypto-etf-insights-app-gpts-tidb-cloud-data-service/"
+      },
+      {
+        "title": "Retrieval-Augmented Generation (RAG)",
+        "description": "Building RAG applications with TiDB.",
+        "href": "https://www.pingcap.com/blog/dify-tidb-build-scalable-ai-agent-with-knowledge-base/"
+      },
+      {
+        "title": "Agentic AI Systems",
+        "description": "How to build an AI agent that builds full-stack apps.",
+        "href": "https://www.pingcap.com/blog/ai-agent-that-builds-full-stack-apps/"
+      },
+      {
+        "title": "AI-Ready Backends",
+        "description": "Mastering TiDB Cloud Data Service: building a data-driven backend.",
+        "href": "https://www.pingcap.com/blog/building-a-data-driven-backend-with-data-service/"
+      },
+      {
+        "title": "Real-Time Hybrid Architectures",
+        "description": "Supercharge real-time applications with TiDB and DragonflyDB.",
+        "href": "https://www.pingcap.com/blog/supercharging-real-time-applications-tidb-dragonflydb/"
+      }
+    ]
+  },
+  "vectorHandsOn": {
+    "title": "Get Hands-On with Vector Search",
+    "subtitle": "Store embeddings, run similarity search, and combine vector queries with SQL in one system.",
+    "items": [
+      {
+        "tag": "Docs",
+        "title": "Get Started with Vector Search (Python)",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-python/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Get Started with Vector Search (SQL)",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-sql/"
+      }
+    ]
+  },
+  "frameworks": {
+    "title": "Integrate with \nAI Frameworks",
+    "subtitle": "Use TiDB as the data and retrieval layer in modern AI stacks.",
+    "items": [
+      {
+        "name": "Amazon Bedrock",
+        "subtitle": "Amazon Bedrock",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-integrate-with-amazon-bedrock/",
+        "cta": "Read Docs"
+      },
+      {
+        "name": "Gemini integration",
+        "subtitle": "Gemini",
+        "href": "https://github.com/pingcap/tidb-vector-python/tree/main/examples/gemini-ai-embeddings-demo",
+        "cta": "View Example"
+      },
+      {
+        "name": "LangChain integration",
+        "subtitle": "LangChain",
+        "href": "https://www.pingcap.com/article/step-by-step-guide-to-langchain-integration/",
+        "cta": "Read Docs"
+      },
+      {
+        "name": "LlamaIndex integration",
+        "subtitle": "LlamaIndex",
+        "href": "https://docs.pingcap.com/tidb/stable/vector-search-integrate-with-llamaindex/",
+        "cta": "Read Docs"
+      }
+    ]
+  },
+  "tuneAndScale": {
+    "title": "Tune and Scale Vector Search",
+    "subtitle": "Use these when you need precise configuration or performance tuning.",
+    "items": [
+      {
+        "tag": "Docs",
+        "title": "Vector Search Data Types",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-data-types/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Vector Data Operators",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-functions-and-operators/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Design Scalable, Production-Ready AI Systems",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-hybrid-search/"
+      }
+    ]
+  }
+}

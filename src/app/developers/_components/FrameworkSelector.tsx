@@ -4,34 +4,19 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { DeveloperResourceCard } from './DeveloperResourceCard'
-
-interface LabCard {
-  title: string
-  href: string
-}
+import { getCommonCopy, type DevLocale } from '../_i18n'
 
 interface Framework {
   id: string
   label: string
   image: { src: string; alt: string; width?: number; height?: number }
-  href: string
 }
-
-const labs: LabCard[] = [
-  { title: 'Introduction to TiDB Cloud Starter', href: 'https://labs.tidb.io/labs/demo_203' },
-  { title: 'Working with TiDB Cloud Using JDBC', href: 'https://labs.tidb.io/labs/demo_701' },
-  {
-    title: 'Working with TiDB Cloud Using mysql-connector-python',
-    href: 'https://labs.tidb.io/labs/demo_405',
-  },
-]
 
 const frameworks: Framework[] = [
   {
     id: 'jdbc',
     label: 'JDBC',
     image: { src: '/images/developers/jdbc.svg', alt: 'JDBC logo', width: 90, height: 90 },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-jdbc/',
   },
   {
     id: 'hibernate',
@@ -42,13 +27,11 @@ const frameworks: Framework[] = [
       width: 69,
       height: 52,
     },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-hibernate/',
   },
   {
     id: 'MyBatis',
     label: 'MyBatis',
     image: { src: '/images/developers/mybatis.svg', alt: 'MyBatis logo', width: 67, height: 63 },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-mybatis/',
   },
   {
     id: 'Spring-Boot',
@@ -59,29 +42,30 @@ const frameworks: Framework[] = [
       width: 56,
       height: 51,
     },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-java-spring-boot/',
   },
   {
     id: 'go',
     label: 'Go-MySQL-Driver',
     image: { src: '/images/developers/go.svg', alt: 'Go logo', width: 81, height: 65 },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-golang-sql-driver/',
   },
   {
     id: 'python',
     label: 'MySQL Connector/Python',
     image: { src: '/images/developers/python.svg', alt: 'Python logo', width: 50, height: 50 },
-    href: 'https://docs.pingcap.com/tidb/stable/dev-guide-sample-application-python-mysql-connector/#connect-to-tidb-with-mysql-connectorpython',
   },
 ]
 
 interface FrameworkSelectorProps {
   highlightClassName?: string
+  locale?: DevLocale
 }
 
 export function FrameworkSelector({
   highlightClassName = 'text-brand-red-primary',
+  locale = 'en',
 }: FrameworkSelectorProps) {
+  const copy = getCommonCopy(locale).frameworkSelector
+  const frameworkHrefs: Record<string, string> = copy.frameworkHrefs
   const [hoveredId, setHoveredId] = useState<string | null>('jdbc')
   const hovered = hoveredId ? frameworks.find((f) => f.id === hoveredId) : null
   const displayLabel = hovered?.label
@@ -90,8 +74,9 @@ export function FrameworkSelector({
     <div>
       {/* Subtitle */}
       <h3 className="text-h3-xl text-text-inverse mb-6">
-        Connect to TiDB with{' '}
-        <span className={cn(highlightClassName, 'font-semibold')}>{displayLabel}</span>
+        {copy.connectWith.before}
+        <span className={cn(highlightClassName, 'font-bold')}>{displayLabel}</span>
+        {copy.connectWith.after}
       </h3>
 
       {/* Framework icon row */}
@@ -106,7 +91,7 @@ export function FrameworkSelector({
             )}
             aria-label={fw.label}
             title={fw.label}
-            href={fw.href}
+            href={frameworkHrefs[fw.id]}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -122,11 +107,11 @@ export function FrameworkSelector({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16">
-        {labs.map((lab) => (
+        {copy.labs.map((lab) => (
           <DeveloperResourceCard
             key={lab.title}
             item={lab}
-            tagText="Hands-on Lab"
+            tagText={copy.labTag}
             tagClassName="bg-brand-blue-medium"
           />
         ))}

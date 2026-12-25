@@ -14,6 +14,10 @@
  * Usage:
  *   node scripts/check-title-case.mjs [file1.tsx] [file2.tsx] ...
  *   (lint-staged passes staged file paths automatically)
+ *
+ * Also accepts English copy files for translated pages
+ * (src/app/.../_i18n/messages/en/<page>.json): their `title` and `headline` strings
+ * render as headings, outside any `meta` object. Other locales are skipped.
  */
 
 import { readFileSync, writeFileSync } from 'fs';
@@ -327,6 +331,7 @@ function toTitleCase(text) {
  * Returns an array of { lineNo, text, kind } objects.
  */
 function extractHeadings(filePath, src) {
+  if (filePath.endsWith('.json')) return extractJsonHeadings(src);
   const headings = [];
 
   // ── Pattern 1: headline= prop (H1) ───────────────────────────────────────
@@ -483,13 +488,57 @@ function readAppFile(filePath) {
   }
 }
 
+/**
+ * Headings in an English copy file (_i18n/messages/en/*.json): every `title` or
+ * `headline` string outside a `meta` object (meta holds the <title> and
+ * description, which are not headings).
+ */
+function extractJsonHeadings(src) {
+  const headings = [];
+  let data;
+  try {
+    data = JSON.parse(src);
+  } catch {
+    return headings;
+  }
+  let searchFrom = 0;
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!node || typeof node !== 'object') return;
+    for (const [key, value] of Object.entries(node)) {
+      if (key === 'meta') continue;
+      if ((key === 'title' || key === 'headline') && typeof value === 'string') {
+        // A line break inside a heading is layout, not a word boundary rule.
+        const text = value.replace(/\n/g, ' ');
+        if (shouldSkip(text)) continue;
+        const idx = src.indexOf(JSON.stringify(value), searchFrom);
+        if (idx >= 0) searchFrom = idx;
+        headings.push({
+          lineNo: idx >= 0 ? getLineNumber(src, idx) : 1,
+          text,
+          kind: key === 'headline' ? 'H1 (json headline)' : 'H2/H3 (json title)',
+        });
+      } else {
+        walk(value);
+      }
+    }
+  };
+  walk(data);
+  return headings;
+}
+
+/** True for a file this checker reads: a page .tsx, or an English copy file. */
+function isCheckedFile(f) {
+  return f.endsWith('.tsx') || /\/_i18n\/messages\/en\/[^/]+\.json$/.test(f.replace(/\\/g, '/'));
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
 
 const FIX_MODE = process.argv.includes('--fix');
 const REVIEW_MODE = process.argv.includes('--review');
-const files = process.argv.slice(2).filter(f => !f.startsWith('--') && f.endsWith('.tsx'));
+const files = process.argv.slice(2).filter(f => !f.startsWith('--') && isCheckedFile(f));
 const allowlist = loadAllowlist();
 
 if (files.length === 0) {

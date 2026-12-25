@@ -18,7 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // data-scroll-behavior lets Next turn off globals.css's smooth scrolling
     // during route transitions; without it, navigating smooth-scrolls to the footer.
-    <html lang="en" data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the Japanese Developer Hub sets lang="ja" on this
+    // element with an inline script before hydration (see DevPageShell). It only
+    // silences attribute mismatches on <html> itself, not its children.
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <GTMScript />
         <link rel="preconnect" href="https://static.pingcap.com" />

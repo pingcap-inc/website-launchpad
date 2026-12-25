@@ -1,0 +1,67 @@
+{
+  "subnav": {
+    "ariaLabel": "Developer Hubナビゲーション",
+    "items": [
+      {
+        "page": "",
+        "label": "ホーム"
+      },
+      {
+        "page": "get-started",
+        "label": "はじめに"
+      },
+      {
+        "page": "build-data-apps",
+        "label": "データアプリケーションの構築"
+      },
+      {
+        "page": "build-ai-apps",
+        "label": "AIアプリケーションの構築"
+      },
+      {
+        "page": "migration-center",
+        "label": "移行センター"
+      },
+      {
+        "page": "learn",
+        "label": "学習リソース"
+      }
+    ]
+  },
+  "breadcrumbs": {
+    "home": "ホーム",
+    "hub": "Developer Hub"
+  },
+  "resourceCard": {
+    "defaultTag": "ハンズオンラボ"
+  },
+  "frameworkSelector": {
+    "connectWith": {
+      "before": "",
+      "after": "を使用してTiDBに接続する"
+    },
+    "labTag": "ハンズオンラボ",
+    "labs": [
+      {
+        "title": "TiDB Cloud Starter入門",
+        "href": "https://labs.tidb.io/labs/demo_203"
+      },
+      {
+        "title": "JDBCでTiDB Cloudを操作する",
+        "href": "https://labs.tidb.io/labs/demo_701"
+      },
+      {
+        "title": "mysql-connector-pythonでTiDB Cloudを操作する",
+        "href": "https://labs.tidb.io/labs/demo_405"
+      }
+    ],
+    "frameworkHrefs": {
+      "jdbc": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-java-jdbc/",
+      "hibernate": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-java-hibernate/",
+      "MyBatis": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-java-mybatis/",
+      "Spring-Boot": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-java-spring-boot/",
+      "go": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-golang-sql-driver/",
+      "python": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-sample-application-python-mysql-connector/"
+    }
+  }
+}

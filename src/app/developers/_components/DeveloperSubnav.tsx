@@ -1,33 +1,31 @@
-'use client'
-
-import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
+import { devHref, devPath, getCommonCopy, type DevLocale, type DevPage } from '../_i18n'
 
-const navItems = [
-  { label: 'Home', href: '/developers/' },
-  { label: 'Get Started', href: '/developers/get-started/' },
-  { label: 'Build Data Applications', href: '/developers/build-data-apps/' },
-  { label: 'Build AI Applications', href: '/developers/build-ai-apps/' },
-  { label: 'Migration Center', href: '/developers/migration-center/' },
-  { label: 'Learn', href: '/developers/learn/' },
-]
+interface DeveloperSubnavProps {
+  locale?: DevLocale
+  /** The page being rendered, so its item is highlighted. */
+  current: DevPage
+}
 
-export function DeveloperSubnav() {
-  const pathname = usePathname()
+/**
+ * The page is passed in rather than read from the URL: the Japanese pages are
+ * served at a different path (pingcap.co.jp/developers/*) than the route that
+ * renders them (/ja/developers/*), so the URL can't identify the page reliably.
+ */
+export function DeveloperSubnav({ locale = 'en', current }: DeveloperSubnavProps) {
+  const subnav = getCommonCopy(locale).subnav
 
   return (
-    <nav
-      className="sticky top-[62px] lg:top-20 z-40 bg-bg-primary"
-      aria-label="Developer Hub navigation"
-    >
+    <nav className="sticky top-[62px] lg:top-20 z-40 bg-bg-primary" aria-label={subnav.ariaLabel}>
       <div className="contain overflow-x-auto scrollbar-none">
         <ul className="flex -ml-4">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href || pathname === item.href.slice(0, -1)
+          {subnav.items.map((item) => {
+            const page = item.page as DevPage
+            const isActive = page === current
             return (
-              <li key={item.label} className="shrink-0">
+              <li key={item.page} className="shrink-0">
                 <a
-                  href={item.href}
+                  href={devHref(locale, current, devPath(page))}
                   className={cn(
                     'block px-4 py-4 text-sm  whitespace-nowrap transition-colors duration-150 ease-in-out',
                     isActive ? 'text-brand-red-primary' : 'text-text-inverse hover:text-carbon-400'

@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Learn | TiDB Developer Hub",
+    "description": "Learn core TiDB architecture, validate assumptions, and evaluate performance through courses and hands-on labs.",
+    "breadcrumb": "Learn"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Learn How TiDB Works",
+    "subheadline": "Learn the core architecture concepts, validate compatibility assumptions, and evaluate performance characteristics through guided courses and hands-on labs.",
+    "imageAlt": "Learn Banner"
+  },
+  "cards": [
+    {
+      "title": "Learn with Courses",
+      "description": "Structured learning paths that explain how TiDB works from the inside out.",
+      "cta": {
+        "text": "Explore Courses and Guided Learning",
+        "href": "https://www.pingcap.com/education/"
+      }
+    },
+    {
+      "title": "Learn by Doing",
+      "description": "Hands-on labs that let you explore TiDB behavior in real environments.",
+      "cta": { "text": "Try Interactive Labs", "href": "https://www.pingcap.com/education/#labs" }
+    }
+  ]
+}

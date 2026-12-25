@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "学習リソース | TiDB Developer Hub",
+    "description": "コースとハンズオンラボで、TiDBの中核となるアーキテクチャを学び、前提を検証し、パフォーマンスを評価しましょう。",
+    "breadcrumb": "学習リソース"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "TiDBの仕組みを学ぶ",
+    "subheadline": "学習コースとハンズオンラボを通じて、アーキテクチャの基本概念を理解し、互換性に関する前提を検証するとともに、パフォーマンス特性を評価します。",
+    "imageAlt": "学習リソースのバナー"
+  },
+  "cards": [
+    {
+      "title": "学習コースで学ぶ",
+      "description": "TiDBの仕組みを内部構造から解説する、体系的な学習プログラムです。",
+      "cta": {
+        "text": "コースと学習ガイドを見る",
+        "href": "https://pingcap.co.jp/education/"
+      }
+    },
+    {
+      "title": "実践を通じて学ぶ",
+      "description": "実際の環境でTiDBの動作を確認できるハンズオンラボです。",
+      "cta": {
+        "text": "インタラクティブなラボを試す",
+        "href": "https://labs.tidb.io/ja/"
+      }
+    }
+  ]
+}

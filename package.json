@@ -13,14 +13,17 @@
     "check:svg": "node scripts/check-public-svgs.mjs",
     "type-check": "tsc --noEmit",
     "title-case": "node scripts/check-title-case.mjs $(git diff --name-only HEAD -- 'src/app/**/*.tsx' | tr '\\n' ' ')",
-    "title-case:all": "node scripts/check-title-case.mjs $(find src/app -name '*.tsx' | tr '\\n' ' ')",
-    "title-case:fix": "node scripts/check-title-case.mjs --fix $(find src/app -name '*.tsx' | tr '\\n' ' ')",
-    "title-case:review": "node scripts/check-title-case.mjs --review $(find src/app -name '*.tsx' | tr '\\n' ' ')",
+    "title-case:all": "node scripts/check-title-case.mjs $(find src/app -name '*.tsx' -o -path '*/_i18n/messages/en/*.json' | tr '\\n' ' ')",
+    "title-case:fix": "node scripts/check-title-case.mjs --fix $(find src/app -name '*.tsx' -o -path '*/_i18n/messages/en/*.json' | tr '\\n' ' ')",
+    "title-case:review": "node scripts/check-title-case.mjs --review $(find src/app -name '*.tsx' -o -path '*/_i18n/messages/en/*.json' | tr '\\n' ' ')",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.{ts,tsx,js,json,md,css}": "prettier --write",
     "src/app/**/*.tsx": [
+      "node scripts/check-title-case.mjs"
+    ],
+    "src/app/**/_i18n/messages/en/*.json": [
       "node scripts/check-title-case.mjs"
     ]
   },
