@@ -168,7 +168,7 @@ export function GetStartedView({ locale }: { locale: DevLocale }) {
                 title={t.quickStarts.title}
                 h2Size="md"
                 align="left"
-                className="md:!mb-0"
+                className="break-keep md:!mb-0"
               />
             </div>
             <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">

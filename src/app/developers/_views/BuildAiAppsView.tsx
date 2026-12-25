@@ -107,7 +107,12 @@ export function BuildAiAppsView({ locale }: { locale: DevLocale }) {
         <div className="space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-8 items-start">
             <div className="lg:pt-2">
-              <SectionHeader title={t.howTo.title} h2Size="md" align="left" className="md:!mb-0" />
+              <SectionHeader
+                title={t.howTo.title}
+                h2Size="md"
+                align="left"
+                className="break-keep md:!mb-0"
+              />
             </div>
             <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
               {t.howTo.items.map((item) => (
@@ -194,7 +199,7 @@ export function BuildAiAppsView({ locale }: { locale: DevLocale }) {
                 title={t.frameworks.title}
                 subtitle={t.frameworks.subtitle}
                 align="left"
-                className="md:!mb-0"
+                className="break-keep [&_p]:break-normal md:!mb-0"
               />
             </div>
             <div className="lg:col-span-7 grid md:grid-cols-2 xl:grid-cols-4 gap-3">

@@ -1,82 +1,82 @@
 {
   "meta": {
-    "title": "TiDB でデータアプリケーションを構築 | TiDB Developer Hub",
-    "description": "TiDB で実践的なデータアプリケーションを構築するためのハンズオン例、フレームワーク、ベストプラクティスを紹介します。",
+    "title": "TiDBでデータアプリケーションを構築 | TiDB Developer Hub",
+    "description": "TiDBで実際のデータアプリケーションを構築するための、実践的なサンプル、フレームワーク、ベストプラクティスをご紹介します。",
     "breadcrumb": "データアプリケーションの構築"
   },
   "hero": {
     "eyebrow": "TiDB Developer Hub",
-    "headline": "スケールの限界なくデータ集約型アプリを構築",
-    "subheadline": "言語・ORM 別の接続ガイド、スキーマ設計のパターン、ローカルで実行したり GitHub でフォークしたりできるデモアプリをまとめています。",
+    "headline": "スケールの限界なく、データ集約型アプリを構築",
+    "subheadline": "言語・ORM別の接続ガイド、スキーマ設計のパターン、そしてローカルで実行したりGitHubでフォークしたりできるデモアプリをご用意しています。",
     "imageAlt": "データアプリケーション構築のバナー"
   },
   "howTo": {
-    "title": "ハウツー\nガイド",
+    "title": "ハウツー​ガイド",
     "items": [
       {
-        "title": "MySQL から TiDB へ移行するには？",
+        "title": "MySQLからTiDBへ移行するには？",
         "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration"
       },
       {
-        "title": "TiDB のスキーマを設計するには？",
+        "title": "TiDBのスキーマを設計するには？",
         "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-schema-design-overview"
       },
       {
-        "title": "既存のアプリを TiDB に接続するには？",
+        "title": "既存のアプリをTiDBに接続するには？",
         "href": "https://docs.pingcap.com/ja/tidbcloud/dev-guide-overview"
       },
       {
-        "title": "ドライバーや ORM はどう選べばよいですか？",
+        "title": "ドライバーやORMの選び方は？",
         "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-choose-driver-or-orm"
       },
       {
-        "title": "稼働中のトランザクションデータで分析を実行するには？",
+        "title": "稼働中のトランザクションデータで分析を行うには？",
         "href": "https://docs.pingcap.com/ja/tidb/stable/quick-start-with-htap"
       },
       {
-        "title": "TiDB でインデックスのベストプラクティスを適用するには？",
+        "title": "TiDBでインデックスのベストプラクティスを適用するには？",
         "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-index-best-practice"
       }
     ]
   },
   "demos": {
-    "title": "動作するサンプルから始める",
+    "title": "動くサンプルから始める",
     "tag": "デモ",
     "items": [
       {
-        "title": "E コマース",
+        "title": "Eコマース",
         "href": "https://github.com/Mini256/tidb-snowflake-e-commerce-demo"
       },
       {
-        "title": "自動車販売データの分析",
+        "title": "自動車販売のインサイト分析",
         "href": "https://car-sales-insight.vercel.app/"
       }
     ]
   },
   "localOrCloud": {
-    "title": "ローカルでもクラウドでも試せる",
+    "title": "ローカルまたはクラウドで試す",
     "items": [
       {
-        "tag": "ブログ（英語）",
-        "title": "分散 SQL をはじめよう（TiUP Playground）",
-        "href": "https://www.pingcap.com/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
+        "tag": "ブログ",
+        "title": "分散SQLを始めよう（TiUP Playground）",
+        "href": "https://pingcap.co.jp/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
       },
       {
         "tag": "ドキュメント",
-        "title": "TiDB クイックスタート",
+        "title": "TiDBクイックスタート",
         "href": "https://docs.pingcap.com/ja/tidb/stable/quick-start-with-tidb"
       }
     ],
     "trial": {
       "tag": "無料トライアル",
-      "title": "TiDB Cloud 無料トライアル",
-      "description": "フルマネージドの TiDB クラスターを数分で起動できます。クレジットカードは不要です。",
+      "title": "TiDB Cloud無料トライアル",
+      "description": "フルマネージドのTiDBクラスターを数分で立ち上げられます。クレジットカードは不要です。",
       "cta": "無料で始める ↗",
       "href": "https://tidbcloud.com/free-trial/"
     }
   },
   "frameworks": {
-    "title": "アプリケーションフレームワークを接続"
+    "title": "アプリケーションフレームワークを接続する"
   },
   "goDeeper": {
     "title": "さらに詳しく",
@@ -90,7 +90,7 @@
             "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-schema-design-overview"
           },
           {
-            "tag": "記事（英語）",
+            "tag": "ブログ",
             "title": "スキーマ管理",
             "href": "https://www.pingcap.com/article/mastering-schema-management-in-tidb-for-scalable-databases/"
           },
@@ -107,16 +107,16 @@
         ]
       },
       {
-        "title": "SQL リファレンス",
+        "title": "SQLリファレンス",
         "items": [
           {
             "tag": "ドキュメント",
-            "title": "TiDB で SQL を試す（入門リファレンス）",
+            "title": "TiDBでSQLを学ぶ（入門編リファレンス）",
             "href": "https://docs.pingcap.com/ja/tidb/stable/basic-sql-operations/"
           },
           {
             "tag": "ドキュメント",
-            "title": "SQL リファレンス全体（言語・ステートメント・関数）",
+            "title": "SQLリファレンス完全版（言語、ステートメント、関数）",
             "href": "https://docs.pingcap.com/ja/tidbcloud/sql-statement-overview/"
           }
         ]

@@ -1,28 +1,28 @@
 {
   "meta": {
     "title": "移行センター | TiDB Developer Hub",
-    "description": "TiDB への適合性を評価し、安全に計画を立て、段階的なアプローチでデータを TiDB へ移行しましょう。",
+    "description": "TiDBへの適合性を評価し、安全に計画を立て、段階的なアプローチでデータをTiDBへ移行しましょう。",
     "breadcrumb": "移行センター"
   },
   "hero": {
     "eyebrow": "TiDB Developer Hub",
-    "headline": "安心して TiDB へ移行",
-    "subheadline": "MySQL からの移行ですか？まず互換性を確認し、ステージングからカットオーバーまでのガイドに沿って進めましょう。準備が整うまで本番環境には一切手を加えません。",
+    "headline": "安心してTiDBへ移行",
+    "subheadline": "MySQLからの移行をご検討ですか？まずは互換性を確認し、ガイドに沿ってステージング環境での検証から本番環境への切り替えまで進めることができます。お客様が決めるまで、本番環境は変更されません。",
     "imageAlt": "移行センター バナー"
   },
   "howTo": {
-    "title": "ハウツー\nガイド",
+    "title": "ハウツー​ガイド",
     "items": [
       {
-        "title": "移行前に MySQL 互換性を確認するには？",
-        "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-migration-overview"
+        "title": "移行前にMySQLとの互換性を確認するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-migration-overview/"
       },
       {
-        "title": "Data Migration を使って MySQL から移行するには？",
-        "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration"
+        "title": "Data Migrationを使ってMySQLから移行するには？",
+        "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration/"
       },
       {
-        "title": "AWS DMS を使って移行するには？",
+        "title": "AWS DMSを使って移行するには？",
         "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-aws-dms/"
       }
     ]
@@ -31,32 +31,32 @@
     "title": "移行のステップ",
     "stages": [
       {
-        "title": "ステップ 1：評価",
-        "subtitle": "TiDB はワークロードに適していますか？",
-        "description": "移行を決める前に、MySQL との互換性、サポートされるシナリオ、主な違いを把握しましょう。",
+        "title": "ステップ1：評価",
+        "subtitle": "TiDBはあなたのワークロードに適していますか？",
+        "description": "導入を決める前に、MySQLとの互換性、サポートされるシナリオ、主な相違点を確認しましょう。",
         "cards": [
           {
-            "title": "MySQL との互換性",
+            "title": "MySQLとの互換性",
             "href": "https://docs.pingcap.com/ja/tidb/stable/mysql-compatibility/"
           },
           {
-            "title": "TiDB の制限事項",
+            "title": "TiDBの制限事項",
             "href": "https://docs.pingcap.com/ja/tidb/stable/tidb-limitations/"
           },
           {
-            "title": "TiDB Cloud 移行の概要",
+            "title": "TiDB Cloud移行の概要",
             "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-migration-overview/"
           },
           {
-            "title": "TiDB Self-Managed から TiDB Cloud への移行",
+            "title": "TiDB Self-ManagedからTiDB Cloudへの移行",
             "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-op-tidb/"
           }
         ]
       },
       {
-        "title": "ステップ 2：計画",
-        "subtitle": "本番環境に触れる前に、安全な移行を設計します。",
-        "description": "適切な戦略を選び、トレードオフを理解し、ロールバックの計画を立てましょう。",
+        "title": "ステップ2：計画",
+        "subtitle": "本番環境に変更を加える前に、安全な移行を設計する。",
+        "description": "適切な移行戦略を選択し、トレードオフを理解したうえで、ロールバックの計画を立てます。",
         "cards": [
           {
             "title": "移行の概要（TiDB Cloud）",
@@ -64,49 +64,49 @@
           },
           {
             "title": "クラスターの計画（サイジングと容量）",
-            "href": "https://docs.pingcap.com/ja/tidbcloud/size-your-cluster"
+            "href": "https://docs.pingcap.com/ja/tidbcloud/size-your-cluster/"
           },
           {
-            "title": "TiDB Cloud パフォーマンスリファレンス",
-            "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-performance-reference"
+            "title": "TiDB Cloudパフォーマンスリファレンス",
+            "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-performance-reference/"
           }
         ]
       },
       {
-        "title": "ステップ 3：実行",
-        "subtitle": "シナリオに合ったツールでデータを移行します。",
-        "description": "どの場面でどのツールを使うべきかの概要と、手順を詳しく説明したドキュメントへのリンクです。",
+        "title": "ステップ3：実行",
+        "subtitle": "移行要件に適したツールを使用して、データを移行する。",
+        "description": "どのような場面でどのツールを使用すべきかについての概要と、具体的な手順を解説したドキュメントへのリンクを提供します。",
         "cards": [
           {
-            "title": "Data Migration（DM）を使った MySQL からの移行",
+            "title": "Data Migration（DM）を使ってMySQLから移行",
             "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-data-migration/"
           },
           {
-            "title": "DM を使った増分データの移行",
+            "title": "DMを使って増分データを移行",
             "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-incremental-data-from-mysql-using-data-migration/"
           },
           {
-            "title": "シャーディングされた MySQL の移行",
+            "title": "MySQLシャードを移行",
             "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-sql-shards/"
           },
           {
-            "title": "AWS DMS を使った移行",
+            "title": "AWS DMSを使って移行",
             "href": "https://docs.pingcap.com/ja/tidbcloud/migrate-from-mysql-using-aws-dms/"
           }
         ]
       },
       {
-        "title": "ステップ 4：検証とカットオーバー",
-        "subtitle": "自信を持って本番稼働へ。",
-        "description": "カットオーバーの前に、正確性、整合性、準備状況を確認しましょう。",
+        "title": "ステップ4：検証と切り替え",
+        "subtitle": "安心して本番稼働へ移行する。",
+        "description": "本番環境への切り替え前に、データの正確性と整合性、および稼働準備が整っていることを確認します。",
         "cards": [
           {
             "title": "事前チェックエラーと移行のトラブルシューティング",
-            "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-dm-precheck-and-troubleshooting"
+            "href": "https://docs.pingcap.com/ja/tidbcloud/tidb-cloud-dm-precheck-and-troubleshooting/"
           },
           {
             "title": "データ不整合エラーのトラブルシューティング",
-            "href": "https://docs.pingcap.com/ja/tidb/stable/troubleshoot-data-inconsistency-errors"
+            "href": "https://docs.pingcap.com/ja/tidb/stable/troubleshoot-data-inconsistency-errors/"
           }
         ]
       }

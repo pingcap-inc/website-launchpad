@@ -14,9 +14,14 @@ pages can be reviewed on a Vercel preview at `/ja/developers/`.
 
 ## Where the Japanese text comes from
 
-The Hub page (`hub.json`) uses the Japan team's translation; the other files are
-still an AI draft. The Japan team supplies the final translation as a document, and a developer copies it into `messages/ja/` (rules
-below) and opens a pull request. Check the pages on the PR's Vercel preview at
+The six pages use the Japan team's translation. Still an AI draft, because their
+documents did not cover them: the subnav and breadcrumbs, image descriptions, and the
+page titles and meta descriptions of `build-ai-apps`, `migration-center` and `learn`.
+
+The Japan team supplies translations as documents, and a developer copies them into
+`messages/ja/` (rules below) and opens a pull request. Write Japanese and Latin text
+without a space between them (`TiDBで`), as pingcap.co.jp does.
+Check the pages on the PR's Vercel preview at
 `/ja/developers/`; merging to `main` puts the text live.
 
 The header and footer (`messages/ja/chrome.json`) are not part of that document.

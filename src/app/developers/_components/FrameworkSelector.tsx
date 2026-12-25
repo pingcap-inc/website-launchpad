@@ -74,8 +74,9 @@ export function FrameworkSelector({
     <div>
       {/* Subtitle */}
       <h3 className="text-h3-xl text-text-inverse mb-6">
-        {copy.connectWith}{' '}
+        {copy.connectWith.before}
         <span className={cn(highlightClassName, 'font-bold')}>{displayLabel}</span>
+        {copy.connectWith.after}
       </h3>
 
       {/* Framework icon row */}

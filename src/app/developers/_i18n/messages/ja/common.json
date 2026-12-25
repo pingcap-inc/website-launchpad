@@ -1,6 +1,6 @@
 {
   "subnav": {
-    "ariaLabel": "Developer Hub ナビゲーション",
+    "ariaLabel": "Developer Hubナビゲーション",
     "items": [
       {
         "page": "",
@@ -16,7 +16,7 @@
       },
       {
         "page": "build-ai-apps",
-        "label": "AI アプリケーションの構築"
+        "label": "AIアプリケーションの構築"
       },
       {
         "page": "migration-center",
@@ -36,19 +36,22 @@
     "defaultTag": "ハンズオンラボ"
   },
   "frameworkSelector": {
-    "connectWith": "TiDB に接続：",
+    "connectWith": {
+      "before": "",
+      "after": "を使用してTiDBに接続する"
+    },
     "labTag": "ハンズオンラボ",
     "labs": [
       {
-        "title": "TiDB Cloud Starter 入門",
+        "title": "TiDB Cloud Starter入門",
         "href": "https://labs.tidb.io/labs/demo_203"
       },
       {
-        "title": "JDBC で TiDB Cloud を使う",
+        "title": "JDBCでTiDB Cloudを操作する",
         "href": "https://labs.tidb.io/labs/demo_701"
       },
       {
-        "title": "mysql-connector-python で TiDB Cloud を使う",
+        "title": "mysql-connector-pythonでTiDB Cloudを操作する",
         "href": "https://labs.tidb.io/labs/demo_405"
       }
     ],

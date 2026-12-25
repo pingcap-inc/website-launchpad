@@ -36,7 +36,10 @@
     "defaultTag": "Hands-on Lab"
   },
   "frameworkSelector": {
-    "connectWith": "Connect to TiDB with",
+    "connectWith": {
+      "before": "Connect to TiDB with ",
+      "after": ""
+    },
     "labTag": "Hands-on Lab",
     "labs": [
       {
