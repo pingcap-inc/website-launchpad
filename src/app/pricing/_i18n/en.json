@@ -147,7 +147,7 @@
         "secondaryCta": "View Pricing Details",
         "features": ["On-demand warehouse compute", "Up to 1 day of data history"],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Object storage", "value": "From $0.020", "unit": "/GiB-month" },
           { "label": "Cloud services", "value": "$1", "unit": "/10,000 API requests" }
         ]
       },
@@ -163,7 +163,7 @@
         "secondaryCta": "View Pricing Details",
         "features": ["Private connectivity with PrivateLink", "Up to 90 days of data history"],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Object storage", "value": "From $0.020", "unit": "/GiB-month" },
           { "label": "Cloud services", "value": "$2", "unit": "/10,000 API requests" }
         ]
       },
@@ -181,12 +181,12 @@
           "Scheduled upgrades to fit your operations"
         ],
         "rates": [
-          { "label": "Storage", "value": "$23", "unit": "/TB-month" },
+          { "label": "Object storage", "value": "From $0.020", "unit": "/GiB-month" },
           { "label": "Cloud services", "value": "Contact Sales" }
         ]
       }
     },
-    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue.",
+    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue. Object storage rates vary by cloud provider and region.",
     "integration": "Data integration services incur additional charges.",
     "billingLink": "See How Billing Works",
     "openSource": "Looking for open source?",
