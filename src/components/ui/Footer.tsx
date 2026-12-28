@@ -26,7 +26,6 @@ const footerNav = [
     links: [
       { label: 'Integrations', href: 'https://www.pingcap.com/integrations/' },
       { label: 'TiKV', href: 'https://github.com/tikv/tikv' },
-      { label: 'mem9', href: 'https://mem9.ai/' },
       {
         label: 'TiDB Cloud Filesystem',
         href: 'https://www.pingcap.com/tidb/tidb-cloud-filesystem/',
