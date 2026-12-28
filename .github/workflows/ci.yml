@@ -49,7 +49,7 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          FILES=$(git diff --name-only "$BASE" HEAD -- 'src/app/**/*.tsx' | tr '\n' ' ')
+          FILES=$(git diff --name-only "$BASE" HEAD -- 'src/app/**/*.tsx' 'src/app/**/_i18n/messages/en/*.json' | tr '\n' ' ')
           if [ -z "$(echo "$FILES" | tr -d '[:space:]')" ]; then
             echo "No changed page files — nothing to check."
             exit 0

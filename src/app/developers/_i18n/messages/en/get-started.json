@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Get Started with TiDB | TiDB Developer Hub",
+    "description": "Everything you need to get started with TiDB. Learn the fundamentals, understand the architecture, and launch your first cluster.",
+    "schemaDescription": "Everything you need to get started with TiDB.",
+    "breadcrumb": "Get Started"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Get Started with TiDB",
+    "subheadline": "New to TiDB? Start by spinning up a free cluster, then pick a path based on what you want to build.",
+    "imageAlt": "Get Started Banner"
+  },
+  "why": {
+    "title": "Why Do Developers Choose TiDB?",
+    "items": [
+      {
+        "title": "Seamless Scalability",
+        "description": "Scale reads and writes horizontally without manual sharding."
+      },
+      {
+        "title": "MySQL Compatibility",
+        "description": "Use familiar SQL, drivers, and tools while gaining distributed scale."
+      },
+      {
+        "title": "AI and Vector Ready",
+        "description": "Power RAG and agents. AI with built-in vector search."
+      },
+      {
+        "title": "Strong Consistency & High Availability",
+        "description": "Built on Raft for fault tolerance and predictable behavior."
+      },
+      {
+        "title": "Simplified Architecture",
+        "description": "Replace fragmented stacks with a single system for transactional, analytical, and AI workloads."
+      },
+      {
+        "title": "Developer-Friendly Ecosystem",
+        "description": "Works with existing ORMs, BI tools, and AI frameworks."
+      }
+    ]
+  },
+  "quickStarts": {
+    "title": "Featured\nQuick Starts",
+    "items": [
+      {
+        "tag": "Docs",
+        "title": "Create a TiDB Cloud Starter Cluster",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-build-cluster-in-cloud/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Connect to TiDB with Go-MySQL-Driver",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-sample-application-golang-sql-driver/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Connect to TiDB with Python (Django)",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-sample-application-python-django/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Connect to TiDB with Node.js (Mysql2)",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-sample-application-nodejs-mysql2/"
+      }
+    ]
+  },
+  "basics": {
+    "title": "Understand the Basics",
+    "items": [
+      {
+        "tag": "Blog",
+        "title": "How TiDB Compares to Other Databases",
+        "href": "https://www.pingcap.com/article/choosing-the-best-open-source-database-tidb-vs-mysql-postgresql-mongodb/"
+      },
+      {
+        "tag": "Docs",
+        "title": "How TiDB Works Under the Hood",
+        "href": "https://docs.pingcap.com/tidb/stable/tidb-architecture"
+      },
+      {
+        "tag": "Docs",
+        "title": "Transactional + Analytical Workloads (HTAP)",
+        "href": "https://docs.pingcap.com/tidb/stable/explore-htap/"
+      },
+      {
+        "tag": "Docs",
+        "title": "Vector Search",
+        "href": "https://docs.pingcap.com/tidb/stable/vector-search-overview"
+      },
+      {
+        "tag": "Infographic",
+        "title": "When Teams Outgrow MySQL",
+        "href": "https://static.pingcap.com/files/2025/03/18161435/Infographic-6-Signs-Youve-Outgrown-Traditional-MySQL.pdf"
+      }
+    ]
+  },
+  "nextSteps": {
+    "title": "Choose What to Do Next",
+    "items": [
+      {
+        "title": "Build a Data Application",
+        "description": "Design schemas, connect your app, and run scalable transactional and analytical queries.",
+        "cta": { "text": "Build Data Applications", "href": "/developers/build-data-apps/" }
+      },
+      {
+        "title": "Build an AI Application",
+        "description": "Store embeddings, run vector search, and build RAG or agentic AI systems.",
+        "cta": { "text": "Build AI Applications", "href": "/developers/build-ai-apps/" }
+      },
+      {
+        "title": "Migrate to TiDB",
+        "description": "Evaluate compatibility, plan your migration, and move data safely.",
+        "cta": { "text": "Migration Center", "href": "/developers/migration-center/" }
+      },
+      {
+        "title": "Try TiDB Cloud for Free",
+        "description": "Spin up a managed TiDB cluster in minutes.",
+        "cta": { "text": "Start Free Trial", "href": "https://www.pingcap.com/tidb-cloud/" }
+      }
+    ]
+  }
+}

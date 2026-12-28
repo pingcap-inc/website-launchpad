@@ -7,46 +7,26 @@ import { HelloBar } from './HelloBar'
 import { PrimaryButton } from './PrimaryButton'
 import Image from 'next/image'
 import { Menu, X } from 'lucide-react'
-import { isExternalHref } from '@/lib/links'
 import type { LanguageControl } from '@/lib/languages'
 import { cn } from '@/lib/utils'
 import { navHref, navText, type NavLocale } from '@/lib/site-nav-i18n'
 import { HeaderLanguageSwitcher } from './HeaderLanguageSwitcher'
+import {
+  HeaderSiteContext,
+  WWW_HEADER_SITE,
+  isExternalForSite,
+  useHeaderSite,
+  type HeaderSite,
+  type NavDropdownLite,
+  type NavItemLite,
+} from './header-site'
 
 const HeaderMegaMenu = dynamic(() => import('./HeaderMenus').then((mod) => mod.HeaderMegaMenu))
 const HeaderMobileMenu = dynamic(() => import('./HeaderMenus').then((mod) => mod.HeaderMobileMenu))
 
-interface NavDropdownLite {
-  label: string
-  kind: 'dropdown'
-}
-
-interface NavLinkLite {
-  label: string
-  kind: 'link'
-  href: string
-  external?: boolean
-}
-
-type NavItemLite = NavDropdownLite | NavLinkLite
-
 function isDropdown(item: NavItemLite): item is NavDropdownLite {
   return item.kind === 'dropdown'
 }
-
-const navItems: NavItemLite[] = [
-  { label: 'AI', kind: 'dropdown' },
-  { label: 'Product', kind: 'dropdown' },
-  { label: 'Solutions', kind: 'dropdown' },
-  { label: 'Resources', kind: 'dropdown' },
-  { label: 'Company', kind: 'dropdown' },
-  {
-    label: 'Docs',
-    kind: 'link',
-    href: 'https://docs.pingcap.com/',
-    external: true,
-  },
-]
 
 // With the language selector in the row, the nav items run out of room below
 // 1150px, so they close up (12px -> 8px -> 4px a side). The AI pill keeps its
@@ -54,6 +34,7 @@ const navItems: NavItemLite[] = [
 const NAV_ITEM_NARROW_PADDING = 'max-[1149px]:px-2 max-[1099px]:px-1'
 
 function Navbar({ locale }: { locale: NavLocale }) {
+  const site = useHeaderSite()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -76,14 +57,19 @@ function Navbar({ locale }: { locale: NavLocale }) {
   }
 
   return (
-    <ul className="hidden lg:flex items-center gap-1 text-base font-medium text-text-inverse">
-      {navItems.map((item) =>
+    <ul
+      className={cn(
+        'hidden lg:flex items-center gap-1 text-base font-medium text-text-inverse',
+        site.navClassName
+      )}
+    >
+      {site.navItems.map((item) =>
         isDropdown(item) ? (
           <li
             key={item.label}
             // The Product menu spans the container width and is positioned
             // against the <header>, so its item must not be a containing block.
-            className={item.label === 'Product' ? undefined : 'relative'}
+            className={item.fullWidth ? undefined : 'relative'}
             onMouseEnter={() => openMenu(item.label)}
             onMouseLeave={closeMenuSoon}
             onFocus={() => openMenu(item.label)}
@@ -93,30 +79,43 @@ function Navbar({ locale }: { locale: NavLocale }) {
               }
             }}
           >
-            <button
-              className={cn(
-                'flex items-center gap-1.5 px-3 py-2 transition-colors duration-150 cursor-pointer',
-                item.label === 'AI'
-                  ? 'bg-brand-red-primary text-text-inverse h-5 mr-3'
-                  : cn('hover:text-carbon-400', NAV_ITEM_NARROW_PADDING)
-              )}
-            >
-              {item.label === 'AI' && (
-                <span className="inline-block w-1 h-1 rounded-full bg-white animate-pulse" />
-              )}
-              {navText(locale, item.label)}
-            </button>
+            {item.href ? (
+              // A trigger that is also a link (pingcap.co.jp's プロダクト → /tidb/).
+              <a
+                href={navHref(locale, item.href)}
+                className={cn(
+                  'flex items-center gap-1.5 px-3 py-2 whitespace-nowrap transition-colors duration-150 hover:text-carbon-400',
+                  NAV_ITEM_NARROW_PADDING
+                )}
+              >
+                {navText(locale, item.label)}
+              </a>
+            ) : (
+              <button
+                className={cn(
+                  'flex items-center gap-1.5 px-3 py-2 whitespace-nowrap transition-colors duration-150 cursor-pointer',
+                  item.label === 'AI'
+                    ? 'bg-brand-red-primary text-text-inverse h-5 mr-3'
+                    : cn('hover:text-carbon-400', NAV_ITEM_NARROW_PADDING)
+                )}
+              >
+                {item.label === 'AI' && (
+                  <span className="inline-block w-1 h-1 rounded-full bg-white animate-pulse" />
+                )}
+                {navText(locale, item.label)}
+              </button>
+            )}
             {openDropdown === item.label && <HeaderMegaMenu label={item.label} locale={locale} />}
           </li>
         ) : (
           <li key={item.label}>
             <a
               href={navHref(locale, item.href)}
-              {...(item.external || isExternalHref(item.href)
+              {...(item.external || isExternalForSite(item.href, site.internalHost)
                 ? { target: '_blank', rel: 'noopener noreferrer' }
                 : {})}
               className={cn(
-                'px-3 py-2 hover:text-carbon-400 transition-colors duration-150 block',
+                'px-3 py-2 whitespace-nowrap hover:text-carbon-400 transition-colors duration-150 block',
                 NAV_ITEM_NARROW_PADDING
               )}
             >
@@ -131,10 +130,16 @@ function Navbar({ locale }: { locale: NavLocale }) {
 
 /**
  * `language` is passed by a page that is not in English: the LATAM page, which
- * can also switch language in place, and the Korean pricing page. Without it
- * the page is English and its selector links out.
+ * can also switch language in place, and the Korean pages. Without it the page
+ * is English and its selector links out.
+ *
+ * `site` swaps in another site's navigation (the Japanese Developer Hub passes
+ * the pingcap.co.jp menu); it defaults to www.pingcap.com.
  */
-export function Header({ language }: { language?: LanguageControl } = {}) {
+export function Header({
+  language,
+  site = WWW_HEADER_SITE,
+}: { language?: LanguageControl; site?: HeaderSite } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openAccordion, setOpenAccordion] = useState<string | null>(null)
   const headerRef = useRef<HTMLElement>(null)
@@ -174,22 +179,23 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
   }, [mobileOpen])
 
   return (
-    <>
-      <HelloBar locale={locale} />
+    <HeaderSiteContext.Provider value={site}>
+      {site.showHelloBar && <HelloBar locale={locale} />}
       <header
         ref={headerRef}
+        lang={site.lang}
         // Sticky rather than fixed so the hello bar above it can scroll away,
         // as it does on the main site. The negative bottom margin cancels the
         // nav row's own height in the flow, so pages keep compensating for it
         // with their existing pt-[62px] lg:pt-20.
-        className="sticky top-0 z-50 -mb-[62px] bg-bg-primary lg:-mb-20"
+        className={cn('sticky top-0 z-50 -mb-[62px] bg-bg-primary lg:-mb-20', site.headerClassName)}
       >
         <div className="h-[62px] lg:h-20">
           <nav
             className="contain h-full flex items-center justify-between"
-            aria-label={navText(locale, 'Main navigation')}
+            aria-label={navText(locale, site.labels.mainNav)}
           >
-            <a href={navHref(locale, '/')} className="shrink-0">
+            <a href={navHref(locale, site.logoHref)} className="shrink-0">
               <Image
                 src="https://static.pingcap.com/files/2026/02/12215103/logo-TiDB.svg"
                 alt="TiDB"
@@ -203,18 +209,21 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
             <Navbar locale={locale} />
 
             <div className="hidden lg:flex items-center gap-4 max-[1099px]:gap-3 shrink-0">
-              <HeaderLanguageSwitcher language={language} />
-              <GhostButton href="https://tidbcloud.com/signin">
-                {navText(locale, 'Sign In')}
+              {site.showLanguageSwitcher && <HeaderLanguageSwitcher language={language} />}
+              <GhostButton href={site.signIn.href} className={site.signInClassName}>
+                {navText(locale, site.signIn.label)}
               </GhostButton>
-              <PrimaryButton href="https://tidbcloud.com/free-trial/">
-                {navText(locale, 'Start for Free')}
+              <PrimaryButton href={site.startFree.href} className={site.startFreeClassName}>
+                {navText(locale, site.startFree.label)}
               </PrimaryButton>
             </div>
 
             <button
               className="lg:hidden flex items-center justify-center w-6 h-6 text-text-inverse"
-              aria-label={navText(locale, mobileOpen ? 'Close menu' : 'Open menu')}
+              aria-label={navText(
+                locale,
+                mobileOpen ? site.labels.closeMenu : site.labels.openMenu
+              )}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => {
@@ -236,6 +245,6 @@ export function Header({ language }: { language?: LanguageControl } = {}) {
           />
         )}
       </header>
-    </>
+    </HeaderSiteContext.Provider>
   )
 }

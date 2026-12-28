@@ -52,6 +52,33 @@
   body {
     @apply font-sans antialiased bg-bg-primary text-text-inverse;
   }
+  /* Japanese pages (the pingcap.co.jp Developer Hub): Moderat has no kana or
+     kanji, so name Japanese system fonts before the generic fallback. Latin
+     text still renders in Moderat. */
+  [lang='ja'] {
+    font-family:
+      'Moderat',
+      'Hiragino Sans',
+      'Hiragino Kaku Gothic ProN',
+      'Noto Sans JP',
+      'Yu Gothic UI',
+      'Yu Gothic',
+      Meiryo,
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    line-break: strict;
+  }
+  /* Break Japanese headings between phrases rather than mid-word (Chrome 119+;
+     other browsers ignore it and break as before). */
+  [lang='ja'] :is(h1, h2, h3, h4) {
+    word-break: auto-phrase;
+  }
+  [lang='ja'] .font-mono {
+    font-family:
+      'Moderat Mono', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI',
+      'Yu Gothic', Meiryo, ui-monospace, monospace;
+  }
 }
 
 @media (min-width: 768px) {

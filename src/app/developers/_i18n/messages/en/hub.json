@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Developer Hub: Build Real-Time Applications with TiDB | TiDB",
+    "description": "Everything you need to build scalable, real-time applications with TiDB. Quick starts, tutorials, courses, and community resources for developers.",
+    "schemaTitle": "Developer Hub",
+    "schemaDescription": "Everything you need to build scalable, real-time applications with TiDB."
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Everything You Need to Build on TiDB",
+    "subheadline": "Working examples, connection guides, migration paths, and courses — pick a section based on where you are.",
+    "primaryCta": { "text": "Try for Free", "href": "https://tidbcloud.com/free-trial/" },
+    "secondaryCta": { "text": "Deep Dive with Docs", "href": "https://docs.pingcap.com/" },
+    "imageAlt": "Developers Banner"
+  },
+  "paths": {
+    "subtitle": "Choose Your Path",
+    "cards": [
+      {
+        "title": "Get Started",
+        "description": "New to TiDB? Learn what it is, how it works, and run your first cluster in minutes.",
+        "cta": { "text": "Explore", "href": "/developers/get-started/" }
+      },
+      {
+        "title": "Build Data Applications",
+        "description": "Connect services, model data, and run transactional and analytical workloads in one system.",
+        "cta": { "text": "Explore", "href": "/developers/build-data-apps/" }
+      },
+      {
+        "title": "Build AI Applications",
+        "description": "Build RAG, semantic search, and agentic AI apps using vector search and real-time data.",
+        "cta": { "text": "Explore", "href": "/developers/build-ai-apps/" }
+      },
+      {
+        "title": "Migration Center",
+        "description": "Evaluate compatibility, plan safely, and migrate from MySQL or other databases to TiDB.",
+        "cta": { "text": "Explore", "href": "/developers/migration-center/" }
+      }
+    ]
+  },
+  "howTo": {
+    "title": "How-To\nGuides",
+    "items": [
+      {
+        "title": "How do I migrate from MySQL to TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-data-migration"
+      },
+      {
+        "title": "How do I build a RAG pipeline with TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-python"
+      },
+      {
+        "title": "How do I run analytics on live transactional data?",
+        "href": "https://docs.pingcap.com/tidb/stable/quick-start-with-htap"
+      },
+      {
+        "title": "How do I connect TiDB to my existing app?",
+        "href": "https://docs.pingcap.com/tidbcloud/dev-guide-overview"
+      },
+      {
+        "title": "How do I store and query vector embeddings in TiDB?",
+        "href": "https://docs.pingcap.com/tidbcloud/vector-search-get-started-using-sql"
+      }
+    ]
+  },
+  "tutorials": {
+    "title": "Featured Tutorials",
+    "items": [
+      {
+        "tag": "Blog",
+        "title": "Kickstart Your Distributed SQL Journey",
+        "href": "https://www.pingcap.com/blog/distributed-sql-tutorial-first-steps-setting-up-tidb-locally/"
+      },
+      {
+        "tag": "Blog",
+        "title": "How to Build an AI Agent That Builds Full-Stack Apps",
+        "href": "https://www.pingcap.com/blog/ai-agent-that-builds-full-stack-apps/"
+      },
+      {
+        "tag": "Blog",
+        "title": "How to Scale TiDB Locally with Online DDL",
+        "href": "https://www.pingcap.com/blog/scaling-tidb-locally-online-ddl-tutorial/"
+      }
+    ]
+  },
+  "courses": {
+    "title": "Developer Courses",
+    "items": [
+      {
+        "tag": "Beginner",
+        "title": "TiDB Certified Practitioner Learning Path",
+        "description": "Learn TiDB fundamentals through a self-paced course and hands-on labs, covering architecture, HTAP capabilities, zero downtime, and culminating in a free certification exam.",
+        "href": "https://www.pingcap.com/education/#beginner_path"
+      },
+      {
+        "tag": "AI",
+        "title": "Generative AI Learning Path",
+        "description": "Build AI applications using TiDB Cloud as a unified storage layer, mastering Retrieval-Augmented Generation and Text-to-SQL with hands-on labs featuring Amazon Bedrock and OpenAI.",
+        "href": "https://www.pingcap.com/education/#ai_path"
+      },
+      {
+        "tag": "Architect",
+        "title": "Architect & DBA: Migration to TiDB Learning Path",
+        "description": "A self-paced course covering TiDB architecture, distributed transactions, HTAP internals, and zero-downtime operations — with hands-on labs and a free certification exam.",
+        "href": "https://www.pingcap.com/education/#migration_path"
+      }
+    ],
+    "viewMore": { "text": "View More", "href": "https://www.pingcap.com/education/" }
+  },
+  "community": {
+    "title": "Join the TiDB Community",
+    "items": [
+      { "name": "Discord", "cta": "Join Discord", "href": "https://discord.gg/DQZ2dy3cuc" },
+      { "name": "slack", "cta": "Join Slack", "href": "https://slack.tidb.io/" },
+      { "name": "Reddit", "cta": "Join Reddit", "href": "https://www.reddit.com/r/TiDB/" },
+      { "name": "GitHub", "cta": "Visit GitHub", "href": "https://github.com/pingcap" }
+    ]
+  }
+}

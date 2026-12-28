@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "TiDBでAIアプリケーションを構築 | TiDB Developer Hub",
+    "description": "リアルタイムデータとベクトル検索を活用して、TiDB上でAIアプリケーションを構築する方法を紹介します。",
+    "breadcrumb": "AIアプリケーションの構築"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "1つのデータベースでエージェントのコンテキスト管理、ブランチング、検索を実現し、AIアプリケーションを迅速に開発",
+    "subheadline": "ベクトル検索、RAGの実装パターン、LLM連携を、LangChain、LlamaIndex、SQLを直接使用した実行可能なサンプルコードとともに紹介します。",
+    "imageAlt": "AIアプリケーションの構築 バナー"
+  },
+  "howTo": {
+    "title": "ハウツー​ガイド",
+    "items": [
+      {
+        "title": "TiDBでRAGパイプラインを構築するには？",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-python/"
+      },
+      {
+        "title": "ベクトル埋め込みを保存・クエリするには？",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-sql/"
+      },
+      {
+        "title": "TiDBをLangChainと連携するには？",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-integrate-with-langchain/"
+      },
+      {
+        "title": "TiDBをLlamaIndexと連携するには？",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-integrate-with-llamaindex/"
+      },
+      {
+        "title": "TiDBでハイブリッド検索を実行するには？",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-hybrid-search/"
+      },
+      {
+        "title": "ベクトル検索のパフォーマンスを向上させるには？",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-improve-performance/"
+      }
+    ]
+  },
+  "useCases": {
+    "title": "AIの実践的なユースケース",
+    "subtitle": "データの取り込みからインテリジェントなユーザー体験の提供まで、TiDBを活用してエンドツーエンドのAIシステムを構築する実践事例をご紹介します。",
+    "tag": "ブログ",
+    "items": [
+      {
+        "title": "AIを活用した金融インサイト",
+        "description": "GPTsとTiDB Cloud Data Serviceを使った、AI搭載の暗号資産ETFインサイトアプリの構築。",
+        "href": "https://pingcap.co.jp/blog/building-ai-powered-crypto-etf-insights-app-gpts-tidb-cloud-data-service/"
+      },
+      {
+        "title": "検索拡張生成 (RAG)",
+        "description": "TiDBによるRAGアプリケーションの構築。",
+        "href": "https://pingcap.co.jp/blog/dify-tidb-build-scalable-ai-agent-with-knowledge-base/"
+      },
+      {
+        "title": "エージェント型AIシステム",
+        "description": "フルスタックアプリを構築するAIエージェントの作り方。",
+        "href": "https://pingcap.co.jp/blog/ai-agent-that-builds-full-stack-apps/"
+      },
+      {
+        "title": "AI対応バックエンド",
+        "description": "TiDB Cloud Data Serviceを使いこなす：データ駆動型バックエンドの構築。",
+        "href": "https://pingcap.co.jp/blog/building-a-data-driven-backend-with-data-service/"
+      },
+      {
+        "title": "リアルタイム・ハイブリッドアーキテクチャ",
+        "description": "TiDBとDragonflyDBでリアルタイムアプリケーションを強化する。",
+        "href": "https://pingcap.co.jp/blog/supercharging-real-time-applications-tidb-dragonflydb/"
+      }
+    ]
+  },
+  "vectorHandsOn": {
+    "title": "ベクトル検索を実践的に学ぶ",
+    "subtitle": "エンベディング (ベクトル埋め込み) の保存、類似度検索の実行、ベクトル検索とSQLの組み合わせを、1つのシステムで実現します。",
+    "items": [
+      {
+        "tag": "ドキュメント",
+        "title": "ベクトル検索を始める (Python)",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-python/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "ベクトル検索を始める (SQL)",
+        "href": "https://docs.pingcap.com/ja/ai/quickstart-via-sql/"
+      }
+    ]
+  },
+  "frameworks": {
+    "title": "AIフレーム​ワークと連携する",
+    "subtitle": "モダンなAIスタックにおけるデータ層・検索層としてTiDBを活用できます。",
+    "items": [
+      {
+        "name": "Amazon Bedrock",
+        "subtitle": "Amazon Bedrock",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-integrate-with-amazon-bedrock/",
+        "cta": "ドキュメントを読む"
+      },
+      {
+        "name": "Gemini連携",
+        "subtitle": "Gemini",
+        "href": "https://github.com/pingcap/tidb-vector-python/tree/main/examples/gemini-ai-embeddings-demo",
+        "cta": "サンプルを見る"
+      },
+      {
+        "name": "LangChain連携",
+        "subtitle": "LangChain",
+        "href": "https://www.pingcap.com/article/step-by-step-guide-to-langchain-integration/",
+        "cta": "ドキュメントを読む"
+      },
+      {
+        "name": "LlamaIndex連携",
+        "subtitle": "LlamaIndex",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-integrate-with-llamaindex/",
+        "cta": "ドキュメントを読む"
+      }
+    ]
+  },
+  "tuneAndScale": {
+    "title": "ベクトル検索の最適化とスケーリング",
+    "subtitle": "詳細な設定やパフォーマンスのチューニングが必要な場合に、これらのリソースをご活用ください。",
+    "items": [
+      {
+        "tag": "ドキュメント",
+        "title": "ベクトル検索のデータ型",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-data-types/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "ベクトルデータの演算子",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-functions-and-operators/"
+      },
+      {
+        "tag": "ドキュメント",
+        "title": "スケーラブルで本番運用に耐えるAIシステムを設計する",
+        "href": "https://docs.pingcap.com/ja/ai/vector-search-hybrid-search/"
+      }
+    ]
+  }
+}

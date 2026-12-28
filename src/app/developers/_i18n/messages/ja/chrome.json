@@ -1,0 +1,486 @@
+{
+  "header": {
+    "_comment": "Mirrors the pingcap.co.jp header menu (order, groups, labels, icons, links). Keep in step with that site. icon = a name from header-icons (see ja/JaHeader.tsx). mobileLast = shown after the other groups in the mobile menu, as on that site.",
+    "logoHref": "https://pingcap.co.jp",
+    "labels": {
+      "mainNav": "メインナビゲーション",
+      "openMenu": "メニューを開く",
+      "closeMenu": "メニューを閉じる"
+    },
+    "signIn": {
+      "label": "Sign In",
+      "href": "https://tidbcloud.com/signin"
+    },
+    "startFree": {
+      "label": "無料で始める",
+      "href": "https://tidbcloud.com/free-trial/"
+    },
+    "navItems": [
+      {
+        "label": "プロダクト",
+        "kind": "dropdown",
+        "href": "https://pingcap.co.jp/tidb/",
+        "fullWidth": true
+      },
+      {
+        "label": "事例紹介",
+        "kind": "link",
+        "href": "https://pingcap.co.jp/case-study/"
+      },
+      {
+        "label": "ソリューション",
+        "kind": "dropdown"
+      },
+      {
+        "label": "リソース",
+        "kind": "dropdown"
+      },
+      {
+        "label": "会社概要",
+        "kind": "dropdown"
+      },
+      {
+        "label": "ドキュメント",
+        "kind": "dropdown"
+      }
+    ],
+    "dropdowns": [
+      {
+        "label": "プロダクト",
+        "product": {
+          "panels": [
+            {
+              "wide": true,
+              "title": "TiDB",
+              "subtitle": "分散型SQLデータベース",
+              "description": "MySQL互換の分散データベースで高可用性と水平スケーラビリティを備え大規模データをリアルタイムで処理できます。",
+              "cta": {
+                "label": "詳細はこちら",
+                "href": "https://pingcap.co.jp/tidb/"
+              },
+              "cardsLabel": "提供プラン・タイプ",
+              "cards": [
+                {
+                  "label": "TiDB Cloud",
+                  "href": "https://pingcap.co.jp/tidb/cloud/",
+                  "description": "クラウドですぐに利用",
+                  "icon": "CloudTIcon"
+                },
+                {
+                  "label": "TiDB Self-Managed",
+                  "href": "https://pingcap.co.jp/tidb/self-managed/",
+                  "description": "自社インフラに構築して利用",
+                  "icon": "StackTIcon"
+                }
+              ]
+            },
+            {
+              "title": "TiDB Cloud Lake",
+              "badge": "Public Preview",
+              "subtitle": "マネージド分析と検索",
+              "description": "マネージド型データウェアハウスで、SQL、全文検索、ベクトル検索を活用してデータを分析できます。",
+              "cta": {
+                "label": "TiDB Cloud Lake を詳しく見る",
+                "href": "https://pingcap.co.jp/tidb-cloud-lake/"
+              }
+            }
+          ],
+          "links": {
+            "title": "エコシステム",
+            "items": [
+              {
+                "label": "Integrations",
+                "href": "https://pingcap.co.jp/integrations/",
+                "icon": "GearIcon"
+              },
+              {
+                "label": "TiKV",
+                "href": "https://github.com/tikv/tikv",
+                "icon": "SlidersIcon"
+              },
+              {
+                "label": "OSS Insight",
+                "href": "https://ossinsight.io/",
+                "icon": "EyeIcon"
+              }
+            ]
+          },
+          "banner": {
+            "icon": "DollarTIcon",
+            "title": "料金",
+            "description": "プランと料金体系を比較",
+            "cta": {
+              "label": "詳細はこちら",
+              "href": "https://pingcap.co.jp/pricing/"
+            }
+          }
+        }
+      },
+      {
+        "label": "ソリューション",
+        "sections": [
+          {
+            "title": "ユースケース",
+            "items": [
+              {
+                "label": "運用インテリジェンスの活用",
+                "href": "https://pingcap.co.jp/solutions/enable-operational-intelligence/",
+                "icon": "StarIcon"
+              },
+              {
+                "label": "MySQLワークロードの近代化",
+                "href": "https://pingcap.co.jp/solutions/modernize-mysql-workloads/",
+                "icon": "CloudTIcon"
+              },
+              {
+                "label": "Build GenAI Applications",
+                "href": "https://pingcap.co.jp/ai/",
+                "icon": "AiTIcon"
+              }
+            ],
+            "mobileLast": true
+          },
+          {
+            "title": "業界",
+            "items": [
+              {
+                "label": "フィンテック",
+                "href": "https://pingcap.co.jp/solutions/fintech/",
+                "icon": "WalletTIcon"
+              },
+              {
+                "label": "Eコマース",
+                "href": "https://pingcap.co.jp/solutions/e-commerce/",
+                "icon": "BagT1Icon"
+              },
+              {
+                "label": "SaaS",
+                "href": "https://pingcap.co.jp/solutions/saas/",
+                "icon": "DesktopTIcon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "リソース",
+        "sections": [
+          {
+            "title": "学習コンテンツ",
+            "items": [
+              {
+                "label": "ブログ",
+                "href": "https://pingcap.co.jp/blog/",
+                "icon": "FileTIcon"
+              },
+              {
+                "label": "ホワイトペーパー",
+                "href": "https://pingcap.co.jp/ebook-whitepaper/",
+                "icon": "BookTIcon"
+              },
+              {
+                "label": "アーカイブ動画",
+                "href": "https://pingcap.co.jp/videos/",
+                "icon": "VideoIcon"
+              },
+              {
+                "label": "スライド",
+                "href": "https://pingcap.co.jp/slides/",
+                "icon": "PhCardsIcon"
+              }
+            ]
+          },
+          {
+            "title": "エンゲージメント",
+            "items": [
+              {
+                "label": "イベント",
+                "href": "https://pingcap.co.jp/event/",
+                "icon": "CalendarTIcon"
+              },
+              {
+                "label": "Developer Hub",
+                "href": "https://pingcap.co.jp/developers/",
+                "icon": "CodeTIcon"
+              },
+              {
+                "label": "Discord Community",
+                "href": "https://discord.com/invite/MtZzCBfDet",
+                "icon": "CommentsTIcon"
+              }
+            ]
+          },
+          {
+            "title": "PingCAP University",
+            "items": [
+              {
+                "label": "TiDB Labs",
+                "href": "https://labs.tidb.io/ja/",
+                "icon": "AppWindowIcon"
+              },
+              {
+                "label": "認定資格試験",
+                "href": "https://pingcap.co.jp/education/certification/",
+                "icon": "AwardIcon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "会社概要",
+        "sections": [
+          {
+            "title": "会社概要",
+            "items": [
+              {
+                "label": "ニュース",
+                "href": "https://pingcap.co.jp/press-releases-news/",
+                "icon": "NewspaperIcon"
+              },
+              {
+                "label": "会社案内",
+                "href": "https://pingcap.co.jp/about-us/",
+                "icon": "BuildingsIcon"
+              },
+              {
+                "label": "キャリア",
+                "href": "https://pingcap.co.jp/careers/",
+                "icon": "BriefcaseIcon"
+              },
+              {
+                "label": "パートナー",
+                "href": "https://pingcap.co.jp/partners/",
+                "icon": "HandshakeIcon"
+              },
+              {
+                "label": "お問い合わせ",
+                "href": "https://pingcap.co.jp/contact-us/",
+                "icon": "AtIcon"
+              }
+            ],
+            "mobileLast": true
+          },
+          {
+            "title": "規約類",
+            "titleHref": "https://pingcap.co.jp/legal/",
+            "description": "基本規約、TiDBクラウドサービス契約、SLA、利用規約、プライバシーポリシーなど、契約関連の情報を紹介します。",
+            "items": []
+          },
+          {
+            "title": "Trust Hub",
+            "titleHref": "https://pingcap.co.jp/trust-hub/",
+            "description": "お客様のデータの機密性、可用性、安全性について紹介します。",
+            "items": []
+          }
+        ]
+      },
+      {
+        "label": "ドキュメント",
+        "sections": [
+          {
+            "title": "ドキュメント",
+            "items": [
+              {
+                "label": "TiDB Cloud",
+                "href": "https://docs.pingcap.com/ja/tidbcloud",
+                "icon": "PhFileCloudIcon"
+              },
+              {
+                "label": "TiDB",
+                "href": "https://docs.pingcap.com/ja/tidb/stable",
+                "icon": "PhFileTextIcon"
+              },
+              {
+                "label": "開発者ガイド",
+                "href": "https://docs.pingcap.com/ja/tidb/stable/dev-guide-overview",
+                "icon": "PhFileSearchIcon"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "columns": [
+      {
+        "title": "製品",
+        "links": [
+          {
+            "label": "TiDB",
+            "href": "https://pingcap.co.jp/tidb/"
+          },
+          {
+            "label": "TiDB Cloud",
+            "href": "https://pingcap.co.jp/tidb/cloud/"
+          },
+          {
+            "label": "TiDB Self-Managed",
+            "href": "https://pingcap.co.jp/tidb/self-managed/"
+          },
+          {
+            "label": "TiDB Cloud Lake",
+            "href": "https://pingcap.co.jp/tidb-cloud-lake/"
+          },
+          {
+            "label": "料金",
+            "href": "https://pingcap.co.jp/pricing/"
+          }
+        ]
+      },
+      {
+        "title": "エコシステム",
+        "links": [
+          {
+            "label": "移行ツール",
+            "href": "https://pingcap.co.jp/integrations/"
+          },
+          {
+            "label": "TiKV",
+            "href": "https://github.com/tikv/tikv"
+          },
+          {
+            "label": "TiSpark",
+            "href": "https://github.com/pingcap/tispark"
+          },
+          {
+            "label": "OSS Insight",
+            "href": "https://ossinsight.io/"
+          }
+        ]
+      },
+      {
+        "title": "リソース",
+        "links": [
+          {
+            "label": "ブログ",
+            "href": "https://pingcap.co.jp/blog/"
+          },
+          {
+            "label": "イベント",
+            "href": "https://pingcap.co.jp/event/"
+          },
+          {
+            "label": "ドキュメント",
+            "href": "https://docs.pingcap.com/ja/"
+          },
+          {
+            "label": "Developer Guide",
+            "href": "https://docs.pingcap.com/ja/developer/"
+          },
+          {
+            "label": "FAQ",
+            "href": "https://pingcap.co.jp/faqs/"
+          },
+          {
+            "label": "サポート",
+            "href": "https://tidb.support.pingcap.com/"
+          }
+        ]
+      },
+      {
+        "title": "会社概要",
+        "links": [
+          {
+            "label": "会社案内",
+            "href": "https://pingcap.co.jp/about-us/"
+          },
+          {
+            "label": "ニュース",
+            "href": "https://pingcap.co.jp/press-releases-news/"
+          },
+          {
+            "label": "キャリア",
+            "href": "https://pingcap.co.jp/careers/"
+          },
+          {
+            "label": "お問い合わせ",
+            "href": "https://pingcap.co.jp/contact-us/"
+          },
+          {
+            "label": "パートナー",
+            "href": "https://pingcap.co.jp/partners/"
+          },
+          {
+            "label": "Trust Hub",
+            "href": "https://pingcap.co.jp/trust-hub/"
+          },
+          {
+            "label": "セキュリティ",
+            "href": "https://pingcap.co.jp/security/"
+          },
+          {
+            "label": "メンテナンスポリシー",
+            "href": "https://pingcap.co.jp/tidb-release-support-policy/"
+          },
+          {
+            "label": "ブランドガイドライン",
+            "href": "https://pingcap.co.jp/tidb-brand-guidelines/"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 PingCAP株式会社 - All rights reserved.",
+    "bottomLinks": [
+      {
+        "label": "Privacy Policy",
+        "href": "https://pingcap.co.jp/privacy-policy/"
+      },
+      {
+        "label": "Legal",
+        "href": "https://pingcap.co.jp/legal/"
+      }
+    ],
+    "newsletter": {
+      "title": "TiDBの最新情報",
+      "formId": "2857677f-c4bf-4907-9e87-3f40c09b9bb2",
+      "loadError": "フォームを読み込めませんでした。ページを再読み込みしてください。",
+      "consent": {
+        "before": "PingCAPの",
+        "link": {
+          "label": "プライバシーポリシー",
+          "href": "https://pingcap.co.jp/privacy-policy/"
+        },
+        "after": "に同意し、製品、サービス、イベント等に関する連絡を受け取ることを希望します。"
+      }
+    },
+    "social": [
+      {
+        "icon": "GitHub",
+        "label": "GitHub",
+        "href": "https://github.com/pingcap"
+      },
+      {
+        "icon": "Twitter",
+        "label": "X",
+        "href": "https://x.com/pingcap_japan"
+      },
+      {
+        "icon": "LinkedIn",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/pingcap-japan/"
+      },
+      {
+        "icon": "Facebook",
+        "label": "Facebook",
+        "href": "https://www.facebook.com/PingCAPJapan"
+      },
+      {
+        "icon": "Slack",
+        "label": "Slack",
+        "href": "https://slack.tidb.io/invite?team=tidb-community&channel=everyone&ref=pingcap"
+      },
+      {
+        "icon": "Discord",
+        "label": "Discord",
+        "href": "https://discord.gg/MtZzCBfDet"
+      },
+      {
+        "icon": "YouTube",
+        "label": "YouTube",
+        "href": "https://www.youtube.com/@pingcapjapan"
+      }
+    ]
+  }
+}

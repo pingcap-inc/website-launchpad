@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "Migration Center | TiDB Developer Hub",
+    "description": "Evaluate fit, plan safely, and migrate your data to TiDB with a clear staged approach.",
+    "breadcrumb": "Migration Center"
+  },
+  "hero": {
+    "eyebrow": "TiDB Developer Hub",
+    "headline": "Migrate to TiDB with Confidence",
+    "subheadline": "Coming from MySQL? Check compatibility first, then follow the guided path from staging to cutover. Nothing touches production until you say so.",
+    "imageAlt": "Migration Center Banner"
+  },
+  "howTo": {
+    "title": "How-To\nGuides",
+    "items": [
+      {
+        "title": "How do I check MySQL compatibility before migrating?",
+        "href": "https://docs.pingcap.com/tidbcloud/tidb-cloud-migration-overview"
+      },
+      {
+        "title": "How do I migrate from MySQL using Data Migration?",
+        "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-data-migration"
+      },
+      {
+        "title": "How do I migrate using AWS DMS?",
+        "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-aws-dms/"
+      }
+    ]
+  },
+  "journey": {
+    "title": "Migration Journey",
+    "stages": [
+      {
+        "title": "Step 1: Evaluate",
+        "subtitle": "Is TiDB the right fit for your workload?",
+        "description": "Understand MySQL compatibility, supported scenarios, and key differences before committing.",
+        "cards": [
+          {
+            "title": "MySQL Compatibility",
+            "href": "https://docs.pingcap.com/tidb/stable/mysql-compatibility/"
+          },
+          {
+            "title": "TiDB Limitations",
+            "href": "https://docs.pingcap.com/tidb/stable/tidb-limitations/"
+          },
+          {
+            "title": "TiDB Cloud Migration Overview",
+            "href": "https://docs.pingcap.com/tidbcloud/tidb-cloud-migration-overview/"
+          },
+          {
+            "title": "Migrate from TiDB Self-Managed to TiDB Cloud",
+            "href": "https://docs.pingcap.com/tidbcloud/migrate-from-op-tidb/"
+          }
+        ]
+      },
+      {
+        "title": "Step 2: Plan",
+        "subtitle": "Design a safe migration before touching production.",
+        "description": "Choose the right strategy, understand tradeoffs, and plan for rollback.",
+        "cards": [
+          {
+            "title": "Migration Overview (TiDB Cloud)",
+            "href": "https://docs.pingcap.com/tidbcloud/tidb-cloud-migration-overview/"
+          },
+          {
+            "title": "Plan Your Cluster (Sizing & Capacity)",
+            "href": "https://docs.pingcap.com/tidbcloud/size-your-cluster"
+          },
+          {
+            "title": "TiDB Cloud Performance Reference",
+            "href": "https://docs.pingcap.com/tidbcloud/tidb-cloud-performance-reference"
+          }
+        ]
+      },
+      {
+        "title": "Step 3: Execute",
+        "subtitle": "Move data using the right tools for your scenario.",
+        "description": "High-level guidance on what tool to use when with links to step-by-step docs.",
+        "cards": [
+          {
+            "title": "Migrate from MySQL Using Data Migration (DM)",
+            "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-data-migration/"
+          },
+          {
+            "title": "Migrate Incremental Data Using DM",
+            "href": "https://docs.pingcap.com/tidbcloud/migrate-incremental-data-from-mysql-using-data-migration/"
+          },
+          {
+            "title": "Migrate MySQL Shards",
+            "href": "https://docs.pingcap.com/tidbcloud/migrate-sql-shards/"
+          },
+          {
+            "title": "Migrate Using AWS DMS",
+            "href": "https://docs.pingcap.com/tidbcloud/migrate-from-mysql-using-aws-dms/"
+          }
+        ]
+      },
+      {
+        "title": "Step 4: Validate & Cut Over",
+        "subtitle": "Go live with confidence.",
+        "description": "Verify correctness, consistency, and readiness before cutover.",
+        "cards": [
+          {
+            "title": "Precheck Errors & Migration Troubleshooting",
+            "href": "https://docs.pingcap.com/tidbcloud/tidb-cloud-dm-precheck-and-troubleshooting"
+          },
+          {
+            "title": "Troubleshoot Data Inconsistency Errors",
+            "href": "https://docs.pingcap.com/tidb/stable/troubleshoot-data-inconsistency-errors"
+          }
+        ]
+      }
+    ]
+  }
+}
