@@ -31,6 +31,7 @@ import {
   PrimaryButton,
 } from '@/components'
 import type { LanguageControl } from '@/lib/languages'
+import { HeroCarousel } from './HeroCarousel'
 import { type Locale, translations } from './translations'
 import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, toLocale } from './detect-locale'
 import { cn } from '@/lib/utils'
@@ -520,6 +521,7 @@ const partnerLogos = [
 export function LatamPageClient({ initialLocale = DEFAULT_LOCALE }: { initialLocale?: Locale }) {
   const [locale, setLocale] = useState<Locale>(initialLocale)
   const t = translations[locale]
+  const reducedMotion = usePrefersReducedMotion()
 
   // Remember an explicitly chosen language so auto-detection doesn't override
   // it on the next visit. Server-side detection reads this cookie first.
@@ -595,7 +597,13 @@ export function LatamPageClient({ initialLocale = DEFAULT_LOCALE }: { initialLoc
               text: t.hero.secondaryCta,
               href: 'https://www.pingcap.com/contact-us/',
             }}
-            rightSlot={<HeroVisual />}
+            rightSlot={
+              <HeroCarousel
+                map={<HeroVisual />}
+                copy={t.hero.carousel}
+                reducedMotion={reducedMotion}
+              />
+            }
           />
         </SectionWrapper>
 
