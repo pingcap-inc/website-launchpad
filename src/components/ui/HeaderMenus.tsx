@@ -34,10 +34,8 @@ import {
   BriefcaseIcon,
   HandshakeIcon,
   AtIcon,
-  CashIcon,
   MenuIcon,
   ArchiveIcon,
-  BoltTIcon,
   SlidersTIcon,
 } from './header-icons'
 import { ArrowUpRightIcon, PrimaryButton } from './PrimaryButton'
@@ -205,13 +203,11 @@ const dropdowns: NavDropdown[] = [
         items: [
           { label: 'Integrations', href: 'https://www.pingcap.com/integrations/', icon: GearIcon },
           { label: 'TiKV', href: 'https://github.com/tikv/tikv', icon: SlidersIcon },
-          { label: 'mem9', href: 'https://mem9.ai/', icon: CashIcon },
           {
             label: 'TiDB Cloud Filesystem',
             href: 'https://www.pingcap.com/tidb/tidb-cloud-filesystem/',
             icon: WalletTIcon,
           },
-          { label: 'TiDB Cloud Zero', href: 'https://zero.tidbcloud.com/', icon: BoltTIcon },
         ],
       },
       banner: {
