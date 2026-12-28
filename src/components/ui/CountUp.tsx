@@ -17,7 +17,8 @@ function parseValue(value: string) {
 
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const parsed = parseValue(value)
-  const [display, setDisplay] = useState(parsed ? `${parsed.prefix}0${parsed.suffix}` : value)
+  // Server-render the full value so crawlers that do not run JavaScript read the real number.
+  const [display, setDisplay] = useState(value)
   const ref = useRef<HTMLSpanElement>(null)
   const done = useRef(false)
   // stable ref so the effect closure stays lint-clean with empty deps
@@ -31,7 +32,12 @@ export function CountUp({ value, className }: { value: string; className?: strin
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting || done.current) return
+        if (done.current) return
+        if (!entry.isIntersecting) {
+          // Still off screen: reset to zero so the count-up starts from there.
+          setDisplay(`${p.prefix}0${p.suffix}`)
+          return
+        }
         done.current = true
         io.disconnect()
 
