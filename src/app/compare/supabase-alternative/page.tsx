@@ -230,9 +230,9 @@ const dsl: PageDSL = {
       props: {
         title: '',
         subtitle:
-          'Give your agent a real SQL and vector database in seconds, with no signup required.',
+          'Give your agent a SQL and vector database on TiDB Cloud Starter.',
         primaryCta: {
-          text: 'Start Free on TiDB Cloud Zero',
+          text: 'Start for Free',
           href: 'https://tidbcloud.com/free-trial/',
         },
       },
