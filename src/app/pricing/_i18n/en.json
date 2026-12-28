@@ -186,7 +186,7 @@
         ]
       }
     },
-    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue. Object storage rates vary by cloud provider and region.",
+    "billing": "Warehouse compute is billed by the second while running. Suspending a warehouse stops its compute charges; storage and other applicable charges continue. Object storage rates vary by cloud provider and region. Read and write requests to object storage are also charged.",
     "integration": "Data integration services incur additional charges.",
     "billingLink": "See How Billing Works",
     "openSource": "Looking for open source?",
